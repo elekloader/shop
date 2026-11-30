@@ -1575,7 +1575,7 @@
     {
       "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-ot-1.40c.elemod",
       "device": "octatrack", "needs_core": "0.41",
-      "sha256": "bfc98d271e912ca1686b3a38f0eb96697ba8fbbd046cefcb7082bdc8de580cfe",
+      "sha256": "00ca3f0048ea58d4bbe94f8d3a1db75d4afc8577383d7564be27558978060dbc",
       "summary": "Flash once, then keep your mods on the card: TELOS links the .elemod files in /ELEKLOADER/MODS/ on the CF card at every boot, with no new firmware, and a project remembers its mods. Needs the Settings companion (settings-ot) in the build. Guide: docs/TELOS.md.",
       "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
