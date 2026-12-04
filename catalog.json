@@ -555,7 +555,7 @@
       "device": "digitone-mk1", "needs_core": "5.0",
       "sha256": "23423f2fae4a9df90168e16beebe77c2eb1b44482228b3076b58894bacd7907a",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone mk1 and Keys and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "Not yet run on a unit on OS 1.43: the OS 1.44 file ran on a Digitone mk1. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -563,7 +563,7 @@
       "device": "digitone-mk1", "needs_core": "5.0",
       "sha256": "cbdbe274d6f2fdc7c9295d1aad523dfbadd0c0e5c2f579b2ca205773cc5acf12",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone mk1 and Keys and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "0.4 ran on a Digitone mk1, OS 1.44.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1231,7 +1231,7 @@
       "device": "digitakt-mk1", "needs_core": "4.5",
       "sha256": "d5891666db14e355a2fb9e17c15dd6f2fd08c6296268cf1e2d3d5555a5e4b060",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1239,7 +1239,7 @@
       "device": "digitakt-mk1", "needs_core": "4.5",
       "sha256": "72bf18e82a5888a529b99d2cf6130a1c87fa54b711fed5a3758cacfcf6f19364",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1573,14 +1573,6 @@
       "on_unit": "Not yet run on a unit."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-ot-1.40c.elemod",
-      "device": "octatrack", "needs_core": "0.41",
-      "sha256": "00ca3f0048ea58d4bbe94f8d3a1db75d4afc8577383d7564be27558978060dbc",
-      "summary": "Flash once, then keep your mods on the card: TELOS links the .elemod files in /ELEKLOADER/MODS/ on the CF card at every boot, with no new firmware, and a project remembers its mods. Needs the Settings companion (settings-ot) in the build. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
-      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
-    },
-    {
       "repo": "vitel2/digitone2-mods", "tag": "midi-lfo-run-v1.0", "file": "midi-lfo-run-1.0.elemod",
       "device": "digitone-mk2", "needs_core": "0.1",
       "sha256": "2f48afd6624266cacd65ed630185fc42478069de445aa7971960f30f97693aac",
@@ -1613,7 +1605,7 @@
       "device": "digitone-mk2", "needs_core": "0.5",
       "sha256": "0e7ace8b21ee9ecc15d09682c7e584b8e92aff1fc32b33512c39cab3b93a3550",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone II and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1621,7 +1613,7 @@
       "device": "digitakt-mk2", "needs_core": "1.2",
       "sha256": "8f1f0f29abe9fbec0cd24721ac19f3e2067f75e1831d516d0c16325bab4f8f0a",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt II and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1629,7 +1621,7 @@
       "device": "model-cycles", "needs_core": "0.4",
       "sha256": "b48d81841e1ec0c3d802f8aa2a3eeb7eb99157036188e0c8a7b35b06268c3089",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Model:Cycles and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
@@ -1637,7 +1629,7 @@
       "device": "model-samples", "needs_core": "0.4",
       "sha256": "52147b34efac7bc099682f70a38df7c059f7acda9238ddbe32898ababf9fdae2",
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Model:Samples and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "[OWNER: on_unit from your run of the release file, or leave this key out]",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     }
   ]
