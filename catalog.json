@@ -575,6 +575,14 @@
       "thumb": {"tag": "v0.10.6", "file": "thumb.png", "sha256": "2275535ba5c761816f1cbc9d2e54231b4f3279eea8001304c5bdbd409577ff74"}
     },
     {
+      "repo": "Dracyr/digipivi", "tag": "shop-0.12", "file": "dulcarnon-0.12.elemod",
+      "device": "digitone-mk1", "needs_core": "4.2",
+      "sha256": "4e41997291f977efa0e4b3ae84074e3162b62f36d64c54cdc410a8400eda6949",
+      "summary": "Euclidean and Turing sequencer. Clustered and subdivided Euclidean and boolean operators for rhythms, a Turing-style melody that walks or jumps with the quantizer. Freeze the rhythm into trigs when satisfied. Open EUCLID SEQ or TURING MACHINE from the Mod Menu. Saved with the project.",
+      "on_unit": "Run by the author on a Digitone, OS 1.44, several times during development, about an hour in all, including this exact build.",
+      "thumb": {"tag": "shop-0.12", "file": "thumb-dulcarnon.png", "sha256": "c8a2a41538f8e9fe1441e1c912a8e93a745292c3cd0b974ed303dda670330ac9"}
+    },
+    {
       "repo": "irpina/digineighbor", "tag": "v0.6", "file": "digineighbor-0.6.elemod",
       "device": "digitakt-mk1", "needs_core": "2.1", "title": "digineighbor", "version": "0.6",
       "sha256": "380837f86c05cf6d0aba2dfc930a4309cc6b2e99b2e8c6a450f0abe6e844dccd",
