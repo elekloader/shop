@@ -551,6 +551,22 @@
       "thumb": null
     },
     {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dn1-1.43.elemod",
+      "device": "digitone-mk1", "needs_core": "5.0",
+      "sha256": "23423f2fae4a9df90168e16beebe77c2eb1b44482228b3076b58894bacd7907a",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone mk1 and Keys and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit on OS 1.43: the OS 1.44 file ran on a Digitone mk1. Every step ran in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dn1-1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "5.0",
+      "sha256": "cbdbe274d6f2fdc7c9295d1aad523dfbadd0c0e5c2f579b2ca205773cc5acf12",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone mk1 and Keys and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on a Digitone mk1, OS 1.44.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
       "repo": "irpina/digineighbor", "tag": "v0.6", "file": "digineighbor-0.6.elemod",
       "device": "digitakt-mk1", "needs_core": "2.1", "title": "digineighbor", "version": "0.6",
       "sha256": "380837f86c05cf6d0aba2dfc930a4309cc6b2e99b2e8c6a450f0abe6e844dccd",
@@ -1211,6 +1227,22 @@
       "on_unit": "All the mods above, on a Digitakt MKI, OS 1.54."
     },
     {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dt1-1.53.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.5",
+      "sha256": "d5891666db14e355a2fb9e17c15dd6f2fd08c6296268cf1e2d3d5555a5e4b060",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dt1-1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.5",
+      "sha256": "72bf18e82a5888a529b99d2cf6130a1c87fa54b711fed5a3758cacfcf6f19364",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
       "repo": "irpina/elekloader", "tag": "core-ot-v0.3.1", "file": "core-ot-0.3.1.elemod", "kind": "core",
       "device": "octatrack",
       "sha256": "bd466e036022e78f22ad786906edce457f9ebb4934dde6a9775c483141032c06"
@@ -1567,6 +1599,38 @@
       "sha256": "7179c097dd6e5259fdd560ec7e65769fe237422cede6070a6b69122cb2bb804c",
       "summary": "Adds a third LFO to MIDI tracks, with the same controls and destinations as LFO1 and LFO2.",
       "on_unit": "Digitone II, OS 1.12. LFO3 on MIDI tracks modulating CCs."
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dn2-1.12.elemod",
+      "device": "digitone-mk2", "needs_core": "0.5",
+      "sha256": "0e7ace8b21ee9ecc15d09682c7e584b8e92aff1fc32b33512c39cab3b93a3550",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitone II and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dt2-1.17.elemod",
+      "device": "digitakt-mk2", "needs_core": "1.2",
+      "sha256": "8f1f0f29abe9fbec0cd24721ac19f3e2067f75e1831d516d0c16325bab4f8f0a",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt II and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-mc-1.13.elemod",
+      "device": "model-cycles", "needs_core": "0.4",
+      "sha256": "b48d81841e1ec0c3d802f8aa2a3eeb7eb99157036188e0c8a7b35b06268c3089",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Model:Cycles and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-ms-1.13.elemod",
+      "device": "model-samples", "needs_core": "0.4",
+      "sha256": "52147b34efac7bc099682f70a38df7c059f7acda9238ddbe32898ababf9fdae2",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Model:Samples and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     }
   ]
 }
