@@ -1,0 +1,84 @@
+{
+  "about": "OSMOS (Open Source Mod Organization & Shop): the platforms whose catalogs the shop collects. Each platform is its own loader with its own repository, builder and maintainers, and publishes its own catalog feed; the shop only reads the feeds and shows them. A catalog item's platform is its feed's \"platform\" (an item may also name it), and \"elekloader\" when neither says: catalog.json here is elekloader's feed. id: the name feeds and items use. devices: the device keys a feed's items name (the hardware; the firmware version is an item's os). flash: how a build reaches the unit. recovery: where the platform tells a user how to get back to stock. builder: where the platform's builder and its kit live. feed: the platform's catalog (format: its own layout until the shared schema is in place; null url: not published yet). status: live, or planned. Nothing here is fetched by the site yet.",
+  "schema": 1,
+  "platforms": [
+    {
+      "id": "elekloader",
+      "name": "elekloader",
+      "vendor": "Elektron",
+      "status": "live",
+      "file": ".elemod",
+      "devices": [
+        { "key": "digitakt-mk1", "name": "Digitakt mk1" },
+        { "key": "digitakt-mk2", "name": "Digitakt II" },
+        { "key": "digitone-mk1", "name": "Digitone mk1" },
+        { "key": "digitone-mk2", "name": "Digitone II" },
+        { "key": "octatrack", "name": "Octatrack" },
+        { "key": "model-cycles", "name": "Model:Cycles" },
+        { "key": "model-samples", "name": "Model:Samples" },
+        { "key": "analog-rytm-mk1", "name": "Analog Rytm MKI" },
+        { "key": "analog-rytm-mk2", "name": "Analog Rytm MKII" },
+        { "key": "analog-four-mk2", "name": "Analog Four MKII" }
+      ],
+      "firmware": "bring your own: Elektron's stock OS file (.syx, .bin or Elektron's .zip); the build is made on your computer",
+      "flash": {
+        "route": "sysex",
+        "how": "the custom OS .syx is sent with Elektron Transfer like any OS update (on the Octatrack, with its card file beside it)"
+      },
+      "recovery": {
+        "url": "https://github.com/elekloader/elekloader/blob/main/docs/BUILDING.md#recovery",
+        "note": "the bootloader is never changed: the startup menu (FUNC at power-on) and the stock .syx always restore the unit; each device's own steps are in elekloader's device registry (docs/DEVICES.md, recovery)"
+      },
+      "builder": {
+        "repo": "elekloader/elekloader",
+        "page": "https://elekloader.github.io/elekloader/",
+        "kit": "https://github.com/elekloader/elekloader/releases/latest",
+        "kit_docs": "https://github.com/elekloader/elekloader/blob/main/docs/INTEGRATING.md"
+      },
+      "feed": {
+        "url": "https://raw.githubusercontent.com/elekloader/shop/main/catalog.json",
+        "format": "elekloader-shop-list",
+        "repo": "elekloader/shop",
+        "path": "catalog.json"
+      },
+      "site": "https://elekloader.github.io/shop/",
+      "submit": "https://github.com/elekloader/shop/issues/new?template=submit-mod.yml",
+      "maintainers": ["irpina"]
+    },
+    {
+      "id": "dirtyloader",
+      "name": "dirtyloader",
+      "vendor": "Dirtywave",
+      "status": "planned",
+      "file": ".m8x",
+      "devices": [
+        { "key": "m8-model02", "name": "M8 Model:02" },
+        { "key": "m8-headless", "name": "M8 Headless" }
+      ],
+      "firmware": "bring your own: Dirtywave's firmware file (.bin, .hex or their .zip), recognised by its sha256; core is patched into it on your computer",
+      "flash": {
+        "route": "web-serial-webhid",
+        "how": "core: the patched image over USB (Web Serial restarts the Teensy into its bootloader, WebHID writes it), the SD card's FIRMWARE UPDATE, or TyUploader; mods: copied to the M8's card over USB by the shop page, no reflash"
+      },
+      "recovery": {
+        "url": "https://irpina.github.io/dirtyloader/shop/#recover",
+        "note": "restart without mods (core's guard), or flash Dirtywave's own file as it is: docs/SHOP.md, Recover"
+      },
+      "builder": {
+        "repo": "irpina/dirtyloader",
+        "page": "https://irpina.github.io/dirtyloader/shop/#start",
+        "kit": null,
+        "kit_docs": "https://github.com/irpina/dirtyloader/blob/main/docs/SHOP.md"
+      },
+      "feed": {
+        "url": null,
+        "format": "dirtyloader-shop-catalog",
+        "repo": "irpina/dirtyloader",
+        "path": "site/shop/catalog.json"
+      },
+      "site": "https://irpina.github.io/dirtyloader/shop/",
+      "submit": null,
+      "maintainers": ["irpina"]
+    }
+  ]
+}

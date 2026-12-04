@@ -9,6 +9,7 @@ daily updates don't crowd the code's history.
 |---|---|
 | `catalog.json` | every mod in the shop: its author's repository, the release or commit, the file and its sha256 |
 | `sections.json` | the shop's sections (pages of whole repositories, such as Splash & screens) |
+| `platforms.json` | the platforms whose catalogs the shop collects (below, "Platforms"); the site doesn't read it yet |
 
 ## Put your mod in the shop
 
@@ -36,6 +37,19 @@ the layout the checks expect.
   <https://elekloader.github.io/elekloader/>, and a merge here starts it with the secret `SITE_DISPATCH`: the bots'
   own merges start it themselves, and `site.yml` starts it for any other change to the list on `main` (or by hand:
   Actions > Redeploy the site).
+
+## Platforms
+
+The shop is growing into **OSMOS** (Open Source Mod Organization & Shop): one shop for several mod loaders, each
+with its own repository, builder and maintainers. `platforms.json` lists them: each platform's devices, how a build
+reaches the unit, where its way back to stock is described, where its builder lives, and the catalog feed it
+publishes. elekloader is the first; dirtyloader (Dirtywave M8) is listed as planned.
+
+`catalog.json` is elekloader's feed. A list may name its platform at its top (`"platform"`), and an item may name
+its own; both default to `elekloader`, so the list as it is needs no change. A feed holds only its own platform's
+items: an item of another platform belongs in that platform's feed. `.github/platforms_check.py` (run by
+`check.yml`) checks `platforms.json`, and every item's platform and device against it. Nothing on the site changes
+with this.
 
 The list's history up to the move is kept: `git log catalog.json` goes back to the shop's first day in elekloader,
 and `elekloader/elekloader#N` in the older messages are that repository's pull requests.
