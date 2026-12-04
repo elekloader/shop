@@ -34,3 +34,5 @@ jobs:
           python-version: "3.12"
       - name: elekloader's unit tests, on this list
         run: python el/tests/test_units.py
+      - name: The platforms (platforms.json), and this list's items against them
+        run: python .github/platforms_check.py platforms.json catalog.json
