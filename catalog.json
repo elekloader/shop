@@ -583,6 +583,14 @@
       "thumb": {"tag": "shop-0.12", "file": "thumb-dulcarnon.png", "sha256": "c8a2a41538f8e9fe1441e1c912a8e93a745292c3cd0b974ed303dda670330ac9"}
     },
     {
+      "repo": "Dracyr/digipivi", "tag": "shop-0.12", "file": "bactmacro-0.1.elemod",
+      "device": "digitone-mk1", "needs_core": "3.3",
+      "sha256": "17743a444c1b01bfb366c09a1d5d4d75241e006ac609b063b6f892f6b47b2c30",
+      "summary": "Combine the existing Breath Control (BC) and Aftertouch (AT) into one screen of eight BACT Macros. Copy, paste and clear them across patterns with existing functionality, so routings save as on stock without extra pattern storage. Use LEVEL to control all 8 macros at once.",
+      "on_unit": "Run by the author on a Digitone, OS 1.44, several times during development, about an hour in all, including this exact build.",
+      "thumb": {"tag": "shop-0.12", "file": "thumb-bactmacro.png", "sha256": "1ed7b02ab26166997263ada1b071f46d78b06867c2845b4260f02a0652e25cdd"}
+    },
+    {
       "repo": "irpina/digineighbor", "tag": "v0.6", "file": "digineighbor-0.6.elemod",
       "device": "digitakt-mk1", "needs_core": "2.1", "title": "digineighbor", "version": "0.6",
       "sha256": "380837f86c05cf6d0aba2dfc930a4309cc6b2e99b2e8c6a450f0abe6e844dccd",
