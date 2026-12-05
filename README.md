@@ -9,6 +9,8 @@ daily updates don't crowd the code's history.
 |---|---|
 | `catalog.json` | every mod in the shop: its author's repository, the release or commit, the file and its sha256 |
 | `sections.json` | the shop's sections (pages of whole repositories, such as Splash & screens) |
+| `optional.json` | opt-in groups (Modwerk's mods): listed in the shop only for someone who ticks the group's chip |
+| `telos/` | each TELOS build's descriptor (stock bytes zeroed), so each card says whether its file loads from the TELOS store (`python -m elekloader.telos_ready --write-builds`; remade when the release's cores or TELOS change) |
 | `platforms.json` | the platforms whose catalogs the shop collects (below, "Platforms"); the site doesn't read it yet |
 
 ## Put your mod in the shop

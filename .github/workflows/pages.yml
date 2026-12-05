@@ -110,7 +110,7 @@ jobs:
         working-directory: el
         env:
           SHOP_THUMBS: ${{ vars.SHOP_THUMBS }}
-        run: python packaging/build_web.py --pyodide ../build/pyodide-core.tar.bz2 --core ../build/core/core-*.elemod --release "$TAG" --catalog "$ELEKLOADER_CATALOG" --catalog-dir ../build/shop --prs ../build/prs.json --out ../build/site $([ "$SHOP_THUMBS" = false ] && echo --no-thumbs)
+        run: python packaging/build_web.py --pyodide ../build/pyodide-core.tar.bz2 --core ../build/core/core-*.elemod --release "$TAG" --catalog "$ELEKLOADER_CATALOG" --catalog-dir ../build/shop --prs ../build/prs.json --telos ../telos --out ../build/site $([ "$SHOP_THUMBS" = false ] && echo --no-thumbs)
       - name: The engine under Pyodide, from the assembled site
         working-directory: el
         run: node tests/test_web.mjs ../build/site
