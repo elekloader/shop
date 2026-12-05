@@ -370,43 +370,43 @@
       "thumb": {"tag": "v0.6a", "file": "thumb.png", "sha256": "cb67221e7bc23a624421d18adf4d85ff18f5447021004045a9ae06043623e5f2"}
     },
     {
-      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.2.1", "file": "crepus-1.0-os1.44.elemod",
+      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.4", "file": "xtal-1.2-os1.44.elemod",
       "device": "digitone-mk1",
-      "sha256": "949c85c27c3063b4a0a116ea5e4810378128e17cda9c9c0889e34d06f600090c",
+      "sha256": "3baf1d5e66fe07dc374737ed93e31b05b566c6efb64e52c8c651c3b46e6c56f1",
       "summary": "ESOTERIKA: four Digitone voices, RUIN, XTAL, VOID and CREPUS.",
-      "on_unit": "Tested on hardware; fully functional and stable.",
+      "on_unit": "As of 1.1: Tested on hardware; fully functional and stable.",
       "thumb": {"tag": "v1.2.1", "file": "thumb.png", "sha256": "2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db"}
     },
     {
-      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.2.1", "file": "esoterika-1.0-os1.44.elemod",
+      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.4", "file": "void-1.2-os1.44.elemod",
       "device": "digitone-mk1",
-      "sha256": "1de88714d8118cba04b88d3806a48fa57f72e9ff534d5823e1911abf9a84cfc1",
+      "sha256": "8b5aa3488f1365e0b4cb6c8ff8ed6e4acb5d0a137de0ceb8cb227928fcbca513",
       "summary": "ESOTERIKA: four Digitone voices, RUIN, XTAL, VOID and CREPUS.",
-      "on_unit": "Tested on hardware; fully functional and stable.",
+      "on_unit": "As of 1.1: Tested on hardware; fully functional and stable.",
       "thumb": {"tag": "v1.2.1", "file": "thumb.png", "sha256": "2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db"}
     },
     {
-      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.2.1", "file": "ruin-1.1-os1.44.elemod",
+      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.4", "file": "ruin-1.2-os1.44.elemod",
       "device": "digitone-mk1",
-      "sha256": "b2e329c97516b0e5875c63eb72035ea02ae67e8ac410d137e0e7300964bf5a98",
+      "sha256": "24d3075d670fcce2f6aebe93ce6556b16efd6146216ae12f139266e53d63291b",
       "summary": "ESOTERIKA: four Digitone voices, RUIN, XTAL, VOID and CREPUS.",
-      "on_unit": "Tested on hardware; fully functional and stable.",
+      "on_unit": "As of 1.1: Tested on hardware; fully functional and stable.",
       "thumb": {"tag": "v1.2.1", "file": "thumb.png", "sha256": "2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db"}
     },
     {
-      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.2.1", "file": "void-1.1-os1.44.elemod",
+      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.4", "file": "esoterika-1.2-os1.44.elemod",
       "device": "digitone-mk1",
-      "sha256": "f1b3112e770ba365a017cb521b40ffb19316fd3be5ac9360b59ca18c792d2935",
+      "sha256": "7154123a79183391768f86a4c497c6338eb61c69fb1458657689ae353e062a4e",
       "summary": "ESOTERIKA: four Digitone voices, RUIN, XTAL, VOID and CREPUS.",
-      "on_unit": "Tested on hardware; fully functional and stable.",
+      "on_unit": "As of 1.0: Tested on hardware; fully functional and stable.",
       "thumb": {"tag": "v1.2.1", "file": "thumb.png", "sha256": "2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db"}
     },
     {
-      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.2.1", "file": "xtal-1.1-os1.44.elemod",
+      "repo": "DigiAlchemydsp/ESOTERIKA", "tag": "v1.4", "file": "crepus-1.1-os1.44.elemod",
       "device": "digitone-mk1",
-      "sha256": "3ac47f178e13adbb2511f7aa0a55dd1cf56652a22e56e0ebeac042758ab257e9",
+      "sha256": "5e9f7d5fcf379976efdf063a32e25eb056a97321c68c92e5d9706a3c0d3ed901",
       "summary": "ESOTERIKA: four Digitone voices, RUIN, XTAL, VOID and CREPUS.",
-      "on_unit": "Tested on hardware; fully functional and stable.",
+      "on_unit": "As of 1.0: Tested on hardware; fully functional and stable.",
       "thumb": {"tag": "v1.2.1", "file": "thumb.png", "sha256": "2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db"}
     },
     {
