@@ -1655,6 +1655,527 @@
       "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Model:Samples and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
       "on_unit": "Not yet run on a unit. Every step ran in the emulator.",
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/analog-bd/analog-bd-0.2.3-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "1251b3ca8e66e1cdfbd85baafa257ffe02bc06175d673527f5729b8f28e8866a",
+      "summary": "BD ANALOG: repeat98's 808 and 909 bass drum models from Analog BD, as a Rytm machine on the BD, SD and BT tracks. It starts on the 808: tap encoder B for the 909.",
+      "on_unit": "npp1993 ran version 0.2.3-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-04 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/audio-in-fx/audio-in-fx-0.3.2-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "e00d1a49f97334545a5c0ae0a5ee9f835e14680db2fc0fc25ad308474078a85b",
+      "summary": "Three knobs on the FX track's DISTORTION page: AUDIO IN into the master distortion and compressor (D) and into the delay and the reverb (E), and the delay's and reverb's returns made mono below a frequency you set (F).",
+      "on_unit": "npp1993 ran version 0.4.1-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-03 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/boomkick/boomkick-0.1.0-experimental-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "2413a447095664916e5230fda1e52ead90ef04a831a8bdbd32b8ae7299f383d0",
+      "summary": "An analogue-style kick SRC machine, modelled on measurements of a vintage drum machine: a falling sine, measured decay and click, on one page.",
+      "on_unit": "kettricken ran version 0.1.0-experimental on a Digitakt 1, OS 1.54, on 2026-11-30 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/boomkick/boomkick-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "ae351dedf927da3c6c26fd691c5fcd9acd8a92394943f10b6d6536ddb64ebb67",
+      "summary": "An analogue-style kick SRC machine, modelled on measurements of a vintage drum machine: a falling sine, measured decay and click, on one page.",
+      "on_unit": "kettricken ran version 0.1.0-experimental on a Digitakt 1, OS 1.54, on 2026-11-30 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/cc-names/cc-names-2.1.1-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "24aff56846b356b6f0c78459ee38854980804d39949d149076e53f24fe0755ac",
+      "summary": "Give each MIDI CC assignment a label of up to five characters. Labels appear on CC VALUE and follow native pattern and project operations.",
+      "on_unit": "sumedho ran version 2.1.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/cc-names/cc-names-2.1.1-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "78de45bbe8a206422f14c227b5a1b4db7214b388ec06410c7513385287627459",
+      "summary": "Give each MIDI CC assignment a label of up to five characters. Labels appear on CC VALUE and follow native pattern and project operations.",
+      "on_unit": "sumedho ran version 2.1.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/cc-recall/cc-recall-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "bde67ff2d8b1eaa966fa9fcb64ef242bc02e11e37a9ab1701e4b695d65db029c",
+      "summary": "After a pattern reload, pattern change, project load or STOP, the MIDI tracks send their pattern’s CC values at once instead of waiting for each track’s next trig.",
+      "on_unit": "draadpiraat ran version 0.1.0-experimental on a Digitakt I, OS 1.54, on 2026-10-29 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/cc-remap/cc-remap-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "32e1e805e8c075fe800b7ac9f6b66a784c6cc74b3ae3dd9464b540431574be6c",
+      "summary": "Choose which incoming CC moves each of a MIDI track’s eight CC VAL knobs, so a controller with fixed CC numbers can play them.",
+      "on_unit": "draadpiraat ran version 0.1.0-experimental on a Digitakt I, OS 1.54, on 2026-11-12 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/chorus/chorus-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "70be8884028e84dea2d55371a78684a7e7c43028d0c9c238bdc6a0b508d5b0ab",
+      "summary": "A stereo chorus for the Rytm's send bus: two swept taps, the right side out of phase, with feedback and its own high- and low-pass.",
+      "on_unit": "stigmagit ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-29 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/control-in-actions/control-in-actions-0.1.5-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "59f69448f26e0b8e722e3a6dd8460da93ca27c7d6527343f63206eef4b705922",
+      "summary": "An ACTION mode for EXP/CV IN 1 and 2: a gate or footswitch holds or toggles the MUTE screen or live recording, or holds or latches FILL.",
+      "on_unit": "npp1993 ran version 0.1.5-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-16 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/crossfader/crossfader-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "ee5249a93c8374e255583c7af670239942265f8ea01a19dda2f17ab472efbb72",
+      "summary": "A crossfader between two groups of tracks and inputs, on LEVEL on the Internal Mixer, on the tracks you choose, or a CC.",
+      "on_unit": "draadpiraat ran version 0.1.0-experimental on a Digitakt I, OS 1.54, on 2026-11-12 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/ctrl-in-perf/ctrl-in-perf-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "6b6fdb7de3852f0bd7a72e1e55a1074fbccb73214a88fe56a2b9b5f6ed77cb05",
+      "summary": "EXP/CV IN 1 or 2 plays a performance macro: a PERF DEST row in the CONTROL INPUT menus sends the jack to PF1 to PF12.",
+      "on_unit": "Iced-Cream ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-08 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/digiperform/digiperform-0.1.4-experimental-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "f3700850477ecf52dd821e0a601a9425bf1ea21a8daf5c7827077ea12c4e0cc6",
+      "summary": "Eight performance macros on knobs A-H: each moves one track parameter, the same parameter of every track, or a MIDI track's CC, per pattern.",
+      "on_unit": "ROMsets ran version 0.1.4-experimental on a Digitakt 1, OS 1.53 and 1.54, on 2026-11-13 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/digiperform/digiperform-0.1.4-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "1a6a5fe353b2d35e16e5a7370457564b2f21724b26b28f8bba9384a197164062",
+      "summary": "Eight performance macros on knobs A-H: each moves one track parameter, the same parameter of every track, or a MIDI track's CC, per pattern.",
+      "on_unit": "ROMsets ran version 0.1.4-experimental on a Digitakt 1, OS 1.53 and 1.54, on 2026-11-13 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/dt-support/dt-support-1.0.1-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "2164a3bf1d89743189616127a5bc7e93743f2a691502d4750f517915fbd0180c",
+      "summary": "Shared allocation hook that CC Names and Euclidean need; adds no controls. On TELOS it is flashed with TELOS, not sent to the store.",
+      "on_unit": "No hardware run reported on its Modwerk page.",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/dt-support/dt-support-1.0.1-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "7378c51c4970df68a47e51c9a85402b91577a1495931f2ef4ec566a572dd0b88",
+      "summary": "Shared allocation hook that CC Names and Euclidean need; adds no controls. On TELOS it is flashed with TELOS, not sent to the store.",
+      "on_unit": "No hardware run reported on its Modwerk page.",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/euclid-notes/euclid-notes-0.2.4-experimental-os1.56.elemod",
+      "device": "analog-four-mk2",
+      "sha256": "36ecb6bd5fb25daa63a1dbffd059be0815d8b1d1f128c0288a5c7bcdc54c173d",
+      "summary": "Manual scale-constrained Euclidean pattern generation on an empty, stopped synth track.",
+      "on_unit": "dylthom ran version 0.2.4-experimental on an Analog Four MKII, OS 1.56, on 2026-11-28 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/euclidean/euclidean-1.1.6-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "98888434af4c54c851758de61a775672e02dceca62e6b66f93c041df8effd8f1",
+      "summary": "Generate rhythms from two pulse generators on each audio or MIDI track. Rotate either generator, rotate the whole result and combine them with OR, XOR, AND or SUB.",
+      "on_unit": "sumedho ran version 1.1.6 on a Digitakt 1, OS 1.53 and 1.54, on 2026-11-04 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/euclidean/euclidean-1.1.6-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "78427e214f70528cdbaecb60d8860ec7c9a9559594b894f6c693968082744856",
+      "summary": "Generate rhythms from two pulse generators on each audio or MIDI track. Rotate either generator, rotate the whole result and combine them with OR, XOR, AND or SUB.",
+      "on_unit": "sumedho ran version 1.1.6 on a Digitakt 1, OS 1.53 and 1.54, on 2026-11-04 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/flanger/flanger-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "42b96d1ec813ad2c6bf2e86b818418e18a3530047b8e3a5d2b4448c48a203923",
+      "summary": "A barber-pole flanger for the Rytm's send bus: the sweep rises or falls without end, the right side against the left.",
+      "on_unit": "stigmagit ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-29 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/fx-track/fx-track-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "41bf21913edd74c38f5a5d8b306da618e11b928a6219ca830b42986ab0a68fc5",
+      "summary": "Turns a MIDI track into an effects track: its control changes on FX CONTROL CH play the delay, reverb, compressor and External Mixer, with parameter locks and the track’s LFO.",
+      "on_unit": "No hardware run reported on its Modwerk page.",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/hh-alloy/hh-alloy-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "94b251524e1a522807b67e30669780340f7ea21e3585dba927efa83a0a7c4214",
+      "summary": "HH ALLOY: a digital hi-hat played from a small 6-bit sample ROM of the author's own hit, at 32 kHz, through an envelope, a strike and a colour tilt, then the Rytm's own analog filter and AMP.",
+      "on_unit": "chevyone ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-01 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/improved-amp/improved-amp-0.1.3-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "f6d550bda336f36884f48267d6b30c12ce9538ef55481e71f597bfaae47aee36",
+      "summary": "The AMP page reworked: HLD from no hold to AUTO, in steps that follow the tempo; ATK, DEC and REL in fine steps from 0.2 ms, shown as times; a finer OVR; and ENV RESET AMP without a click.",
+      "on_unit": "npp1993 ran version 0.1.3-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-04 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/improved-comp/improved-comp-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "89fe8a3b97290c9b4881f431c749b268d1c31dbfa12cce72c0b4521ce0955f94",
+      "summary": "THR and MUP on the COMP page read in dB: where the compressor starts at the ratio selected, and how much makeup.",
+      "on_unit": "npp1993 ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-25 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/improved-fltr/improved-fltr-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "4166dea707e7af17ea49c415750840c02cd5f9f6b9880c1985624c570c78f655",
+      "summary": "A base-width type on the FILTER page: the Rytm's analog filter as a high-pass and a low-pass in one, FRQ setting the base and a WID knob the width above it.",
+      "on_unit": "npp1993 ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-23 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/improved-machine-browser/improved-machine-browser-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "03ce01cf8f87bd5b59b657d18495bd27228bbdf7cbd42023148f3f7a3bc5dfe2",
+      "summary": "Browse the machine list without loading each machine, and jump between its sections with FUNC + UP or DOWN. YES loads.",
+      "on_unit": "npp1993 ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-08 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/input-prefader/input-prefader-0.2.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "3ac8c4f98a0dbbdf92de6f6c4578de994002acc187776ebd74e1d041fed82b26",
+      "summary": "Takes the external inputs’ delay and reverb sends before their LEV, and can keep the effects awake with no track playing, so the Digitakt works as an effects box.",
+      "on_unit": "draadpiraat ran version 0.2.0-experimental on a Digitakt I, OS 1.54, on 2026-10-20 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/kitbank/kitbank-0.2.0-experimental-os1.44.elemod",
+      "device": "digitone-mk1",
+      "sha256": "2f1784acc1fc40d5cf4a1240a131150547c20dfbd5dad0a324a16f9bb69acd42",
+      "summary": "One kit per bank, like the Octatrack's parts, with per-pattern locks: the 16 patterns of a bank share one sound, and [PTN]+[YES] gives a pattern its own.",
+      "on_unit": "ZOGV ran version 0.2.0-experimental on a Digitone, OS 1.44, on 2026-11-20 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "16a0d98169d80180197ff158334b543ce06a78407cd55c97ec63535d21602215",
+      "summary": "Plays the light pad taps the Rytm normally ignores, as a soft hit.",
+      "on_unit": "filefolder ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-27 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/live-looper/live-looper-0.1.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "c2e8c7f4dd88527d054fde1fb9175e88a0ee02c2d1b431d53dcc7dd983a997f1",
+      "summary": "A looper machine for one audio track: it records the master mix or the inputs all the time, catches the loop playing now at a button press, and keeps it playing through pattern changes.",
+      "on_unit": "draadpiraat ran version 0.1.0-experimental on a Digitakt I, OS 1.54, on 2026-11-12 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/live-rec-retrig-fix/live-rec-retrig-fix-0.2.2-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "6db99decbb02225ebabc0bc261471cc06f4b1b413c2fc3c2a893af24d657e7b9",
+      "summary": "LIVE RECORDING records every pad retrig hit as a real trig, with the velocity and timing you played. While the sequencer plays, every pad retrig falls on its swung grid (Retrig Grid).",
+      "on_unit": "npp1993 ran version 0.2.2-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-16 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/loop-sync/loop-sync-0.2.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "2dd3d6718c76b89930a64e43e6a71509bdf425d9b17285b7eb6eea443ecbc196",
+      "summary": "Keeps sample loops in time with the project tempo by repitching them; AUTO reads each loop's tempo from its length, locks and scenes included.",
+      "on_unit": "stigmagit ran version 0.3.2-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-26 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-engine/midi-engine-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "8797a97142e1457fbccd3df687e7068759a9aa476b0c759f0e6c4949d40f3911",
+      "summary": "A machine that sequences an external synth from a Rytm track: notes, chords, pitch bend, mod wheel, pressure and six CC lanes, all lockable.",
+      "on_unit": "svindler ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-01 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-expression/midi-expression-0.13.0-experimental-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "62029347f2df196e3f266f125be2ccd15f6e8c0820236aeef57a7b2045d9d4f6",
+      "summary": "Pitch bend, aftertouch, the mod wheel, breath and velocity from MIDI IN play a MIDI track's synth and the Digitakt's own audio tracks, with each track's routings on an EXPRESSION page in SETTINGS.",
+      "on_unit": "tekomelu ran version 0.13.0-experimental on a Digitakt 1, OS 1.54, on 2026-11-07 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-feedback/midi-feedback-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "590803e11e7cef3bb981cae26fd50e4c20dd7ac9b11ca5c77bdf6222d4c3980d",
+      "summary": "Automatic feedback for seven parameters per drum track, for controller pickup.",
+      "on_unit": "claptom-music ran version 0.1.0-experimental on an Elektron Analog Rytm MKII, OS 1.74, on 2026-11-07 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-mute/midi-mute-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "f83da7acba1869d70b6ebc1e53f004112db2dfe60ae948f0f9e36841bd640a5c",
+      "summary": "Muted tracks also ignore MIDI notes coming in over USB and DIN, and a held note stops when its track is muted.",
+      "on_unit": "michaelkollmann ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-30 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-retrig/midi-retrig-2.0.1-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "ffe2e60aba95ae09df36ecc3d9e5d185c64e97f52fa02c1ff4ca84e9709486b9",
+      "summary": "Use the native retrig menu on MIDI tracks A–H. Repeated notes follow the Digitakt sequencer, including chords, retrig rate, finite length and velocity changes.",
+      "on_unit": "sumedho ran version 2.0.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/midi-retrig/midi-retrig-2.0.1-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "29d1f2f99bf47c4688808253a19cfad0627845370170949b19159640f2116d3d",
+      "summary": "Use the native retrig menu on MIDI tracks A–H. Repeated notes follow the Digitakt sequencer, including chords, retrig rate, finite length and velocity changes.",
+      "on_unit": "sumedho ran version 2.0.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/mono-synth/mono-synth-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "64d9877cfa8bfe5e2aa00ab85b3aa7b513dbd7a2cd715c9744677b04af1b59c3",
+      "summary": "SY MONO: a monophonic digital oscillator voice, saw and pulse with a sub, noise and a pitch LFO, through the Rytm's own analog filter and AMP.",
+      "on_unit": "chevyone ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-27 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/mute-latch/mute-latch-0.1.0-experimental-os1.17.elemod",
+      "device": "digitakt-mk2",
+      "sha256": "2e47115e6821153430e5ae56479863fce411467cd640a69a93aa8d6f5c2bda08",
+      "summary": "Press PERFORM while choosing tracks in PREP MUTES and the mutes wait for the end of the pattern, for up to four passes.",
+      "on_unit": "crisp909 ran version 0.1.0-experimental on a Digitakt II, OS 1.17, on 2026-11-16 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/note-accumulator/note-accumulator-1.1.1-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "5e52d94a0991469c2efc83531d96fb42ffacc6de11aa287de6df54929f500f23",
+      "summary": "Each enabled audio step remembers its own pitch increment between visits. Positive values climb, negative values descend, and the pitch wraps to the original note at the chosen range.",
+      "on_unit": "sumedho ran version 1.1.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/note-accumulator/note-accumulator-1.1.1-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "1f9004c33e91eb8f7eba0ba44c8c0f0dcd2c3731116218f510ab04b7fbdd471e",
+      "summary": "Each enabled audio step remembers its own pitch increment between visits. Positive values climb, negative values descend, and the pitch wraps to the original note at the chosen range.",
+      "on_unit": "sumedho ran version 1.1.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/phaser/phaser-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "a2582fe34f1b3f24a39d27cad224457581653b706d31a76eff521048275d0c17",
+      "summary": "A stereo phaser for the Rytm's send bus: 2 to 8 all-pass stages swept by an LFO you can square and slow.",
+      "on_unit": "stigmagit ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-29 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/quick-fill-trig-condition/quick-fill-trig-condition-0.2.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "0480e613140879da6d728c63b990113f080f98d0c12a543f0d03e22049ec1772",
+      "summary": "Hold a trig in GRID RECORDING: FILL locks FILL, NOT FILL, then no lock; UP and DOWN set a ratio such as 3:8.",
+      "on_unit": "No hardware run reported on its Modwerk page.",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/ram-machines/ram-machines-1.3.1-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "75cad6c7148709ea1e9188def89ebae200497ad78b295d9762a4af83dca15a6d",
+      "summary": "RAM-R1 records a temporary mono take from the master mix or inputs when triggered. RAM-P1 plays that shared take using the native sample controls.",
+      "on_unit": "sumedho ran version 1.3.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/ram-machines/ram-machines-1.3.1-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "0e6d4ca589b84da505b29e3b245b326635c1148730a86d87a93c8ff0dad221eb",
+      "summary": "RAM-R1 records a temporary mono take from the master mix or inputs when triggered. RAM-P1 plays that shared take using the native sample controls.",
+      "on_unit": "sumedho ran version 1.3.1 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/rave-stab/rave-stab-0.2.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "ac7cb38abfcef3f56cdf46876f7a13da32430d8642d6751530630854449566a8",
+      "summary": "SY RAVE: a six-voice digital chord stab, thirteen chords and nine voicings a step can lock, detune, saw to pulse, a strum and a pitch drop, through the Rytm's own analog filter and AMP.",
+      "on_unit": "chevyone ran version 0.2.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-02 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/sample-layer/sample-layer-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "e112d4380d8135c98e73641ab9cbc03335fcdcd1c8b4dca3fddde7080e169533",
+      "summary": "Sample engines for the SMPL key: the ENGINE page after SMPL's own picks SAMPLER (stock) or TRANSIENT for each sound, which shapes the sample alone apart from the analog voice.",
+      "on_unit": "chevyone ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-12-03 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/sample-tools/sample-tools-0.2.2-os1.53.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "dea6b2624b278bb2f469c166c792aa3b4f93cd585d62244bd4dc07c6264ceb73",
+      "summary": "Snap native SRC start, end and loop markers to nearby zero crossings. In the normal recording editor, apply an adjustable loop crossfade with one-level undo.",
+      "on_unit": "sumedho ran version 0.2.2 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/sample-tools/sample-tools-0.2.2-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "7a8c98d1a839b2f48b58a4464f958465c4f238961abe5ca3aacdb39e7c341d2d",
+      "summary": "Snap native SRC start, end and loop markers to nearby zero crossings. In the normal recording editor, apply an adjustable loop crossfade with one-level undo.",
+      "on_unit": "sumedho ran version 0.2.2 on a Digitakt 1, OS 1.53 and 1.54, on 2026-10-14 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "5096026874ef49d258913384bdc307d838a07422ff834cf42f560db4529bb785",
+      "summary": "Four SEQUENCER CONFIG checkboxes: silent pad and TRIG selects, outside and in LIVE RECORDING; MUTE ALL SOUND, so a muted track stays silent while trigs record; PAD LEAVES FX, so a pad takes you off the FX track.",
+      "on_unit": "npp1993 ran version 0.9.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-11-22 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/temp-save/temp-save-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "b7ce860c8b2350c6606f633a6a8aeab6ba9cb2822589e73deaa0253ce2367e86",
+      "summary": "FUNC + YES overwrites the pattern's and kit's saved copies, the ones stock's reloads go back to; FUNC + NO brings both back.",
+      "on_unit": "No hardware run reported on its Modwerk page.",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/track-names/track-names-0.1.3-experimental-os1.17.elemod",
+      "device": "digitakt-mk2",
+      "sha256": "51053686785d7f5b6a433ea0a43c6261f9e9044a2601c8a1692d926234c2226d",
+      "summary": "The Internal Mixer shows each track's own name instead of TRK1..TRK16, with the track number above every fader.",
+      "on_unit": "crisp909 ran version 0.1.3-experimental on a Digitakt II, OS 1.17, on 2026-11-13 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
+      "path": "sdk/imports/packages/wavefolder/wavefolder-0.1.0-experimental-os1.74.elemod",
+      "device": "analog-rytm-mk2",
+      "sha256": "3b5621c0ed3608c0931d2d1bd41998e9832560fbdafaa07dc1c3e0ae4ff90795",
+      "summary": "A wavefolder on the Rytm's send bus: past full level the sound folds back in, more as you push it, and the folds follow each hit's strength.",
+      "on_unit": "stigmagit ran version 0.1.0-experimental on an Analog Rytm MKII, OS 1.74, on 2026-10-30 (the hardware report on its Modwerk page).",
+      "thumb": null
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "sendbus-ar2-v0.1", "file": "sendbus-0.1.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.24",
+      "sha256": "3f15815882a0336e819e99f6a881844207d481d8545ee69b72cae3e3254415f1",
+      "summary": "A send bus for the Analog Rytm MKII: the FX track's A-H send effects that Modwerk's Rytm effects (Chorus, Flanger, Phaser, Wavefolder) plug into. On TELOS it is flashed with TELOS, not sent to the store.",
+      "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "voices-ar2-v0.1", "file": "voices-0.1.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.24",
+      "sha256": "9751cee6086e4505f01782da5e0adfcec95a1292e519950c0689208816ad27aa",
+      "summary": "Digital voices for the Analog Rytm MKII's machines: what Modwerk's Rytm machines (Analog BD, HH Alloy, Mono Synth, Rave Stab) run on. It can go in the TELOS store beside them.",
+      "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "amp-ar2-v0.1", "file": "amp-record-0.1.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.24",
+      "sha256": "1077f42fe9ee59a198c52a0e49b49fd78ff26a7d9d6a2ccab08d05cb80c8a094",
+      "summary": "The amp record for the Analog Rytm MKII: what Improved Amp and Sample Layer change the AMP page through. It can go in the TELOS store beside them.",
+      "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "drive-loader-ar2-v0.15", "file": "drive-loader-0.15.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.24",
+      "sha256": "0f3d069356e1fc83b216a53b462adc9c7e2edf2967c560cf4971416ede718063",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Rytm MKII is its Drive Loader, which links the .elemod files in the +Drive's /mods at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, and switch them on and off on its MODS page. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "drive-loader-a4mk2-v0.3", "file": "drive-loader-0.3.elemod",
+      "device": "analog-four-mk2", "needs_core": "0.12",
+      "sha256": "62184c4c50cb40c98ae106a01e2ea60e73e969c1cc90c3dcff07342c23a576e3",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII is its Drive Loader, which links the .elemod files in the +Drive's /mods at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, and switch them on and off on its MODS page. Guide: docs/TELOS.md.",
+      "on_unit": "Not yet run on a unit. Every step ran in the emulator."
     }
   ]
 }
