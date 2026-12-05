@@ -1,0 +1,15 @@
+[
+ {
+  "id": "modwerk",
+  "label": "Modwerk's mods",
+  "blurb": "Mods from Modwerk's repository (repeat98/modwerk), each by its own author, pinned at one commit, with the companions only they need. elekloader checked that they link and whether they load from the TELOS store; it didn't make them, and doesn't support them.",
+  "repos": [
+   "repeat98/modwerk"
+  ],
+  "files": [
+   "sendbus-0.1.elemod",
+   "voices-0.1.elemod",
+   "amp-record-0.1.elemod"
+  ]
+ }
+]
