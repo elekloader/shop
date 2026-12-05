@@ -1331,11 +1331,11 @@
       "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
     },
     {
-      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "lfo-rnd-1.2-os1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.4",
-      "sha256": "3cd138058c31d0f992f1a66e165b2764a769e7dd763269a72f33c75d86b36a08",
+      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "lfo-rnd-1.5-os1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.17",
+      "sha256": "735c05d18d0e94e0df17863de264bdd90173d75840f299d46c410ec5f510528e",
       "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+      "on_unit": "As of 1.2: Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
     },
     {
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "main-rms-1.0-os1.74.elemod",
@@ -1352,16 +1352,16 @@
       "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
     },
     {
+      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "voice-dac-1.7-os1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.17",
+      "sha256": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
+      "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
+      "on_unit": "As of 1.4: Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+    },
+    {
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "velocity-humanise-1.2-os1.74.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.4",
       "sha256": "e711124d1b7b65ca571dab2494657774be84fcde9c3d576e60104967b0840515",
-      "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
-    },
-    {
-      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "voice-dac-1.4-os1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.6",
-      "sha256": "9649ce2a1fad2f0f3b7dbd4bceffdb5df44c5a3ff0075961acdc846d312a960c",
       "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
       "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
     },
