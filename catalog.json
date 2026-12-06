@@ -64,6 +64,22 @@
       "hold": "Other machine mods build on it: a maintainer checks each new version first."
     },
     {
+      "repo": "elekloader/elekloader", "tag": "machine-pages-v1.12", "file": "machine-pages-1.12.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "8844175831c0b9a7ca86964c8c6397b0d96d5dd2c0ce0d038d6e67477fb3df12",
+      "summary": "Lets machine mods built for it share one build: it draws each machine's SRC and LFO pages from what the machine describes. 1.12 lets machine mods from the TELOS store get their pages (with TELOS 0.4.2). Since 1.7, on OS 1.54, the shared SDK's machines gained mono machines, MIDI CCs 24-30 for knobs 9-15 and a lighter render. Every build with it gets the machine menu's filter tab, as with 1.7. Needs core 3.0 or newer (the OS 1.54 file, 4.4), which the shop takes for it. The shop keeps 1.2 and 1.7 beside it: the page picks the version a build takes.",
+      "on_unit": "Checked in digiemu on OS 1.53 and 1.54 with core 4.5 and TELOS 0.4.2: a machine mod from the store gets its pages. Not yet run on a unit.",
+      "hold": "Other machine mods build on it: a maintainer checks each new version first."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "machine-pages-v1.12", "file": "machine-pages-1.12-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.4",
+      "sha256": "5bed3e9df8732d7edf4214034ddf7ad51d4825ef2cf7dfb88d122fc7a2c49140",
+      "summary": "Lets machine mods built for it share one build: it draws each machine's SRC and LFO pages from what the machine describes. 1.12 lets machine mods from the TELOS store get their pages (with TELOS 0.4.2). Since 1.7, on OS 1.54, the shared SDK's machines gained mono machines, MIDI CCs 24-30 for knobs 9-15 and a lighter render. Every build with it gets the machine menu's filter tab, as with 1.7. Needs core 3.0 or newer (the OS 1.54 file, 4.4), which the shop takes for it. The shop keeps 1.2 and 1.7 beside it: the page picks the version a build takes.",
+      "on_unit": "Checked in digiemu on OS 1.53 and 1.54 with core 4.5 and TELOS 0.4.2: a machine mod from the store gets its pages. Not yet run on a unit.",
+      "hold": "Other machine mods build on it: a maintainer checks each new version first."
+    },
+    {
       "repo": "irpina/digislicer", "tag": "v2.5", "file": "digislicer-2.5.elemod",
       "device": "digitakt-mk1", "needs_core": "3.0",
       "sha256": "846a2ec329d5ebd490a5201169d053c7a9b4645a33469f4b33021a38167e658a",
@@ -1251,20 +1267,20 @@
       "on_unit": "All the mods above, on a Digitakt MKI, OS 1.54."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dt1-1.53.elemod",
+      "repo": "elekloader/telos", "tag": "v0.4.2", "file": "telos-0.4.2-dt1-1.53.elemod",
       "device": "digitakt-mk1", "needs_core": "4.5",
-      "sha256": "d5891666db14e355a2fb9e17c15dd6f2fd08c6296268cf1e2d3d5555a5e4b060",
-      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
-      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "sha256": "db51b13434cb651be6b1ec6313046f5a14549e20582006f84a35a1e2a254aac5",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. From 0.4.2, machine mods from the store get their own pages with machine-pages 1.12 flashed in the build. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on a Digitakt mk1; 0.4.2 (machine mods from the store) is checked in digiemu only, on OS 1.53 and 1.54.",
+      "thumb": {"tag": "v0.4.2", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-dt1-1.54.elemod",
+      "repo": "elekloader/telos", "tag": "v0.4.2", "file": "telos-0.4.2-dt1-1.54.elemod",
       "device": "digitakt-mk1", "needs_core": "4.5",
-      "sha256": "72bf18e82a5888a529b99d2cf6130a1c87fa54b711fed5a3758cacfcf6f19364",
-      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. Guide: docs/TELOS.md.",
-      "on_unit": "0.4 ran on a Digitakt mk1. Both OS files (1.53, 1.54) ran every step in the emulator.",
-      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "sha256": "7539350835f33ff39263dd610b0f6bf5c9c993a292056dc57a794dbc34337415",
+      "summary": "Flash once, then keep your mods on the unit: TELOS keeps a store of .elemod files on the Digitakt mk1 and links the ones switched on at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them in SETTINGS > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS?). A crash in the first 10 s after a boot gives one boot without mods. From 0.4.2, machine mods from the store get their own pages with machine-pages 1.12 flashed in the build. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on a Digitakt mk1; 0.4.2 (machine mods from the store) is checked in digiemu only, on OS 1.53 and 1.54.",
+      "thumb": {"tag": "v0.4.2", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
       "repo": "irpina/elekloader", "tag": "core-ot-v0.3.1", "file": "core-ot-0.3.1.elemod", "kind": "core",
