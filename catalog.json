@@ -1673,6 +1673,20 @@
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
+      "repo": "elekloader/telos", "tag": "v0.4", "file": "telos-0.4-ot-1.40c.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "00ca3f0048ea58d4bbe94f8d3a1db75d4afc8577383d7564be27558978060dbc",
+      "summary": "Flash once, then keep your mods on the CF card: TELOS on the Octatrack links the .elemod files in /ELEKLOADER/MODS/ that are switched on, each time the unit starts, with no new firmware. Copy mods to the card (USB DISK MODE or a card reader), switch them on in MAIN MENU > MODS and APPLY, and a project remembers its mods (LOAD PROJECT MODS?). Hold [NO] at power-on to skip the mods once. It needs settings-ot, which comes with it. Guide: docs/TELOS.md.",
+      "on_unit": "0.4 ran on an Octatrack.",
+      "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "settings-ot-v0.2", "file": "settings-0.2.elemod",
+      "device": "octatrack", "needs_core": "0.41",
+      "sha256": "ef0d24f1bba72cd7fd9132ae81793a89eb8e2c6465afdd3ec282e95589f9a8f3",
+      "summary": "The settings of every Octatrack mod in one place: a MODS category in the MAIN MENU lists each mod's settings under its name and keeps them on the card or with the project. TELOS needs it for its MODS page."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/analog-bd/analog-bd-0.2.3-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
