@@ -30,11 +30,15 @@ the layout the checks expect.
 
 - `.github/workflows/mod-submission.yml` and `shop-updates.yml` check out elekloader's `main` and run its
   `packaging/submit_mod.py` and `packaging/shop_updates.py` on this `catalog.json`.
-- `.github/workflows/check.yml` runs elekloader's unit tests on this list for every pull request.
-- `.github/workflows/pages.yml` builds the shop's own site, <https://elekloader.github.io/shop/>: elekloader's web
-  page, from a checkout of elekloader at the commit or tag in `elekloader.ref` (a pull request here moves it), with
-  this list, and pushes it to the branch `gh-pages`, which Pages serves (one commit, replaced on every deploy).
-  It runs on every push to `main`; the bots start it after their own merges.
+- `site/` is the shop's page: `index.html`, `style.css`, `app.js`, `splash.js`, `gif.js`, `telos.js` and
+  `devices/` (the front page's pictures). **To change the site, change it here**: a merge to `main` deploys it, and
+  nothing in elekloader's repository needs to change.
+- `.github/workflows/check.yml` runs elekloader's unit tests on this list and this page for every pull request.
+- `.github/workflows/pages.yml` builds the shop's own site, <https://elekloader.github.io/shop/>: the page in
+  `site/` and this list, put together by elekloader's `packaging/build_web.py` (`--web`, through `ELEKLOADER_WEB`)
+  with elekloader's engine, from a checkout of elekloader at the commit or tag in `elekloader.ref`. That file moves
+  only for a new engine (a pull request here moves it). The site goes to the branch `gh-pages`, which Pages serves
+  (one commit, replaced on every deploy). It runs on every push to `main`; the bots start it after their own merges.
 - elekloader's `pages.yml` still reads this repository's `main` (its repository variable `SHOP_REPO`) for
   <https://elekloader.github.io/elekloader/>, and a merge here starts it with the secret `SITE_DISPATCH`: the bots'
   own merges start it themselves, and `site.yml` starts it for any other change to the list on `main` (or by hand:

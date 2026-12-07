@@ -1,4 +1,5 @@
-# The shop's own site, https://elekloader.github.io/shop/: elekloader's web page built with this repository's list.
+# The shop's own site, https://elekloader.github.io/shop/: this repository's page (site/) and its list, built by
+# elekloader's engine and tools.
 #
 # It checks out elekloader at the commit or tag elekloader.ref names (a pull request here moves it), so a deploy
 # never runs engine code nobody chose; takes the core mods from elekloader's latest release, each listed mod and
@@ -38,6 +39,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ELEKLOADER_CATALOG: ${{ github.workspace }}/catalog.json
+      # the page is this repository's: build_web.py and elekloader's page tests take it from here
+      ELEKLOADER_WEB: ${{ github.workspace }}/site
       SHOP_REPO: ${{ github.repository }}
       SHOP_COMMIT: ${{ github.sha }}
       ELEKLOADER_REPOSITORY: elekloader/elekloader
@@ -65,7 +68,7 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Unit tests (elekloader's, on this list)
+      - name: Unit tests (elekloader's, on this list and this page)
         working-directory: el
         run: python tests/test_units.py
       - name: The core mods, from elekloader's latest release
