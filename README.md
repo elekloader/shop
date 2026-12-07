@@ -41,7 +41,8 @@ the layout the checks expect.
   (one commit, replaced on every deploy). It runs on every push to `main`; the bots start it after their own merges.
 - elekloader's `pages.yml` still reads this repository's `main` (its repository variable `SHOP_REPO`) for
   <https://elekloader.github.io/elekloader/>, and a merge here starts it with the secret `SITE_DISPATCH`: the bots'
-  own merges start it themselves, and `site.yml` starts it for any other change to the list on `main` (or by hand:
+  own merges start it themselves, and `site.yml` starts it for any other change to the list or to `site/` on `main`
+  (the builder is built from this page too; or by hand:
   Actions > Redeploy the site).
 
 ## Platforms
