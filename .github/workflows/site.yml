@@ -1,4 +1,5 @@
-# A change to the list on main (a maintainer's merge, or a push) redeploys elekloader's site: it starts
+# A change to the list or to the page (site/) on main (a maintainer's merge, or a push) redeploys elekloader's
+# site, the builder, which is built from both: it starts
 # elekloader/elekloader's pages workflow with the secret SITE_DISPATCH (a token that may only start workflows
 # there). The bots' own merges (mod-submission.yml, shop-updates.yml) start pages themselves: a push made with
 # a workflow's token starts no workflow, so this never runs twice for one merge.
@@ -7,7 +8,7 @@ name: Redeploy the site
 on:
   push:
     branches: [main]
-    paths: [catalog.json, sections.json]
+    paths: [catalog.json, sections.json, 'site/**']
   workflow_dispatch:
 
 permissions: {}
