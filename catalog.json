@@ -2144,6 +2144,13 @@
       "thumb": null
     },
     {
+      "repo": "sumuglitch/digitakt_mk1_mods", "tag": "v1.5.0", "file": "digitakt-qol-1.5.0.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.5",
+      "sha256": "bc84b9a7d9be292eb6d36bffd7b99f2555e000470c68c4dcb0ddeec6f3cc0245",
+      "summary": "Native trig LED feedback for Digitakt MK1 with stock red ordinary trigs and distinct colors for P-locks, microtiming, and conditions/probability.",
+      "on_unit": "Tested on a Digitakt MK1 running OS 1.54."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
