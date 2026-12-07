@@ -2208,6 +2208,76 @@
       "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII (the A4 Drive Loader 0.3 under TELOS's name) links the .elemod files in its +Drive store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
       "on_unit": "Runs on a unit (OS 1.56), as TELOS's a4mk2/README.md records.",
       "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-apply-scene-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "8a95e5d9801a5d8f8c951c292b944601635b8b188603fcf6448c0585e63e6912",
+      "summary": "SCENE A or B + YES: that scene's locks become the active Part's base; both scene keys + YES: the crossfader blend.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42)."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-bar-led-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "826fccccdc1e911182c9cab731645c9de173568eaf94df6390f10c59a70bf5b6",
+      "summary": "The tempo LED flashes green on the pattern's 1 while playing; the other beats stay red.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42). Modwerk's manifest reports its own build tested on hardware."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-direct-jump-kyoti-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "6ced91f5121fffb986c4329083254352ec49b6e34711aabf4ec835950b71cc69",
+      "summary": "Clock-locked DIRECT JUMP ([PTN]+[YES]): a cued pattern lands on the next step exactly where it would be had it played since PLAY or the last pattern change.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42)."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-previewvol-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "2151d80f44a5d5bda9bd180b08ea1dda41def3f566b105bfc9df0822f016c39f",
+      "summary": "Sample previews (FUNC+YES, CUE+YES) play at the default AMP VOL, not the active track's.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42)."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-quantize-live-rec-toggle-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "b1c60d14feb8413074a0e04c418d1ef406cdfccb4935df42b5ab984891865ee9",
+      "summary": "QUANTIZE LIVE REC from the front panel: hold [REC], tap [PLAY] to see it, tap again while the toast is up to invert it.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42)."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-recorder-loop-fix-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "04c4a061ff0c8b598a90cf65a0cde2ec78707d9660f0f257d0a284f53256dcee",
+      "summary": "ColdFire caves: the recorder loop click -- seek on a same-sample FLEX re-bind, keep its counter, record exactly the arm spacing, and repeat the last sample where sound-on-sound would play a zero.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42). Modwerk's manifest reports its own build tested on hardware."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-slow-lfo-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "2ff97516ee3c6217af7be6b740734f9c3b4955969fadb4e65feed9f64b37a133",
+      "summary": "LFO MULT gains 1/2X, 1/4X and 1/8X on audio and MIDI tracks: LFOs up to eight times slower.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42). Modwerk's manifest reports its own build tested on hardware."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-temp-save-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "78030eb269bcc41b12ead1a9a451e2538ce445fafae9dad71b832a37b3c6949b",
+      "summary": "FUNC + YES temp-saves the active pattern and its Part; FUNC + NO reloads them.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42). Modwerk's manifest reports its own build tested on hardware."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-track-solo-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "3a28217fb216b7207ac77c047165b818f8a7489c6a6d677b538c79c81ec04e28",
+      "summary": "Hold a track for 0.5 seconds, tap other tracks to join, release to restore.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42). Modwerk's manifest reports its own build tested on hardware."
+    },
+    {
+      "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-vector-e202fa6.elemod",
+      "device": "octatrack", "needs_core": "0.42",
+      "sha256": "735d7bb586d55b637bc08980b1e9990832d66b6bda2470118c9176336f390209",
+      "summary": "Editable generative sample patterns; SRC generator and stock edit view.",
+      "on_unit": "Not yet run on a unit as this file (converted onto core-ot 0.42)."
     }
   ]
 }
