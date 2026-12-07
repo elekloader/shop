@@ -1,4 +1,4 @@
-# The list, checked by elekloader's unit tests (its main), as elekloader's own tests checked web/catalog.json:
+# The list and the page (site/), checked by elekloader's unit tests (its main), as elekloader's own tests checked web/catalog.json:
 # its layout (the form's bot writes it), its sections, and every rule the tests hold the shop's list to.
 #
 # A pull request the form's bot or the daily updates open starts no workflow by itself (the workflow's token
@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       ELEKLOADER_CATALOG: ${{ github.workspace }}/catalog.json
+      ELEKLOADER_WEB: ${{ github.workspace }}/site
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: elekloader's unit tests, on this list
+      - name: elekloader's unit tests, on this list and this page
         run: python el/tests/test_units.py
       - name: The platforms (platforms.json), and this list's items against them
         run: python .github/platforms_check.py platforms.json catalog.json
