@@ -1687,6 +1687,13 @@
       "summary": "The settings of every Octatrack mod in one place: a MODS category in the MAIN MENU lists each mod's settings under its name and keeps them on the card or with the project. TELOS needs it for its MODS page."
     },
     {
+      "repo": "YanHugman/hugman-ms-mods", "tag": "v1.4", "file": "hugman-project-name-2.2.elemod",
+      "device": "model-samples",
+      "sha256": "89cf86cd7c47dc09dd9f261cd538e833ca69a46ed38d98a2d7c9b9b0f775ea10",
+      "summary": "Shows the current project number and name at the top left of the main screen, for example 01:STOCK.",
+      "on_unit": "Tested on my own Model:Samples running OS 1.13."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/analog-bd/analog-bd-0.2.3-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
