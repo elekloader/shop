@@ -385,21 +385,35 @@ function clashes(x) {
 }
 const clashNote = cs => `Can't go in your build with ${cs.map(c => c.title).join(', ')}: ${cs[0].why}.`;
 
-// One card per mod on a device, whatever its versions: -> for each mod its versions, the newest first, each the
-// files of that version for the device's OS versions (a mod's ports), oldest OS first. A mod is its id, whichever
-// repository a version comes from (seq events 0.1 and 0.2 have different authors; a build holds one of an id); a
-// section's mods stay the section's.
-const modKey = e => [(sectionOf(e.repo) || {}).id || '', e.id || e.title, e.device].join('|');
+// One card per mod, whatever its devices and versions: -> for each mod its devices, in the order the list has
+// them, each {device, vs}: that device's versions, the newest first, each the files of that version for the device's
+// OS versions (a mod's ports), oldest OS first. A mod is its id, whichever repository a version comes from (seq
+// events 0.1 and 0.2 have different authors; a build holds one of an id). A section's mods stay the section's, and
+// there a mod is its repository's (a splash and a full-screen picture may share an id).
+const modKey = e => (s => [s ? s.id : '', s ? e.repo : '', e.id || e.title].join('|'))(sectionOf(e.repo));
+const verKey = e => modKey(e) + '|' + e.device;
 function shopGroups(items) {
   const m = new Map();
   for (const e of items) {
     const k = modKey(e), v = e.version || '';
     if (!m.has(k)) m.set(k, new Map());
-    if (!m.get(k).has(v)) m.get(k).set(v, []);
-    m.get(k).get(v).push(e);
+    const devs = m.get(k);
+    if (!devs.has(e.device)) devs.set(e.device, new Map());
+    if (!devs.get(e.device).has(v)) devs.get(e.device).set(v, []);
+    devs.get(e.device).get(v).push(e);
   }
-  return [...m.values()].map(vs => [...vs.values()].map(g => g.sort((a, b) => cmpVer(a.os || '', b.os || '')))
-    .sort((a, b) => cmpVer(b[0].version || '', a[0].version || '')));
+  return [...m.values()].map(devs => [...devs].map(([device, vs]) => ({ device,
+    vs: [...vs.values()].map(g => g.sort((a, b) => cmpVer(a.os || '', b.os || '')))
+      .sort((a, b) => cmpVer(b[0].version || '', a[0].version || '')) })));
+}
+
+// The device a card for several shows (its version, OS, button and details are that device's): the filter's device;
+// else the one picked on the card (devPick, until the page is left); else your stock file's; else the list's first.
+const devPick = new Map();
+function shownDevice(devs) {
+  const sd = dev(), want = devPick.get(modKey(devs[0].vs[0][0]));
+  return devs.find(d => d.device === lib.device) || devs.find(d => d.device === want)
+    || (sd && devs.find(d => d.device === sd.key)) || devs[0];
 }
 
 // The version a card with several shows: the one picked in its dropdown (verPick, until the page is left); else the
@@ -407,7 +421,7 @@ function shopGroups(items) {
 const verPick = new Map();
 const verInBuild = g => g.some(x => { const d = owned(x); return !!d && st.enabled.has(d.path); });
 function shownVersion(vs) {
-  const sd = dev(), want = verPick.get(modKey(vs[0][0]));
+  const sd = dev(), want = verPick.get(verKey(vs[0][0]));
   return vs.find(g => (g[0].version || '') === want) || vs.find(verInBuild)
     || (sd && vs.find(g => g.some(x => x.available && x.device === sd.key && x.os === st.stock.os)))
     || vs.find(g => g.some(x => x.available)) || vs[0];
@@ -427,11 +441,12 @@ function shopPick(g) {
 // (a mod not from the shop and not built in), with what the cards show.
 function libEntries() {
   const out = [];
-  for (const vs of shopGroups(shop.items.filter(e => !telosOwn(e)))) {
+  for (const devs of shopGroups(shop.items.filter(e => !telosOwn(e)))) {
+    const { vs } = shownDevice(devs);
     const g = shownVersion(vs), e = g[g.length - 1];
     const osOf = v => v.map(x => x.os).filter(Boolean).join(', ');
     const sameOs = vs.every(v => osOf(v) === osOf(vs[0]));     // the dropdown names a version's OS when they differ
-    out.push({ shop: g, key: modKey(e), title: e.title || e.id, id: e.id || e.title, version: e.version || '',
+    out.push({ shop: g, key: verKey(e), mod: modKey(e), devices: devs.map(d => d.device), title: e.title || e.id, id: e.id || e.title, version: e.version || '',
       versions: vs.map(v => ({ version: v[0].version || '', os: sameOs ? '' : osOf(v), inBuild: verInBuild(v) })),
       device: e.device, category: kindOf(e.category), author: e.author || '', license: e.license || '',
       summary: e.summary || e.description || '', oses: g.map(x => x.os).filter(Boolean),
@@ -450,6 +465,7 @@ function libEntries() {
     ds.sort((a, b) => cmpVer(a.os || '', b.os || ''));
     const d = ds[0];
     out.push({ own: ds, title: d.title || d.id, id: d.id, version: d.version || '', device: d.for_device,
+      devices: [d.for_device],
       category: kindOf(d.category) || (d.format === 1 ? 'Whole build' : ''), author: d.author || '',
       license: d.license || '', summary: d.description || '', oses: ds.map(x => x.os).filter(Boolean),
       available: true });
@@ -532,7 +548,7 @@ function setFilter(k, v) {
 
 function filtered(entries) {
   const q = lib.query.trim().toLowerCase();
-  return entries.filter(en => (!lib.device || en.device === lib.device)
+  return entries.filter(en => (!lib.device || en.devices.includes(lib.device))
     && (!lib.type || (lib.type === OWN ? !!en.own : !en.own && en.category === lib.type))
     && (!q || [en.title, en.id, en.summary, en.category, en.author].join(' ').toLowerCase().includes(q)));
 }
@@ -1173,7 +1189,7 @@ function renderLibrary() {
   const devs = pickable();
   renderStart(all);
   renderSections(every);
-  const forDev = lib.device ? all.filter(en => en.device === lib.device) : all;
+  const forDev = lib.device ? all.filter(en => en.devices.includes(lib.device)) : all;
   const kinds = [...new Set(all.filter(en => !en.own).map(en => en.category).filter(Boolean))];
   const ownN = forDev.filter(en => en.own).length;
   // the opt-in groups: a chip each, which brings its mods onto the shelves (and its count of mods)
@@ -1190,12 +1206,12 @@ function renderLibrary() {
       } }, on ? '✓ ' + g.label : '+ ' + g.label, el('span', { class: 'n' }, String(n)));
   }));
   // the devices with mods (or the one picked): a device without any would only be an empty list
-  const withMods = devs.filter(d => d.key === lib.device || all.some(en => en.device === d.key));
+  const withMods = devs.filter(d => d.key === lib.device || all.some(en => en.devices.includes(d.key)));
   // what the filter field offers: each device with its count of mods (yours marked), and the kinds, the biggest first
   const kindN = k => forDev.filter(en => !en.own && en.category === k).length;
   facets = {
     devices: withMods.map(d => ({ key: d.key, name: d.name + (sd && sd.key === d.key ? ' (yours)' : ''),
-      n: all.filter(en => en.device === d.key).length })),
+      n: all.filter(en => en.devices.includes(d.key)).length })),
     kinds: [...kinds.filter(k => kindN(k)).sort((a, b) => kindN(b) - kindN(a) || a.localeCompare(b))
       .map(k => ({ k, label: k, n: kindN(k), hue: KIND_HUE[k] ?? 330 })),
     ...ownN ? [{ k: OWN, label: 'Your files', n: ownN, hue: null }] : []] };
@@ -1223,7 +1239,7 @@ function renderLibrary() {
   // each section, as one row that opens its page; with a search, what matches there
   $('lib-sections').replaceChildren(...shop.sections.map(x => {
     const q = lib.query.trim().toLowerCase();
-    const ens = every.filter(en => en.section === x.id && (!lib.device || en.device === lib.device)
+    const ens = every.filter(en => en.section === x.id && (!lib.device || en.devices.includes(lib.device))
       && (!q || [en.title, en.id, en.summary, en.category, en.author].join(' ').toLowerCase().includes(q)));
     if (!ens.length) return '';
     return sectionPromo(x, ens, !!lib.query.trim());
@@ -1296,7 +1312,7 @@ function renderHome(every) {
   const sd = dev();
   for (const { t, meta, a } of homeTiles) {
     if (t.soon) continue;
-    const n = every.filter(en => !en.own && en.device === t.key).length;
+    const n = every.filter(en => !en.own && en.devices.includes(t.key)).length;
     const yours = !!sd && sd.key === t.key;
     a.classList.toggle('yours', yours);
     const telos = telosItems().some(i => i.device === t.key);
@@ -1449,7 +1465,7 @@ function sectionPromo(x, ens, searching) {
 
 function renderSections(every) {
   const sid = sectionId(), on = view() === 'section';
-  const forDev = en => !lib.device || en.device === lib.device;
+  const forDev = en => !lib.device || en.devices.includes(lib.device);
   const count = x => every.filter(en => en.section === x.id && forDev(en)).length;
   const open = openSection();    // the section whose page, or one of whose tools, is showing
   // a section's pages: its mods, then its tools (a row of chips on each page)
@@ -1481,8 +1497,8 @@ function renderSections(every) {
   const mine = every.filter(en => en.section === x.id);
   const sd = dev();
   // the filter field offers this section's devices here
-  secDevices = pickable().filter(d => d.key === lib.device || mine.some(en => en.device === d.key))
-    .map(d => ({ key: d.key, name: d.name + (sd && sd.key === d.key ? ' (yours)' : ''), n: mine.filter(en => en.device === d.key).length }));
+  secDevices = pickable().filter(d => d.key === lib.device || mine.some(en => en.devices.includes(d.key)))
+    .map(d => ({ key: d.key, name: d.name + (sd && sd.key === d.key ? ' (yours)' : ''), n: mine.filter(en => en.devices.includes(d.key)).length }));
   const q = lib.query.trim().toLowerCase();        // the device and the search; the Mod Shop's kinds are not here
   const shown = sorted(mine.filter(en => forDev(en)
     && (!q || [en.title, en.id, en.summary, en.category, en.author].join(' ').toLowerCase().includes(q))));
@@ -1555,8 +1571,17 @@ function card(en) {
             ...en.versions.map(v => el('option', { value: v.version, selected: v.version === en.version },
               ['v' + v.version, v.os && 'OS ' + v.os, v.inBuild && 'in build'].filter(Boolean).join(' · '))))
               : '',
-            el('p', { class: 'meta' }, [deviceName(en.device), en.oses.length ? 'OS ' + en.oses.join(', ') : '']
-              .filter(Boolean).join(' · '))),
+            en.devices.length > 1
+              // a mod for several devices: each named, the shown one marked; another shows on a click (the filter's
+              // device stays the shown one while a device is filtered)
+              ? el('p', { class: 'meta devs' }, ...en.devices.map(k => el('button', { type: 'button',
+                class: 'dev' + (k === en.device ? ' on' : ''), 'data-mod': en.mod, 'data-dev': k,
+                'aria-pressed': String(k === en.device), disabled: !!lib.device && k !== en.device,
+                title: k === en.device ? `Showing the ${deviceName(k)}'s` : `Show the ${deviceName(k)}'s`,
+                onclick: () => pickDevice(en.mod, k) }, deviceName(k))),
+              en.oses.length ? el('span', {}, 'OS ' + en.oses.join(', ')) : '')
+              : el('p', { class: 'meta' }, [deviceName(en.device), en.oses.length ? 'OS ' + en.oses.join(', ') : '']
+                .filter(Boolean).join(' · '))),
           button),
         el('p', { class: 'summary' }, en.summary),
         s.otherOs ? el('p', { class: 'note' }, `Made for OS ${pick.os}; your stock file is OS ${st.stock.os}.`) : '',
@@ -1580,6 +1605,15 @@ function pickVersion(key, version) {
   renderLibrary();
   const again = [...document.querySelectorAll('select.ver-pick')].find(x => x.dataset.mod === key && x.offsetParent);
   if (again) again.focus();                        // the cards were drawn again: the keyboard stays on the dropdown
+}
+
+// a card's device names: the card shows that device's version, OS, button and details
+function pickDevice(mod, device) {
+  devPick.set(mod, device);
+  renderLibrary();
+  const again = [...document.querySelectorAll('button.dev')].find(x => x.dataset.mod === mod && x.dataset.dev === device
+    && x.offsetParent);
+  if (again) again.focus();
 }
 
 // Send to TELOS: the card's files the TELOS store takes (the shop's 'telos', not refused), the one for your stock
