@@ -1175,9 +1175,10 @@ function renderHome(every) {
 // the device's coloured parts as a second mask over it. Nothing here runs while the mouse is still:
 // - the mouse's light glints in the device's colour on the border of the devices near it (<art>-edge-poster.webp:
 //   the outline without the panel's lines; style.css, --lx/--ly on .device-pic.lit);
-// - the mouse moving past a picture nudges it the way it goes, with a few degrees of tilt, and it settles back.
+// - the picture in the tile the mouse is in follows it: a few pixels toward the mouse and lifted a little, with some tilt, and back
+//   to its place when the mouse leaves the tile. The other tiles' pictures stay put.
 //   The script only sets where to (--tx/--ty/--rx/--ry, a few times a second); the browser's own transition moves it.
-// Without a mouse the pictures are still. When the visitor asked for less motion, the light stays and the nudge
+// Without a mouse the pictures are still. When the visitor asked for less motion, the light stays and the following
 // goes (?motion in the address brings it back, for trying it where the browser asks for less).
 function deviceThumbs(thumbs) {
   const url = (t, part) => `url("${site(`devices/${t.dataset.art}-${part}.webp`)}")`;
@@ -1187,27 +1188,29 @@ function deviceThumbs(thumbs) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const less = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const force = new URLSearchParams(location.search).has('motion');
-  const grid = $('home-devices'), nudge = !less || force;
+  const grid = $('home-devices'), follow = !less || force;
   grid.classList.add('lights');
-  grid.classList.toggle('moving', nudge);
+  grid.classList.toggle('moving', follow);
   grid.classList.toggle('forced', less && force);
-  const NEAR = 230;                                // px from a picture within which the mouse lights and nudges it
-  let rects = null, mx = 0, my = 0, px = 0, py = 0, queued = false, pushed = 0, rest = 0;
+  const NEAR = 230;                                // px from a picture within which the mouse lights it
+  let rects = null, mx = 0, my = 0, queued = false, pushed = 0, last = 0;
   const still = t => {
-    if (!t.nudged) return;
-    t.nudged = false;
+    if (!t.held) return;
+    t.held = false;
+    t.parentNode.classList.remove('held');
     for (const v of ['--tx', '--ty', '--rx', '--ry']) t.parentNode.style.removeProperty(v);
   };
   function update() {
     queued = false;
     if ($('view-home').hidden) return;
-    // where each picture is: read again only after a scroll or a resize (the tile holds its box; the box itself moves)
+    // where each picture and its tile are: read again only after a scroll or a resize (the tile holds its box; the
+    // box itself moves)
     rects ||= thumbs.map(t => {
       const box = t.parentNode, r = box.parentNode.getBoundingClientRect();
-      return { x: r.left + box.offsetLeft, y: r.top + box.offsetTop, w: box.offsetWidth, h: box.offsetHeight };
+      return { x: r.left + box.offsetLeft, y: r.top + box.offsetTop, w: box.offsetWidth, h: box.offsetHeight,
+        tx: r.left, ty: r.top, tw: r.width, th: r.height };
     });
-    const now = performance.now(), push = nudge && now - pushed > 90;
-    const vx = mx - px, vy = my - py;              // how the mouse moved since the last nudge
+    const now = performance.now(), push = follow && now - pushed > 90;
     thumbs.forEach((t, i) => {
       const r = rects[i], box = t.parentNode;
       const ox = Math.max(r.x - mx, 0, mx - r.x - r.w), oy = Math.max(r.y - my, 0, my - r.y - r.h);
@@ -1218,27 +1221,26 @@ function deviceThumbs(thumbs) {
         box.style.setProperty('--ly', Math.round(my - r.y) + 'px');
       }
       if (!push) return;
-      if (!near) { still(t); return; }
-      const cx = mx - r.x - r.w / 2, cy = my - r.y - r.h / 2;
-      const f = 0.14 * Math.exp(-(cx * cx + cy * cy) / (2 * 200 * 200));      // weaker with distance
-      const tx = Math.max(-6, Math.min(6, vx * f)), ty = Math.max(-5, Math.min(5, vy * f));
-      t.nudged = true;
-      box.style.setProperty('--tx', tx.toFixed(1) + 'px');
-      box.style.setProperty('--ty', ty.toFixed(1) + 'px');
-      box.style.setProperty('--ry', (tx / 6 * 5).toFixed(1) + 'deg');
-      box.style.setProperty('--rx', (-ty / 5 * 4).toFixed(1) + 'deg');
+      // only in the tile the mouse is in: -1..1 across it and down it, from its middle
+      const ax = (mx - r.tx) / r.tw * 2 - 1, ay = (my - r.ty) / r.th * 2 - 1;
+      if (Math.abs(ax) > 1 || Math.abs(ay) > 1) { still(t); return; }
+      if (!t.held) { t.held = true; box.classList.add('held'); }
+      box.style.setProperty('--tx', (ax * 9).toFixed(1) + 'px');
+      box.style.setProperty('--ty', (ay * 7).toFixed(1) + 'px');
+      box.style.setProperty('--ry', (ax * 6.5).toFixed(1) + 'deg');
+      box.style.setProperty('--rx', (-ay * 5).toFixed(1) + 'deg');
     });
-    if (push) {
-      pushed = now; px = mx; py = my;
-      clearTimeout(rest);                          // the mouse stopped: everything settles back
-      rest = setTimeout(() => thumbs.forEach(still), 260);
+    if (push) pushed = now;
+    else if (follow) {                             // skipped this time: come back once, so the last place is the mouse's
+      clearTimeout(last);
+      last = setTimeout(update, 100);
     }
   }
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY;
-    if (!pushed) { px = mx; py = my; pushed = 1; }  // the first movement seen: nothing to measure it from yet
     if (!queued) { queued = true; requestAnimationFrame(update); }
   }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => thumbs.forEach(still));   // out of the window
   const shifted = () => { rects = null; };
   $('content').addEventListener('scroll', shifted, { passive: true });
   addEventListener('scroll', shifted, { passive: true });
