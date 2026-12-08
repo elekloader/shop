@@ -603,6 +603,106 @@ function motifOf(en) {
   return MOTIFS.find(m => m.re.test(words)) || null;
 }
 
+// A card's picture by what the mod does (site/covers/<id>.webp, 704x352): the cover whose keyword is in the mod's
+// name or id (a summary mentions too much in passing to go by). A card with its author's picture keeps that.
+const COVERS = [
+  ['slice-editor', /slicer|slice editor|slice markers/], ['granular', /granular|grains|digiswarm/],
+  ['sample-trim', /sample trim|sample start|sample end/], ['reverse-playback', /\breverse/],
+  ['time-stretch', /time ?stretch|\bstretch/], ['resampling', /resampl/],
+  ['arpeggiator', /arpeggi|digiarp/], ['euclidean', /euclid/], ['turing-sequencer', /turing/],
+  ['polymeter', /polymeter|track length/], ['retrig', /retrig|ratchet|\broll\b/],
+  ['trig-conditions', /trig condition|trig chance|probability/], ['wavetable', /wavetable|digiwave/],
+  ['wavefolder', /wavefold|\bfold/], ['filter-sweep', /filter sweep|low-pass filter|cutoff sweep/],
+  ['lfo', /\blfos?\b|modulation/], ['envelope', /\badsr\b|envelope/],
+  ['string-synthesis', /karplus|plucked string|string machine/], ['parameter-locks', /parameter lock|p-lock|plock/],
+  ['control-all', /control all|ctrl[ -]all/], ['kit-ab', /kit a\/b|kit compare/],
+  ['delay-taps', /\bdelay|\becho|tape delay/], ['reverb', /reverb|diffusion|digihalo/],
+  ['sidechain', /sidechain|ducking/],
+  // the Octatrack's USB audio layouts, by what the id says goes over the cable
+  ['usb-audio-tracks', /usb-(audio-out|io)-tracks(?!-main)/], ['usb-audio-main-cue', /usb-(audio-out|io)-main-cue/],
+  ['usb-audio-master', /usb-audio-out-master/], ['usb-audio-out', /usb-audio-out-main(?!-cue)/],
+  ['usb-audio-io', /usb-io-/],
+  ['usb-audio', /usb[- ](audio|io)|crossbar/], ['midi-loopback', /loopback/], ['eq', /\beq\b|equali[sz]er/],
+  ['compressor', /compressor/], ['fm-synthesis', /\bfm\b/], ['meter-and-scope', /tuner|\bscope|spectrum/],
+  ['velocity-humanise', /humani[sz]e|random velocity/], ['transpose-and-scale', /transpose|quantiz/],
+  ['scenes-and-crossfader', /crossfade|\bscenes?\b/], ['solo-and-mute', /\bsolo\b|\bmute/],
+  ['games', /arcade|\bgames?\b/],
+  ['stutter-and-glitch', /stutter|glitch|beat repeat/], ['note-locks', /note ?lock/], ['send-effects', /fxsend|send fx/],
+  ['shimmer-and-ambience', /shimmer|cosm/], ['tape-character', /chroma|\btape\b|lo-?fi/],
+  ['mod-loader', /telos|drive[- ]loader/], ['boot-splash', /splash/], ['screen-mirror', /mirror|\bremote/],
+  ['sample-chain-and-kits', /sample chain/], ['clock-and-sync', /\bclock|\bsync|\bswing/],
+  ['chorus-flanger-phaser', /chorus|flanger|phaser/], ['looper-and-recorder', /looper/], ['choke-groups', /choke/],
+];
+// The mods given a cover by hand (mod id -> cover), where the name alone does not say it; the name's keyword does
+// the rest, so a new mod called "... arpeggiator" gets its picture without a line here.
+const COVER_FOR = {
+  'slice-loop': 'slice-editor', 'sample-tools': 'sample-trim',
+  digireel: 'time-stretch', 'octabam-repitch': 'time-stretch',
+  digineighbor: 'resampling', 'octabam-rlen-plen': 'resampling',
+  'digiarp-midi': 'arp-midi', midiarp: 'arp-midi', arpmenu: 'arp-menu', digitables: 'arp-pitch-table',
+  euclidacc: 'euclidean', 'euclid-accents': 'euclidean-2', mutiny: 'euclidean-2',
+  freqseq: 'turing-sequencer', dice: 'random-and-probability', fill: 'random-and-probability',
+  trigmodes: 'retrig',
+  density: 'trig-conditions-2', choke: 'choke-groups', blocks: 'choke-groups',
+  vilnis: 'wavefolder', undertone: 'wavefolder',
+  djfilter: 'filter-sweep', realunits: 'units-readout', 'filter-hz': 'units-readout',
+  lfoplus: 'lfo-waves', 'lfo-rnd': 'lfo-random', 'midi-lfo3': 'lfo-midi', digimatrix: 'lfo-matrix',
+  'lfo-preset-shuffle': 'lfo',
+  'env-reset-amp': 'envelope',
+  digistring: 'string-synthesis', 'digistring-fast': 'string-synthesis',
+  fxlocks: 'parameter-locks', multitrig: 'parameter-locks-2', 'digitakt-qol': 'parameter-locks',
+  digihoard: 'delay-taps', digitide: 'reverb',
+  'machine-pages': 'framework-pages', machines: 'framework-machines', fxkit: 'framework-fxkit',
+  'seq-events': 'framework-events', settings: 'framework-settings', modsettings: 'framework-settings',
+  projlink: 'framework-project', 'dt-support': 'framework',
+  'octabam-recorder-hold': 'bug-fix-recorder', 'octabam-recorder-spacing': 'bug-fix',
+  'octabam-recorder-loop-fix': 'bug-fix-recorder', 'octabam-flex-seekbind': 'bug-fix-seek',
+  'octabam-flex-seekbind-ctr': 'bug-fix', 'octabam-lofi-amf-fix': 'bug-fix-effect', 'midi-lfo-run': 'bug-fix-lfo',
+  digimono: 'monosynth-monomachine', digi101: 'monosynth-101', ob1: 'monosynth-oberheim',
+  digimacro: 'monosynth-macro', 'mono-synth': 'analog-monosynth',
+  solo: 'solo-and-mute', mutesnap: 'solo-and-mute', tracksolo: 'solo-and-mute-2', 'octabam-track-solo': 'solo-and-mute-2',
+  scenes: 'scenes-and-crossfader', 'octabam-midi-scenes': 'scenes-and-crossfader',
+  'octabam-scenes-p2': 'scenes-and-crossfader-2', crossfader: 'scenes-and-crossfader-2',
+  ledcolors: 'screen-and-lights', dash: 'screen-and-lights', visuals: 'screen-and-lights-2',
+  digihealth: 'system-monitor', analoghealth: 'system-monitor-2',
+  digiutils: 'meter-and-scope', 'main-rms': 'meter-and-scope', 'octabam-tuner': 'meter-and-scope-2',
+  digieq: 'eq', maximizer: 'eq', geq: 'eq-2',
+  'octabam-cc-map': 'midi-cc', pcsound: 'midi-cc', 'midi-engine': 'midi-cc',
+  'octabam-cc-feedback': 'midi-cc-2', 'midi-feedback': 'midi-cc-2',
+  'cc-names': 'midi-cc-names', 'cc-recall': 'midi-cc-names', 'cc-remap': 'midi-cc-names', 'midi-expression': 'midi-cc-names',
+  loopback: 'midi-loopback', 'octabam-usb-midi': 'midi-loopback', 'midi-loopback': 'midi-loopback-2',
+  glue: 'compressor', 'comp-preview': 'compressor',
+  digisophie: 'drum-synth', zibens: 'drum-synth',
+  humanise: 'velocity-humanise', 'velocity-humanise': 'velocity-humanise',
+  drive: 'drive-and-saturation', 'voice-dac': 'drive-and-saturation',
+  'transpose-dt': 'transpose-and-scale', 'octabam-quantizer': 'transpose-and-scale',
+  'octabam-quantize-live-rec-toggle': 'clock-and-sync',
+  help: 'info-and-help', 'project-name': 'info-and-help',
+  'dt-fm': 'fm-synthesis', digipoly: 'chords-and-polyphony', digitriad: 'pitch-shifter',
+  digiprism: 'multi-effect-pedal', noinput: 'feedback',
+  'octabam-direct-jump': 'pattern-chain', 'octabam-direct-jump-kyoti': 'pattern-chain',
+  digiarcade: 'games',
+  // Modwerk's mods (the opt-in group)
+  'ram-machines': 'looper-and-recorder', 'loop-sync': 'looper-and-recorder', 'amp-record': 'looper-and-recorder',
+  'analog-bd': 'kick-and-drum-voices', boomkick: 'kick-and-drum-voices', 'hh-alloy': 'kick-and-drum-voices',
+  'rave-stab': 'kick-and-drum-voices', voices: 'kick-and-drum-voices',
+  sendbus: 'send-bus-and-routing', 'audio-in-fx': 'send-bus-and-routing', 'input-prefader': 'send-bus-and-routing',
+  'fx-track': 'send-bus-and-routing',
+  'control-in-actions': 'control-input', 'ctrl-in-perf': 'control-input',
+  'temp-save': 'temp-save-and-kits', 'octabam-temp-save': 'temp-save-and-kits', kitbank: 'temp-save-and-kits',
+  'improved-amp': 'amp-and-filter', 'improved-fltr': 'amp-and-filter',
+  'improved-machine-browser': 'browser-and-names', 'track-names': 'browser-and-names',
+  'silent-pad-trig': 'browser-and-names',
+  'sample-layer': 'sample-layering', 'note-accumulator': 'note-accumulator', digiperform: 'performance-macros',
+  'light-taps': 'led-bar-and-taps', 'octabam-bar-led': 'led-bar-and-taps',
+  'octabam-vector': 'vector', 'octabam-previewvol': 'preview-volume',
+};
+function coverOf(en) {
+  if (COVER_FOR[en.id]) return COVER_FOR[en.id];
+  const name = `${en.id || ''} ${en.title || ''}`.toLowerCase();
+  return (COVERS.find(([, re]) => re.test(name)) || [null])[0];
+}
+
 // a USB audio mod's channel counts, from its id: [out, in]
 function channelsOf(id) {
   const out = /tracks-main-cue/.test(id) ? 20 : /tracks/.test(id) ? 16 : /main-cue/.test(id) ? 4 : 2;
@@ -1427,8 +1527,11 @@ function card(en) {
   const pick = s.pick || {};
   const open = () => openSheet(en);
   const pic = cardPicture(en);
-  const cover = el('button', { type: 'button', class: 'cover' + (pic ? ' screen' : ''), onclick: open,
-    'aria-label': `About ${en.title}` }, ...(pic ? [screen(pic)] : [trace(en), el('span', { class: 'name' }, en.title)]));
+  const art = pic ? null : coverOf(en);
+  const cover = el('button', { type: 'button', class: 'cover' + (pic ? ' screen' : art ? ' art' : ''), onclick: open,
+    'aria-label': `About ${en.title}` }, ...(pic ? [screen(pic)]
+    : [art ? el('img', { src: site(`covers/${art}.webp`), alt: '', loading: 'lazy', decoding: 'async' }) : trace(en),
+      el('span', { class: 'name' }, en.title)]));
   const m = motifOf(en);
   cover.style.setProperty('--h', String(Math.round((KIND_HUE[en.category] ?? 330) + (m ? m.hue : 0)
     + (m ? 16 : 36) * seeded(en.id)() - (m ? 8 : 18))));
