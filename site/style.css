@@ -382,6 +382,13 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.1; font-weight: 800; lette
   background: transparent; color: var(--muted); font: 400 12px var(--mono); cursor: pointer; }
 .card .ver-pick:hover, .card .ver-pick:focus-visible { border-color: var(--outline); color: var(--text); }
 .card .ver-pick option { background: var(--bg); color: var(--text); }
+.card .meta.devs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 3px; white-space: normal; overflow: visible; }
+.card .dev { padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--faint);
+  font: inherit; cursor: pointer; }
+.card .dev:hover:not(:disabled) { border-color: var(--outline); color: var(--text); }
+.card .dev.on { border-color: var(--accent-line); background: var(--accent-soft); color: var(--text); cursor: default; }
+.card .dev:disabled { cursor: default; }
+.card .meta.devs span { margin-left: 3px; }
 .gtext .on-unit { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
 .card .meta { margin: 1px 0 0; color: var(--faint); font: 12px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .summary { margin: 9px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5;
