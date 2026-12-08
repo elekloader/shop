@@ -761,7 +761,20 @@ function channelsOf(id) {
 // a cover's line: drawn from the mod's motif or kind, varied by its name
 // A shop card's thumbnail, when its author gave one (catalog.json's "thumb", docs/SHOP.md): the site's copy,
 // a 128x64 1-bit PNG (packaging/thumbs.py), drawn pixel for pixel with its lit pixels in the card's colour.
-const cardPicture = en => (en.shop ? (shopPick(en.shop) || {}).thumb || (en.shop.find(x => x.thumb) || {}).thumb : null);
+const authorPicture = en => (en.shop ? (shopPick(en.shop) || {}).thumb || (en.shop.find(x => x.thumb) || {}).thumb : null);
+// Else a screen the shop took of the mod itself (the frame from its own data, or the emulator's panel for one that
+// draws in code): site/devices/screen-<pack>-<mod id>.webp, 128x64 in two colours, by repository (DigiSplash and
+// DigiCandy both have a "digitrash").
+const SCREENS = {
+  'DigiAlchemydsp/DigiSplash': ['digisplash', ['aba', 'digitrash', 'match', 'vinyl']],
+  'DigiAlchemydsp/DigiCandy': ['digicandy', ['digitrash', 'loox', 'planet1', 'reach', 'tidemoon']],
+};
+function shopScreen(en) {
+  const [pack, ids] = SCREENS[((en.shop || [])[0] || {}).repo || en.repo] || [null, []];
+  return ids.includes(en.id) ? `devices/screen-${pack}-${en.id}.webp` : null;
+}
+// -> the picture's path in the site
+const cardPicture = en => { const a = authorPicture(en); return a ? 'shop/' + a : shopScreen(en); };
 function screen(path) {
   const c = el('canvas', { width: 128, height: 64, 'aria-hidden': 'true' });
   const img = new Image();
@@ -772,7 +785,7 @@ function screen(path) {
     x.fillStyle = `hsl(${c.parentNode ? c.parentNode.style.getPropertyValue('--h') || 200 : 200} 80% 74%)`;
     x.fillRect(0, 0, 128, 64);
   };
-  img.src = site('shop/' + path);
+  img.src = site(path);
   return c;
 }
 // the "Report a picture" form, about this card
@@ -1750,7 +1763,8 @@ function openSheet(en) {
         sendable.length > 1 ? `Send the OS ${x.os} file to your TELOS unit` : 'Send to your TELOS unit'))) : '');
   }
   if (s.clashing.length) parts.unshift(el('p', { class: 'note' }, clashNote(s.clashing)));
-  const pic = cardPicture(en);
+  const pic = authorPicture(en);
+  if (shopScreen(en) && !pic) parts.push(el('p', { class: 'muted small' }, 'The picture on this card is a screen of the mod running.'));
   if (pic) {
     parts.push(el('p', { class: 'muted small' }, 'The picture on this card is its author\'s. ',
       el('a', { href: reportPicture(en, pic), rel: 'noreferrer', target: '_blank' }, 'Report it'),
