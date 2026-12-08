@@ -603,6 +603,27 @@ function motifOf(en) {
   return MOTIFS.find(m => m.re.test(words)) || null;
 }
 
+// A card's picture by what the mod does (site/covers/<id>.webp, 704x352): the cover whose keyword is in the mod's
+// name or id (a summary mentions too much in passing to go by). A card with its author's picture keeps that.
+const COVERS = [
+  ['slice-editor', /slicer|slice editor|slice markers/], ['granular', /granular|grains|digiswarm/],
+  ['sample-trim', /sample trim|sample start|sample end/], ['reverse-playback', /reverse/],
+  ['time-stretch', /time ?stretch|stretch/], ['resampling', /resampl/],
+  ['arpeggiator', /arpeggi|digiarp/], ['euclidean', /euclid/], ['turing-sequencer', /turing/],
+  ['polymeter', /polymeter|track length/], ['retrig', /retrig|ratchet|roll/],
+  ['trig-conditions', /trig condition|trig chance|probability/], ['wavetable', /wavetable|digiwave/],
+  ['wavefolder', /wavefold|fold/], ['filter-sweep', /filter sweep|low-pass filter|cutoff sweep/],
+  ['lfo', /lfos?|modulation/], ['envelope', /adsr|envelope/],
+  ['string-synthesis', /karplus|plucked string|string machine/], ['parameter-locks', /parameter lock|p-lock|plock/],
+  ['control-all', /control all|ctrl[ -]all/], ['kit-ab', /kit a\/b|kit compare/],
+  ['delay-taps', /delay|echo|tape delay/], ['reverb', /reverb|diffusion|digihalo/],
+  ['sidechain', /sidechain|ducking/],
+];
+function coverOf(en) {
+  const name = `${en.id || ''} ${en.title || ''}`.toLowerCase();
+  return (COVERS.find(([, re]) => re.test(name)) || [null])[0];
+}
+
 // a USB audio mod's channel counts, from its id: [out, in]
 function channelsOf(id) {
   const out = /tracks-main-cue/.test(id) ? 20 : /tracks/.test(id) ? 16 : /main-cue/.test(id) ? 4 : 2;
@@ -1427,8 +1448,11 @@ function card(en) {
   const pick = s.pick || {};
   const open = () => openSheet(en);
   const pic = cardPicture(en);
-  const cover = el('button', { type: 'button', class: 'cover' + (pic ? ' screen' : ''), onclick: open,
-    'aria-label': `About ${en.title}` }, ...(pic ? [screen(pic)] : [trace(en), el('span', { class: 'name' }, en.title)]));
+  const art = pic ? null : coverOf(en);
+  const cover = el('button', { type: 'button', class: 'cover' + (pic ? ' screen' : art ? ' art' : ''), onclick: open,
+    'aria-label': `About ${en.title}` }, ...(pic ? [screen(pic)]
+    : [art ? el('img', { src: site(`covers/${art}.webp`), alt: '', loading: 'lazy', decoding: 'async' }) : trace(en),
+      el('span', { class: 'name' }, en.title)]));
   const m = motifOf(en);
   cover.style.setProperty('--h', String(Math.round((KIND_HUE[en.category] ?? 330) + (m ? m.hue : 0)
     + (m ? 16 : 36) * seeded(en.id)() - (m ? 8 : 18))));
