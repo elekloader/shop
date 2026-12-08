@@ -12,8 +12,10 @@
   --bg: #19191b; --side: #131314; --surface: #212124; --raised: #2a2a2e; --hover: #2f2f34; --well: #161618;
   --line: #29292d; --line-2: #35353b; --outline: #4a4a52;
   --text: #ededf0; --muted: #a6a6ae; --faint: #85858e;
-  --accent: #ffd400; --accent-hi: #ffe14d; --accent-press: #e0ba00; --on-accent: #141414;
-  --accent-soft: rgba(255, 212, 0, 0.12); --accent-line: rgba(255, 212, 0, 0.45);
+  /* the accent is the selected device's colour (app.js applyAccent sets --accent and --on-accent); the rest follow it */
+  --accent: #ffd400; --on-accent: #141414;
+  --accent-hi: color-mix(in srgb, var(--accent) 78%, #fff); --accent-press: color-mix(in srgb, var(--accent) 88%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent); --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
   --ok: #45b787; --warn: #ff8c32; --bad: #ff5c5c;
   --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -186,7 +188,7 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.1; font-weight: 800; lette
 .head-build { display: flex; align-items: center; gap: 18px; }
 .tile { display: grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 12px;
   background: var(--accent); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
-.tile svg { width: 40px; height: 40px; fill: rgba(23, 21, 10, 0.88); }
+.tile svg { width: 40px; height: 40px; fill: var(--on-accent); opacity: 0.88; }
 .head-text { min-width: 0; }
 
 /* ---- the first visit: what this is, then three steps ---- */
@@ -360,7 +362,7 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.1; font-weight: 800; lette
 .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--r);
   background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s, transform 0.2s; }
 .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
-.card.live { border-color: rgba(255, 212, 0, 0.55); }
+.card.live { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .cover { position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 0; cursor: pointer; overflow: hidden;
   background: linear-gradient(140deg, hsl(var(--h, 200) 58% 48%), hsl(calc(var(--h, 200) + 38) 52% 22%)); color: rgba(255, 255, 255, 0.75); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -398,8 +400,8 @@ button.add { flex: none; display: inline-flex; align-items: center; gap: 5px; pa
   border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 13px; cursor: pointer;
   transition: background 0.15s; }
 button.add:hover:not(:disabled) { background: var(--accent-hi); }
-button.add.in { background: var(--accent-soft); color: var(--accent); border-color: rgba(255, 212, 0, 0.4); }
-button.add.in:hover:not(:disabled) { background: rgba(255, 212, 0, 0.22); }
+button.add.in { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+button.add.in:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 button.add.have, button.add:disabled { background: var(--raised); color: var(--muted); cursor: default; }
 button.add.in:disabled { background: var(--accent-soft); color: var(--accent); opacity: 0.6; }
 
@@ -544,7 +546,7 @@ a.dl { display: flex; flex-direction: column; text-decoration: none; color: var(
   border: 1px solid var(--line-2); border-radius: 6px; padding: 9px 14px; transition: background 0.15s, border-color 0.15s; }
 a.dl span:first-child { font-weight: 700; }
 a.dl.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-a.dl.main .muted { color: rgba(23, 21, 10, 0.7); }
+a.dl.main .muted { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
 a.dl[aria-disabled=true] { opacity: 0.4; cursor: not-allowed; }
 a.dl[aria-disabled=false]:hover { border-color: var(--outline); }
 a.dl.main[aria-disabled=false]:hover { background: var(--accent-hi); }
@@ -642,7 +644,7 @@ details summary:hover { color: var(--text); }
 
 /* ---- the Splash screen maker (splash.js) ---- */
 .splash-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.callout { max-width: 760px; margin: 0 0 6px; padding: 11px 15px; border-radius: 6px; border: 1px solid rgba(255, 212, 0, 0.35);
+.callout { max-width: 760px; margin: 0 0 6px; padding: 11px 15px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   background: var(--accent-soft); color: var(--text) !important; font-size: 14px !important; }
 .callout a { color: var(--accent-hi); text-decoration: underline; }
 .step > h2 .sp-reset { margin-left: auto; }

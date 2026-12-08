@@ -1144,6 +1144,7 @@ function renderLibrary() {
   }
   renderNeed();
   renderHome(every);
+  applyAccent();
 }
 
 // ---- the front page (#home, and the shop's address alone): a tile per device, which opens its mods ----
@@ -1166,6 +1167,27 @@ const DEVICE_TILES = [
 let homeTiles = null;                              // the tiles, built once: [{ t, meta }]
 
 // to the Mod Shop with this device in the filter (null: every device's mods)
+// The page's accent is the selected device's colour: the filter's device, else your stock file's; with neither, or
+// for a device without a colour of its own, elekloader's yellow (style.css). What is written on the accent is dark
+// or white, whichever reads better on it.
+function applyAccent() {
+  const key = lib.device || (dev() || {}).key;
+  const colour = (key && DEVICE_TILES.find(t => t.key === key) || {}).colour || '';
+  const root = document.documentElement;
+  if (root.dataset.accent === colour) return;
+  root.dataset.accent = colour;
+  if (!colour) {
+    root.style.removeProperty('--accent');
+    root.style.removeProperty('--on-accent');
+    return;
+  }
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16) / 255)
+    .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;   // against #141414 (0.007) and white (1)
+  root.style.setProperty('--accent', colour);
+  root.style.setProperty('--on-accent', (lum + 0.05) / 0.057 >= 1.05 / (lum + 0.05) ? '#141414' : '#ffffff');
+}
+
 function browseDevice(key) {
   Object.assign(lib, { device: key, type: null, query: '' });
   Object.assign(S, { libDevice: key, libType: null });
@@ -2011,6 +2033,7 @@ function renderChrome() {
   $('save-profile').disabled = st.busy;
   renderTelosBanner();
   renderTelosGuide();
+  applyAccent();
 }
 
 // ---- profiles: a name, one stock OS, and the mods ticked for it ----
