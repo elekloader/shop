@@ -607,19 +607,42 @@ function motifOf(en) {
 // name or id (a summary mentions too much in passing to go by). A card with its author's picture keeps that.
 const COVERS = [
   ['slice-editor', /slicer|slice editor|slice markers/], ['granular', /granular|grains|digiswarm/],
-  ['sample-trim', /sample trim|sample start|sample end/], ['reverse-playback', /reverse/],
-  ['time-stretch', /time ?stretch|stretch/], ['resampling', /resampl/],
+  ['sample-trim', /sample trim|sample start|sample end/], ['reverse-playback', /\breverse/],
+  ['time-stretch', /time ?stretch|\bstretch/], ['resampling', /resampl/],
   ['arpeggiator', /arpeggi|digiarp/], ['euclidean', /euclid/], ['turing-sequencer', /turing/],
-  ['polymeter', /polymeter|track length/], ['retrig', /retrig|ratchet|roll/],
+  ['polymeter', /polymeter|track length/], ['retrig', /retrig|ratchet|\broll\b/],
   ['trig-conditions', /trig condition|trig chance|probability/], ['wavetable', /wavetable|digiwave/],
-  ['wavefolder', /wavefold|fold/], ['filter-sweep', /filter sweep|low-pass filter|cutoff sweep/],
-  ['lfo', /lfos?|modulation/], ['envelope', /adsr|envelope/],
+  ['wavefolder', /wavefold|\bfold/], ['filter-sweep', /filter sweep|low-pass filter|cutoff sweep/],
+  ['lfo', /\blfos?\b|modulation/], ['envelope', /\badsr\b|envelope/],
   ['string-synthesis', /karplus|plucked string|string machine/], ['parameter-locks', /parameter lock|p-lock|plock/],
   ['control-all', /control all|ctrl[ -]all/], ['kit-ab', /kit a\/b|kit compare/],
-  ['delay-taps', /delay|echo|tape delay/], ['reverb', /reverb|diffusion|digihalo/],
+  ['delay-taps', /\bdelay|\becho|tape delay/], ['reverb', /reverb|diffusion|digihalo/],
   ['sidechain', /sidechain|ducking/],
 ];
+// The mods given a cover by hand (mod id -> cover), where the name alone does not say it; the name's keyword does
+// the rest, so a new mod called "... arpeggiator" gets its picture without a line here.
+const COVER_FOR = {
+  'slice-loop': 'slice-editor',
+  digireel: 'time-stretch', 'octabam-repitch': 'time-stretch',
+  digineighbor: 'resampling', 'octabam-rlen-plen': 'resampling',
+  'octabam-recorder-hold': 'sample-trim', 'octabam-recorder-spacing': 'sample-trim',
+  arpmenu: 'arpeggiator', midiarp: 'arpeggiator', digitables: 'arpeggiator',
+  mutiny: 'euclidean',
+  freqseq: 'turing-sequencer', dice: 'turing-sequencer', fill: 'turing-sequencer',
+  trigmodes: 'retrig',
+  blocks: 'trig-conditions', choke: 'trig-conditions', density: 'trig-conditions',
+  vilnis: 'wavefolder', undertone: 'wavefolder', drive: 'wavefolder',
+  djfilter: 'filter-sweep', 'filter-hz': 'filter-sweep',
+  lfoplus: 'lfo', digimatrix: 'lfo', 'lfo-rnd': 'lfo', 'midi-lfo3': 'lfo', 'midi-lfo-run': 'lfo', 'lfo-preset-shuffle': 'lfo',
+  'env-reset-amp': 'envelope', realunits: 'envelope',
+  digistring: 'string-synthesis', 'digistring-fast': 'string-synthesis',
+  fxlocks: 'parameter-locks', multitrig: 'parameter-locks', 'digitakt-qol': 'parameter-locks',
+  'octabam-scenes-p2': 'parameter-locks', 'octabam-midi-scenes': 'parameter-locks',
+  digihoard: 'delay-taps', digitide: 'reverb',
+  glue: 'sidechain', 'comp-preview': 'sidechain',
+};
 function coverOf(en) {
+  if (COVER_FOR[en.id]) return COVER_FOR[en.id];
   const name = `${en.id || ''} ${en.title || ''}`.toLowerCase();
   return (COVERS.find(([, re]) => re.test(name)) || [null])[0];
 }
