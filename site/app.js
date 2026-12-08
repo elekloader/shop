@@ -1318,16 +1318,13 @@ function renderSections(every) {
   const forDev = en => !lib.device || en.device === lib.device;
   const count = x => every.filter(en => en.section === x.id && forDev(en)).length;
   const open = openSection();    // the section whose page, or one of whose tools, is showing
-  // a section's pages: its mods, then its tools (the sidebar under its link, and a row of chips on each page)
+  // a section's pages: its mods, then its tools (a row of chips on each page)
   const pages = x => [{ href: '#s/' + x.id, title: 'Mods', n: count(x) }, ...(x.tools || [])];
   const here = p => p.href === location.hash;
   $('nav-sections').replaceChildren(...shop.sections.flatMap(x => [
     el('a', { class: 'nav-link' + (x === open ? ' on' : ''), href: '#s/' + x.id,
       'aria-current': on && sid === x.id ? 'page' : null },
-    icon(SECTION_ICON), x.nav, el('span', { class: 'badge' }, String(count(x)))),
-    x === open ? el('div', { class: 'side-sub' }, ...pages(x).map(p => el('a', {
-      class: 'sub-link' + (here(p) ? ' on' : ''), href: p.href, 'aria-current': here(p) ? 'page' : null }, p.title)))
-      : '']));
+    icon(SECTION_ICON), x.nav, el('span', { class: 'badge' }, String(count(x))))]));
   for (const nav of document.querySelectorAll('[data-secnav]')) {
     if (!open || nav.closest('.view').hidden) { nav.replaceChildren(); continue; }
     nav.replaceChildren(...pages(open).map(p => el('a', { class: 'chip' + (here(p) ? ' on' : ''), href: p.href,
@@ -1657,7 +1654,6 @@ function route() {
     if (v === 'contribute' && a.dataset.cpage === cp) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  $('nav-csub').hidden = v !== 'contribute';
   const page = v === 'contribute' && cp !== 'overview' ? $('cp-' + cp).querySelector('h1').textContent : null;
   document.title = (page || { build: 'Build Firmware', make: 'Make your own mod!', splash: 'Splash screen maker', section: 'Mod Shop', submit: 'Submit your mod', contribute: 'Contribute', library: 'Mod Shop', telos: 'TELOS mods', home: 'Mods for Elektron devices' }[v]) + ' · elekloader';
   if (v === 'splash') openSplash();
@@ -1941,6 +1937,7 @@ function renderChrome() {
   }
   $('cfg-btn').hidden = build;
   const p = cur();
+  $('prof-cur').textContent = p ? p.name : 'Profiles';   // the banner's menu names the profile in use
   $('build-eyebrow').textContent = p ? 'Profile' : 'Build';
   $('build-title').textContent = p ? p.name : 'Your firmware';
   $('build-sub').textContent = sd
@@ -2821,6 +2818,14 @@ function wire() {
   $('show-other').addEventListener('change', e => { S.showOther = e.target.checked; saveSettings(); renderMods(); });
   $('profile').addEventListener('change', e => switchProfile(e.target.value));
   $('save-profile').addEventListener('click', openNewProfile);
+  // the banner's profiles menu shuts on a choice, a click anywhere else, or Escape
+  const pm = $('prof-menu');
+  document.addEventListener('click', e => {
+    if (pm.open && (!pm.contains(e.target) || e.target.closest('.row, #save-profile'))) pm.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pm.open) { pm.open = false; pm.firstElementChild.focus(); }
+  });
   $('ps-create').addEventListener('click', createProfile);
   $('ps-cancel').addEventListener('click', () => $('profile-sheet').close());
   $('ps-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); createProfile(); } });
