@@ -1176,7 +1176,11 @@ function renderHome(every) {
 // - the mouse's light glints in the device's colour on the border of the devices near it (<art>-edge-poster.webp:
 //   the outline without the panel's lines; style.css, --lx/--ly on .device-pic.lit);
 // - the picture in the tile the mouse is in follows it: a few pixels toward the mouse and lifted a little, with some tilt, and back
-//   to its place when the mouse leaves the tile. The other tiles' pictures stay put.
+//   to its place when the mouse leaves the tile. The other tiles' pictures stay put;
+// - the mouse flying over a tile turns its device once round, the way the mouse went: across, about its upright
+//   axis (<art>-spin.webp), up or down, head over heels (<art>-flip.webp). A sheet is 30 drawings of the model
+//   from all sides (with -accent-spin / -accent-flip for the coloured parts), fetched when the mouse first comes
+//   near that tile and stepped through by a CSS animation (.spin / .spin-back, style.css).
 //   The script only sets where to (--tx/--ty/--rx/--ry, a few times a second); the browser's own transition moves it.
 // Without a mouse the pictures are still. When the visitor asked for less motion, the light stays and the following
 // goes (?motion in the address brings it back, for trying it where the browser asks for less).
@@ -1193,7 +1197,15 @@ function deviceThumbs(thumbs) {
   grid.classList.toggle('moving', follow);
   grid.classList.toggle('forced', less && force);
   const NEAR = 230;                                // px from a picture within which the mouse lights it
-  let rects = null, mx = 0, my = 0, queued = false, pushed = 0, last = 0;
+  const FAST = 3;                                  // px a millisecond: faster than this over a tile, and its picture spins
+  let rects = null, mx = 0, my = 0, queued = false, pushed = 0, last = 0, sx = 0, sy = 0, st = 0, seen = 0;
+  // a device's turns: fetched and decoded once, before the page shows one (a mask that is not there yet hides the
+  // picture). Resolves to the two sheets of each kind, as the masks' values
+  const sheets = t => t.sheets ||= Promise.all(['spin', 'accent-spin', 'flip', 'accent-flip'].map(part => {
+    const im = new Image();
+    im.src = site(`devices/${t.dataset.art}-${part}.webp`);
+    return im.decode().then(() => url(t, part));
+  }));
   const still = t => {
     if (!t.held) return;
     t.held = false;
@@ -1211,14 +1223,44 @@ function deviceThumbs(thumbs) {
         tx: r.left, ty: r.top, tw: r.width, th: r.height };
     });
     const now = performance.now(), push = follow && now - pushed > 90;
+    // the mouse's speed, over the last 30 ms or more (one frame's worth jumps about too much to go by): fast
+    // enough, and the pictures of the tiles on its way turn
+    if (!st || now - seen > 120) { sx = mx; sy = my; st = now; }      // it had stopped: measure from here
+    seen = now;
+    const dx = mx - sx, dy = my - sy, dt = now - st, ox0 = sx, oy0 = sy;
+    const fly = follow && dt >= 30 && Math.hypot(dx, dy) > FAST * dt;
+    if (dt >= 30) { sx = mx; sy = my; st = now; }
     thumbs.forEach((t, i) => {
       const r = rects[i], box = t.parentNode;
       const ox = Math.max(r.x - mx, 0, mx - r.x - r.w), oy = Math.max(r.y - my, 0, my - r.y - r.h);
       const near = ox * ox + oy * oy < NEAR * NEAR;
-      if (near !== !!t.lit) box.classList.toggle('lit', t.lit = near);
+      if (near !== !!t.lit) {
+        box.classList.toggle('lit', t.lit = near);
+        if (near && follow) sheets(t).catch(() => {});     // its turn, ready for when the mouse flies over
+      }
       if (near) {                                  // where the light is, from the picture's corner
         box.style.setProperty('--lx', Math.round(mx - r.x) + 'px');
         box.style.setProperty('--ly', Math.round(my - r.y) + 'px');
+      }
+      if (fly && !t.spinning) {
+        let over = false;                          // a fast mouse skips whole tiles between two looks: try its way
+        for (let k = 0; k <= 6 && !over; k++) {
+          const qx = ox0 + dx * k / 6, qy = oy0 + dy * k / 6;
+          over = qx >= r.tx && qx <= r.tx + r.tw && qy >= r.ty && qy <= r.ty + r.th;
+        }
+        if (over) {
+          t.spinning = true;
+          const flip = Math.abs(dy) > Math.abs(dx), back = flip ? dy < 0 : dx < 0, asked = now;
+          sheets(t).then(masks => {                  // not if the sheets took too long: the mouse is long gone
+            if (performance.now() - asked > 500 || $('view-home').hidden) { t.spinning = false; return; }
+            box.style.setProperty('--spin', masks[flip ? 2 : 0]);
+            box.style.setProperty('--accent-spin', masks[flip ? 3 : 1]);
+            box.classList.add(back ? 'spin-back' : 'spin');
+            // back to the still picture when the turn ends, and also if it never does: leaving the front page
+            // stops the animation without an end, and the tile would stay on a piece of the sheet
+            t.spun = setTimeout(() => stopped(t), 1400);
+          }, () => { t.spinning = false; });       // no sheet for this one: it stays as it is
+        }
       }
       if (!push) return;
       // only in the tile the mouse is in: -1..1 across it and down it, from its middle
@@ -1241,6 +1283,14 @@ function deviceThumbs(thumbs) {
     if (!queued) { queued = true; requestAnimationFrame(update); }
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => thumbs.forEach(still));   // out of the window
+  const stopped = t => {
+    clearTimeout(t.spun);
+    t.spinning = false;
+    t.parentNode.classList.remove('spin', 'spin-back');
+  };
+  for (const t of thumbs) {
+    for (const end of ['animationend', 'animationcancel']) t.parentNode.addEventListener(end, () => stopped(t));
+  }
   const shifted = () => { rects = null; };
   $('content').addEventListener('scroll', shifted, { passive: true });
   addEventListener('scroll', shifted, { passive: true });
