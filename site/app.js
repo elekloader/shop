@@ -619,7 +619,8 @@ function motifOf(en) {
   return MOTIFS.find(m => m.re.test(words)) || null;
 }
 
-// A card's picture by what the mod does (site/covers/<id>.webp, 704x352): the cover whose keyword is in the mod's
+// A card's picture by what the mod does (site/devices/cover-<id>.webp, 704x352; in devices/ because the site's
+// builder copies that folder's .webp files and no other folder of the page): the cover whose keyword is in the mod's
 // name or id (a summary mentions too much in passing to go by). A card with its author's picture keeps that.
 const COVERS = [
   ['slice-editor', /slicer|slice editor|slice markers/], ['granular', /granular|grains|digiswarm/],
@@ -1568,7 +1569,7 @@ function card(en) {
   const art = pic ? null : coverOf(en);
   const cover = el('button', { type: 'button', class: 'cover' + (pic ? ' screen' : art ? ' art' : ''), onclick: open,
     'aria-label': `About ${en.title}` }, ...(pic ? [screen(pic)]
-    : [art ? el('img', { src: site(`covers/${art}.webp`), alt: '', loading: 'lazy', decoding: 'async' }) : trace(en),
+    : [art ? el('img', { src: site(`devices/cover-${art}.webp`), alt: '', loading: 'lazy', decoding: 'async' }) : trace(en),
       el('span', { class: 'name' }, en.title)]));
   const m = motifOf(en);
   cover.style.setProperty('--h', String(Math.round((KIND_HUE[en.category] ?? 330) + (m ? m.hue : 0)
