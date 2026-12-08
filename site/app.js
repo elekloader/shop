@@ -1197,7 +1197,7 @@ function deviceThumbs(thumbs) {
   grid.classList.toggle('moving', follow);
   grid.classList.toggle('forced', less && force);
   const NEAR = 230;                                // px from a picture within which the mouse lights it
-  const FAST = 3;                                  // px a millisecond: faster than this over a tile, and its picture spins
+  const FAST = 4.5;                                // px a millisecond: faster than this over a tile, and its picture spins
   let rects = null, mx = 0, my = 0, queued = false, pushed = 0, last = 0, sx = 0, sy = 0, st = 0, seen = 0;
   // a device's turns: fetched and decoded once, before the page shows one (a mask that is not there yet hides the
   // picture). Resolves to the two sheets of each kind, as the masks' values
