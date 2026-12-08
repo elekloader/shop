@@ -537,6 +537,37 @@ function pickable() {
 }
 const deviceName = key => (pickable().find(d => d.key === key) || {}).name || key;
 
+// A device's converters (the engine's Device.converters: Taktone, which puts a Digitakt mk1 build on an original
+// Digitone). A build for one is its device's own, from the same stock file and mods, linked clear of what the
+// converter changes and of the RAM it takes; the user converts the result with it. The profile says which
+// (its `converter`): that unit is another one. An engine that knows no converters lists none, and the page offers none.
+function converters() {
+  const list = st.info ? st.info.devices : shop.devices;
+  return (list || []).flatMap(d => (d.converters || []).map(c => ({ ...c, base: d.key, baseName: d.name })));
+}
+// the converter the check and the build go for: the profile's, with its device's stock file of an OS it takes in
+function conv() {
+  const p = cur(), d = dev();
+  const c = p && p.converter && d && (d.converters || []).find(x => x.key === p.converter);
+  return c && c.oses.includes(st.stock.os) ? c : null;
+}
+const convKey = () => (conv() || {}).key || null;
+// what the check was made for: the ticked mods, and the converter
+const checkKey = () => [...st.enabled].sort().join('\n') + (convKey() ? '\n> ' + convKey() : '');
+
+function setConverter(key) {
+  const p = cur();
+  if (!p || (p.converter || null) === (key || null)) return;
+  if (key) p.converter = key; else delete p.converter;
+  saveSettings();
+  $('step-result').hidden = true;      // the last build was for the other unit
+  renderStock();
+  renderLibrary();
+  renderProfiles();
+  renderTelosGuide();
+  if (dev()) changed();
+}
+
 function setFilter(k, v) {
   lib[k] = v;
   S['lib' + k[0].toUpperCase() + k.slice(1)] = v;
@@ -1065,7 +1096,7 @@ function renderNext() {
   const sd = dev();
   const n = [...st.enabled].map(desc).filter(d => d && !d.builtin).length;
   const p = cur();
-  $('lib-eyebrow').textContent = `${p ? p.name + ' · ' : ''}${sd.name} · OS ${st.stock.os}`;
+  $('lib-eyebrow').textContent = `${p ? p.name + ' · ' : ''}${sd.name} · OS ${st.stock.os}${conv() ? ' · for ' + conv().name : ''}`;
   const sep = () => el('span', { class: 'next-sep', 'aria-hidden': 'true' }, '→');
   $('next').replaceChildren(
     el('span', { class: 'next-step done' }, `✓ Stock OS ${st.stock.os}`), sep(),
@@ -1879,7 +1910,11 @@ function route() {
 let telosView = null;
 function openTelos() {
   if (!telosView) telosView = import(site('./telos.js').href);
-  telosView.then(m => { m.open(); const k = tgDevice || (dev() || {}).key; if (k) m.prefer(k); },
+  telosView.then(m => {
+    m.open();
+    const k = (converters().find(c => c.key === tgDevice) || {}).base || tgDevice || (dev() || {}).key;   // a converter's unit answers as its device
+    if (k) m.prefer(k);
+  },
     e => { $('tm-conn').textContent = `The TELOS view did not load: ${e.message}`; });
 }
 
@@ -1892,22 +1927,44 @@ const TELOS_IDS = ['telos', 'drive-loader'];
 const isTelos = d => !!d && TELOS_IDS.includes(d.id);
 const telosName = it => (it.id === 'telos' || it.title === 'TELOS' ? `TELOS ${it.version}` : `TELOS (Drive Loader ${it.version})`);
 const telosItems = () => shop.items.filter(i => isTelos(i) && i.available);
-let tgDevice = '';
+let tgDevice = '';             // the choice in step 1: a device's key, or a converter's (Taktone)
+let tgWish = '';               // a converter chosen there before its device's stock file was here: setStock gives it
+                               // to the profile that takes the file
+
+// step 1's choice: with the stock file of that unit's device in, the profile is for that unit from now
+function pickTelosDevice(key) {
+  tgDevice = key;
+  const c = converters().find(x => x.key === key), sd = dev();
+  tgWish = '';
+  if (sd && sd.key === (c ? c.base : key)) setConverter(c ? c.key : null);
+  else if (c) tgWish = c.key;
+  renderTelosGuide();
+}
 
 function renderTelosGuide() {
   if (view() !== 'telos') return;
   const items = telosItems(), sd = dev();
   const devs = pickable().filter(d => items.some(i => i.device === d.key));
-  if (!tgDevice && sd && devs.some(d => d.key === sd.key)) tgDevice = sd.key;
+  // a converter's unit (Taktone: an original Digitone on the Digitakt's OS) is a choice of its own, with its device's
+  // stock file and TELOS, built for the converter (the profile's `converter`)
+  const tks = converters().filter(c => items.some(i => i.device === c.base && c.oses.includes(i.os)));
+  // the stock file's unit is the profile's, and the choice follows it
+  if (sd && !tgWish && devs.some(d => d.key === sd.key)
+    && (!tgDevice || tgDevice === sd.key || tks.some(c => c.key === tgDevice && c.base === sd.key))) {
+    tgDevice = convKey() || sd.key;
+  }
+  const osOf = (k, c) => [...new Set(items.filter(i => i.device === k && (!c || c.oses.includes(i.os))).map(i => i.os))];
   const sel = $('tg-device');
   sel.hidden = BUILDER;                             // the builder has no shop to pick TELOS from
   sel.replaceChildren(el('option', { value: '' }, devs.length ? 'Choose your device…' : 'Loading the shop…'),
-    ...devs.map(d => el('option', { value: d.key },
-      `${d.name} · OS ${items.filter(i => i.device === d.key).map(i => i.os).join(', ')}`)));
-  sel.value = devs.some(d => d.key === tgDevice) ? tgDevice : '';
-  const key = sel.value, its = items.filter(i => i.device === key);
+    ...devs.flatMap(d => [el('option', { value: d.key }, `${d.name} · OS ${osOf(d.key).join(', ')}`),
+      ...tks.filter(c => c.base === d.key).map(c => el('option', { value: c.key },
+        `${c.name}${c.notes ? ': ' + c.notes : ''} · ${d.name} OS ${osOf(d.key, c).join(', ')}`))]));
+  sel.value = devs.some(d => d.key === tgDevice) || tks.some(c => c.key === tgDevice) ? tgDevice : '';
+  const tk = tks.find(c => c.key === sel.value) || null;
+  const key = tk ? tk.base : sel.value, its = items.filter(i => i.device === key && (!tk || tk.oses.includes(i.os)));
   if (key && telosView) telosView.then(m => m.prefer && m.prefer(key), () => {});   // Connect looks for this unit
-  const oses = its.map(i => i.os);
+  const oses = osOf(key, tk);
   const dl = DOWNLOADS[key];
   const text = [], act = [];
   let drop = false, done = false;
@@ -1918,25 +1975,29 @@ function renderTelosGuide() {
     text.push('Pick your device. TELOS is a mod like any other: the page builds it into your OS with its core.');
   } else if (!sd || sd.key !== key) {
     drop = true;
-    text.push('Add your device\'s stock OS file, ', el('strong', {}, `OS ${oses.join(' or ')}`), ', from ',
-      dl ? el('a', { href: dl.url, rel: 'noreferrer', target: '_blank' }, 'Elektron\'s site') : 'Elektron\'s site',
-      ': the .syx, or the .zip just as you downloaded it.');
+    text.push(...(tk ? [`${tk.name} runs the ${tk.baseName}'s OS, so its build starts from `,
+      el('strong', {}, `the ${tk.baseName}'s stock OS file, OS ${oses.join(' or ')}`)]
+      : ['Add your device\'s stock OS file, ', el('strong', {}, `OS ${oses.join(' or ')}`)]), ', from ',
+    dl ? el('a', { href: dl.url, rel: 'noreferrer', target: '_blank' }, 'Elektron\'s site') : 'Elektron\'s site',
+    ': the .syx, or the .zip just as you downloaded it.');
   } else {
     const item = its.find(i => i.os === st.stock.os && i.title === 'TELOS') || its.find(i => i.os === st.stock.os);
     const inBuild = [...st.enabled].map(desc).some(isTelos);
+    const forTk = tk ? `, built for ${tk.name}` : '';
     if (!item) {
       drop = true;
       text.push(`Your stock file is OS ${st.stock.os}. ${its[0] ? telosName(its[0]) : 'TELOS'} is for `,
         el('strong', {}, `OS ${oses.join(' or ')}`), ': update the unit to that OS, or add that stock file.');
     } else if (inBuild) {
       done = true;
-      text.push(el('strong', {}, `✓ ${telosName(item)} is in your build`), ` for OS ${item.os}, with its core. `,
-        'Build it, download the .syx, then flash it (step 2).');
+      text.push(el('strong', {}, `✓ ${telosName(item)} is in your build`), ` for OS ${item.os}${forTk}, with its core. `,
+        tk ? `Build it, download the .syx, convert it with ${tk.name}, then flash that (step 2).`
+          : 'Build it, download the .syx, then flash it (step 2).');
       act.push(el('a', { class: 'btn primary', href: '#build' }, 'Build your firmware →'));
     } else {
-      text.push(`Your stock OS: `, el('strong', {}, `${sd.name} OS ${st.stock.os}`), '. ',
+      text.push(`Your stock OS: `, el('strong', {}, `${sd.name} OS ${st.stock.os}`), `${forTk}. `,
         `${telosName(item)} goes in your build with the core it needs; mods you already ticked stay in it.`,
-        item.on_unit ? el('span', { class: 'on-unit' }, item.on_unit) : '');
+        item.on_unit && !tk ? el('span', { class: 'on-unit' }, item.on_unit) : '');   // (said of the device itself)
       act.push(el('button', { type: 'button', class: 'btn primary', id: 'tg-add', disabled: !st.ready || st.busy,
         onclick: async ev => {
           await shopAdd([item], ev.currentTarget);
@@ -1945,10 +2006,31 @@ function renderTelosGuide() {
         } }, st.ready ? 'Add TELOS to your build' : 'Starting the build engine…'));
     }
   }
+  // a build made for the device itself is not the converter's: its converter takes it all the same
+  if (tk && !BUILDER) {
+    text.push(el('span', { class: 'on-unit' }, `Build it here for ${tk.name}, with less room for mods than on a `
+      + `${tk.baseName}. Don't convert a TELOS build made for a ${tk.baseName}: ${tk.name} takes it, and its own code `
+      + 'then lies in the RAM TELOS loads the store\'s mods into.'));
+  }
   $('tg-build-text').replaceChildren(...text);
   $('tg-drop').hidden = !drop;
   $('tg-act').replaceChildren(...act);
   $('tg-step-build').classList.toggle('done', done);
+  // the converter's own steps: the intro names it, step 2 converts first, step 3's unit answers as its device
+  $('tg-conv-intro').hidden = !tks.length;
+  $('tg-conv-intro').textContent = tks.length
+    ? ` And for ${tks.map(c => `${c.name} (${c.notes || 'the ' + c.baseName + '\'s OS'})`).join(', ')}.` : '';
+  $('tg-conv').hidden = !tk;
+  $('tg-conv').replaceChildren(...(tk ? [el('strong', {}, `For ${tk.name}, convert it first.`),
+    ` The .syx you built is not for the unit yet: ${tk.convert || 'convert it with ' + tk.name}. `,
+    tk.url ? el('a', { href: tk.url, rel: 'noreferrer', target: '_blank' }, `${tk.name}'s converter`) : '',
+    tk.url ? ' runs in your browser and says whether it takes the build.' : ''] : []));
+  $('tg-stock-back').hidden = !!tk;
+  $('tg-conv-back').hidden = !tk;
+  $('tg-conv-back').textContent = tk ? `Back to stock on ${tk.name} is not the stock ${tk.baseName} file`
+    + `${tk.recovery ? ': ' + tk.recovery : ''}. · ` : '';
+  $('tg-see-conv').hidden = !tk;
+  $('tg-see-conv').textContent = tk ? `A unit on ${tk.name} answers as a ${tk.baseName}: leave Device on ${tk.baseName}.` : '';
 }
 
 // The TELOS banner: on the shop's Mods view and the builder's Build view, until its × hides it for this browser
@@ -2150,7 +2232,7 @@ function renderChrome() {
   $('build-eyebrow').textContent = p ? 'Profile' : 'Build';
   $('build-title').textContent = p ? p.name : 'Your firmware';
   $('build-sub').textContent = sd
-    ? `${sd.name} · OS ${s.os} · ${n} mod${n === 1 ? '' : 's'} ticked · changes save in this browser`
+    ? `${sd.name} · OS ${s.os}${conv() ? ' · for ' + conv().name : ''} · ${n} mod${n === 1 ? '' : 's'} ticked · changes save in this browser`
     : p && p.sha ? `${osLabel(p)}: drop its stock OS file in to use this profile.`
       : 'Drop in your stock OS file, check the mods you ticked, and build.';
   // the profiles, each with its stock OS under its name
@@ -2178,7 +2260,8 @@ function renderChrome() {
 
 const cur = () => S.profiles.find(p => p.id === S.current) || null;
 const inUse = p => !!(p.sha && st.stock && st.stock.ok && st.stock.sha256 === p.sha);
-const osLabel = p => (p.device ? deviceName(p.device) + (p.os ? ' · OS ' + p.os : '') : 'No stock OS yet');
+const convName = p => (c => (c ? ' · for ' + c.name : ''))(p.converter && converters().find(x => x.key === p.converter && x.base === p.device));
+const osLabel = p => (p.device ? deviceName(p.device) + (p.os ? ' · OS ' + p.os : '') + convName(p) : 'No stock OS yet');
 const userMods = p => (p.mods || []).filter(f => !f.startsWith('core-'));   // the core comes with them
 
 function uniqueName(base) {
@@ -2238,6 +2321,7 @@ async function switchProfile(id) {
   const p = S.profiles.find(x => x.id === id);
   if (!p || st.busy) return;
   S.current = p.id;
+  tgWish = '';                         // (the TELOS page's choice was for the file to come, not for this profile)
   saveSettings();
   if (inUse(p)) {
     tickProfile(p, true);
@@ -2351,6 +2435,11 @@ async function setStock(name, data) {
       if (had) toast(`Profile "${p.name}": ${osLabel(p)}. Each profile keeps its own stock OS.`);
     }
     S.current = p.id;
+    // a converter's unit chosen on the TELOS page before this file was here (pickTelosDevice): this profile is for it
+    if (tgWish && (r.dev.converters || []).some(c => c.key === tgWish && c.oses.includes(r.os))) {
+      p.converter = tgWish;
+      tgWish = '';
+    }
     const late = await tickWanted();   // the mods added before this file was here
     if (fresh || late) remember(); else saveSettings();
     $('version').value = S.versions[k] || r.dev.default_version;
@@ -2495,10 +2584,10 @@ function changed() {
 async function runCheck() {
   if (!st.ready) return;
   const paths = [...st.enabled].sort();
-  st.checking = paths.join('\n');
+  st.checking = checkKey();
   renderCheck(null);
-  const r = await engine.call('check', { enabled: paths });
-  if (st.checking !== [...st.enabled].sort().join('\n')) return;   // stale: a newer one is coming
+  const r = await engine.call('check', { enabled: paths, converter: convKey() });
+  if (st.checking !== checkKey()) return;   // stale: a newer one is coming
   st.check = r;
   st.checkedFor = st.checking;
   renderMods();
@@ -2559,7 +2648,7 @@ async function build() {
   };
   try {
     const r = await engine.call('build', {
-      enabled: paths, version: $('version').value, name: $('out-name').value,
+      enabled: paths, version: $('version').value, name: $('out-name').value, converter: convKey(),
     }, null, onlog);
     clearInterval(timer);
     frac = 1;
@@ -2613,6 +2702,7 @@ function renderStock() {
   if (!s) { box.hidden = true; return; }
   box.hidden = false;
   if (s.ok) {
+    const cs = s.dev.converters || [], c = conv();
     box.className = 'stock ok';
     box.replaceChildren(
       el('p', { class: 'big' }, `✓ ${s.device} · OS ${s.os}`),
@@ -2620,6 +2710,16 @@ function renderStock() {
       el('p', { class: 'muted' }, s.dev.card_file
         ? 'You get a .syx and the card file (.bin) for this device.'
         : 'You get a .syx for this device.'),
+      // a device with converters (Taktone): the unit this profile's build is for
+      cs.length ? el('label', { class: 'build-for' }, 'Build for',
+        el('select', { id: 'build-for', 'aria-label': 'The unit the build is for', disabled: st.busy,   // (renderBuildButton)
+          onchange: e => setConverter(e.target.value || null) },
+        el('option', { value: '' }, `a ${s.dev.name}`),
+        ...cs.map(x => el('option', { value: x.key, selected: !!c && c.key === x.key, disabled: !x.oses.includes(s.os) },
+          `${x.name}${x.notes ? ': ' + x.notes : ''}${x.oses.includes(s.os) ? '' : ` (OS ${x.oses.join(' or ')})`}`)))) : '',
+      c ? el('p', { class: 'muted' }, `A build for ${c.name} keeps clear of what ${c.name} changes and of the RAM it takes, `
+        + 'so it has less room for mods. The .syx is not for the unit yet: you convert it with ',
+      c.url ? el('a', { href: c.url, rel: 'noreferrer', target: '_blank' }, c.name) : c.name, ' afterwards.') : '',
     );
   } else {
     box.className = 'stock bad';
@@ -2833,10 +2933,11 @@ function renderBuildButton() {
   $('version-rule').textContent = d
     ? (d.exact_len ? `exactly ${d.version_len} characters` : `1 to ${d.version_len} characters`) : '';
   $('build').disabled = !(st.ready && d && st.check && st.check.ok && st.versionOk && !st.busy
-    && st.checkedFor === [...st.enabled].sort().join('\n'));
+    && st.checkedFor === checkKey());
   $('build').textContent = st.busy ? 'Building…' : 'Build firmware';
   for (const id of ['version', 'out-name']) $(id).disabled = st.busy || !d;
   for (const id of ['add-mods', 'save-profile', 'profile']) $(id).disabled = st.busy;
+  if ($('build-for')) $('build-for').disabled = st.busy;
   $('delete-profile').disabled = st.busy || !cur();
 }
 
@@ -2862,7 +2963,7 @@ function renderResult(r, ms) {
   }
   const d = dev();
   const facts = [
-    ['Device', `${r.device}, OS ${r.os}`],
+    ['Device', `${r.device}, OS ${r.os}${r.converter ? `, for ${r.converter.name}` : ''}`],
     ['Mods', r.mods.join(', ')],
     ['OS version shown', r.version],
     ['sha256 (.syx)', r.sha256],
@@ -2896,10 +2997,16 @@ function renderResult(r, ms) {
     el('p', { class: 'head ok' }, '✓ Firmware built and verified'),
     el('table', { class: 'facts' }, facts.map(([k, v]) => el('tr', {}, el('th', {}, k),
       el('td', { class: k.startsWith('sha') ? 'mono' : '' }, v)))),
+    // a converter's build (Taktone): the .syx goes through the converter first, and the unit's recovery is its own
+    r.converter ? el('div', { class: 'recovery' },
+      el('h3', {}, `Next: convert it with ${r.converter.name}`),
+      el('p', {}, `This .syx is not for the unit yet: ${r.converter.convert}. `,
+        el('a', { href: r.converter.url, rel: 'noreferrer', target: '_blank' }, `${r.converter.name}'s converter`),
+        ' checks the build again and says whether it takes it. It runs in your browser too.')) : '',
     el('div', { class: 'recovery' },
       el('h3', {}, 'Before you flash: how to get back to stock'),
-      el('p', {}, 'Only the main OS changes and the bootloader is never touched, so your stock OS '
-        + 'file always recovers the unit. If the custom OS does not start: '
+      el('p', {}, (r.converter ? '' : 'Only the main OS changes and the bootloader is never touched, so your stock OS '
+        + 'file always recovers the unit. ') + 'If the custom OS does not start: '
         + (r.recovery || (d && d.recovery) || 'see the README') + '.'),
       el('p', {}, 'Flash it like any OS update, with your own SysEx tool or, for the Octatrack, '
         + 'the card. This page never talks to your device. ',
@@ -2995,7 +3102,7 @@ function wire() {
     $(drop).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(input).click(); } });
   }
   $('stock-file').addEventListener('change', e => { takeFiles(e.target.files); e.target.value = ''; });
-  $('tg-device').addEventListener('change', e => { tgDevice = e.target.value; renderTelosGuide(); });
+  $('tg-device').addEventListener('change', e => pickTelosDevice(e.target.value));
   $('tg-drop').addEventListener('click', () => $('stock-file').click());
   $('tg-drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('stock-file').click(); } });
   $('telos-banner-close').addEventListener('click', () => { S.telosBannerHidden = true; saveSettings(); renderTelosBanner(); });

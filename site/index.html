@@ -649,7 +649,7 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
         load at every boot, with no new firmware. Send them, switch them on and off, and see what loaded, from this page
         over USB. For a Digitone mk1 or Keys, a Digitakt mk1 or II, a Digitone II, a Model:Cycles, a Model:Samples, an
         Analog Rytm MKII or an Analog Four MKII (whose store is the <code>.elemod</code> files below the +Drive's
-        <code>/mods</code>). The Octatrack's TELOS takes its mods from the CF card.</p>
+        <code>/mods</code>). The Octatrack's TELOS takes its mods from the CF card.<span id="tg-conv-intro" hidden></span></p>
     </header>
     <ol class="guide tg">
       <li class="gstep" id="tg-step-build">
@@ -669,15 +669,18 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
           like any OS update: connect the unit over USB, <strong>Connect</strong> in Transfer, drag the
           <code>.syx</code> onto <strong>Drop files here</strong>, and press <strong>YES</strong> on the unit. Don't
           turn it off until the update is done. This page never flashes: you do, with Elektron's tool.</p>
-        <p class="gtext muted small">TELOS never changes the bootloader, so the stock OS file always takes the unit
+        <!-- app.js renderTelosGuide: a converter's unit (Taktone) converts the build first, and has its own way back -->
+        <p class="gtext" id="tg-conv" hidden></p>
+        <p class="gtext muted small"><span id="tg-stock-back">TELOS never changes the bootloader, so the stock OS file always takes the unit
           back. <a href="https://github.com/elekloader/elekloader/blob/main/docs/TELOS.md#back-to-stock" rel="noreferrer" target="_blank">Back to stock</a>
-          · <a href="https://github.com/elekloader/elekloader/blob/main/docs/TELOS.md" rel="noreferrer" target="_blank">The TELOS guide</a></p>
+          · </span><span id="tg-conv-back" hidden></span><a href="https://github.com/elekloader/elekloader/blob/main/docs/TELOS.md" rel="noreferrer" target="_blank">The TELOS guide</a></p>
       </li>
       <li class="gstep" id="tg-step-see">
         <h2><span class="gnum">3</span>See the mods on your unit</h2>
         <p class="gtext">Leave the unit on USB, close Elektron Transfer and Overbridge (they hold the port), and press
           <strong>Connect</strong> below. The browser asks once for access to your MIDI devices. You'll see the mods in
           TELOS's store and what the last boot did with each, and you can send more.</p>
+        <p class="gtext muted small" id="tg-see-conv" hidden></p>
       </li>
     </ol>
     <div class="dm">
