@@ -2151,6 +2151,13 @@
       "on_unit": "Tested on a Digitakt MK1 running OS 1.54."
     },
     {
+      "repo": "sumuglitch/playplus-ultra", "tag": "playplus-ultra-v1.1.0", "file": "playplus-ultra-1.1.0-eco-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "a35863b46e07b3cc28107bacf61efef0a597a76741d72f85e1b30ffdafae9bbf",
+      "summary": "Lightweight sample manipulation engine with 30 creative playback modes for Digitakt MK1.",
+      "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
