@@ -228,10 +228,11 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.1; font-weight: 800; lette
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center;
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-/* the mouse's nudge: the script says where to, and this transition moves the picture there and back, a little past
-   its place first (the curve goes over 1), like something afloat */
-.moving .device-pic { transform: perspective(700px) translate(var(--tx, 0px), var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+/* the picture in the tile the mouse is in follows it (.held): the script says where to, and this transition moves
+   it there. Back to its place it goes slower and a little past it first (the curve goes over 1), like something afloat */
+.moving .device-pic { transform: perspective(520px) translate3d(var(--tx, 0px), var(--ty, 0px), var(--tz, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 1.1s cubic-bezier(0.22, 1.3, 0.36, 1); }
+.moving .device-pic.held { --tz: 16px; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1); }
 .device-thumb { position: relative; aspect-ratio: 560 / 480; background-color: currentColor;
   -webkit-mask: var(--poster) center / 100% 100% no-repeat; mask: var(--poster) center / 100% 100% no-repeat; }
 .device-thumb::after { content: ""; position: absolute; inset: 0; background: var(--dev); opacity: 0.9;
@@ -750,7 +751,8 @@ html[data-page="builder"] .shop-only { display: none !important; }
   .device-tile .blurb { font-size: 12.5px; }
 }
 
-/* ?motion in the address: the nudge moves even where the browser asks for less motion (the rule above stops it) */
+/* ?motion in the address: the following moves even where the browser asks for less motion (the rule above stops it) */
 @media (prefers-reduced-motion: reduce) {
   .forced .device-pic { transition: transform 1.1s cubic-bezier(0.22, 1.3, 0.36, 1) !important; }
+  .forced .device-pic.held { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) !important; }
 }
