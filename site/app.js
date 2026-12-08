@@ -385,17 +385,37 @@ function clashes(x) {
 }
 const clashNote = cs => `Can't go in your build with ${cs.map(c => c.title).join(', ')}: ${cs[0].why}.`;
 
-// One card per mod: its files for each OS version of a device (a mod's ports)
-// are one card, oldest OS first.
+// One card per mod on a device, whatever its versions: -> for each mod its versions, the newest first, each the
+// files of that version for the device's OS versions (a mod's ports), oldest OS first. A mod is its id, whichever
+// repository a version comes from (seq events 0.1 and 0.2 have different authors; a build holds one of an id); a
+// section's mods stay the section's.
+const modKey = e => [(sectionOf(e.repo) || {}).id || '', e.id || e.title, e.device].join('|');
 function shopGroups(items) {
   const m = new Map();
   for (const e of items) {
-    const k = [e.repo, e.id || e.title, e.version, e.device].join('|');
-    if (!m.has(k)) m.set(k, []);
-    m.get(k).push(e);
+    const k = modKey(e), v = e.version || '';
+    if (!m.has(k)) m.set(k, new Map());
+    if (!m.get(k).has(v)) m.get(k).set(v, []);
+    m.get(k).get(v).push(e);
   }
-  return [...m.values()].map(g => g.sort((a, b) => cmpVer(a.os || '', b.os || '')));
+  return [...m.values()].map(vs => [...vs.values()].map(g => g.sort((a, b) => cmpVer(a.os || '', b.os || '')))
+    .sort((a, b) => cmpVer(b[0].version || '', a[0].version || '')));
 }
+
+// The version a card with several shows: the one picked in its dropdown (verPick, until the page is left); else the
+// one in your build; else the newest with a file for your stock OS; else the newest the site has.
+const verPick = new Map();
+const verInBuild = g => g.some(x => { const d = owned(x); return !!d && st.enabled.has(d.path); });
+function shownVersion(vs) {
+  const sd = dev(), want = verPick.get(modKey(vs[0][0]));
+  return vs.find(g => (g[0].version || '') === want) || vs.find(verInBuild)
+    || (sd && vs.find(g => g.some(x => x.available && x.device === sd.key && x.os === st.stock.os)))
+    || vs.find(g => g.some(x => x.available)) || vs[0];
+}
+
+// TELOS's own files (and its Drive Loader build for the Analog units, titled TELOS) are not cards: TELOS is set up
+// on its own page (#telos, renderTelosGuide), which adds the file for your device and OS.
+const telosOwn = e => e.id === 'telos' || (e.id === 'drive-loader' && e.title === 'TELOS');
 
 // The file a card offers: the one for the stock file's OS, else its newest OS's.
 function shopPick(g) {
@@ -407,9 +427,12 @@ function shopPick(g) {
 // (a mod not from the shop and not built in), with what the cards show.
 function libEntries() {
   const out = [];
-  for (const g of shopGroups(shop.items)) {
-    const e = g[g.length - 1];
-    out.push({ shop: g, title: e.title || e.id, id: e.id || e.title, version: e.version || '',
+  for (const vs of shopGroups(shop.items.filter(e => !telosOwn(e)))) {
+    const g = shownVersion(vs), e = g[g.length - 1];
+    const osOf = v => v.map(x => x.os).filter(Boolean).join(', ');
+    const sameOs = vs.every(v => osOf(v) === osOf(vs[0]));     // the dropdown names a version's OS when they differ
+    out.push({ shop: g, key: modKey(e), title: e.title || e.id, id: e.id || e.title, version: e.version || '',
+      versions: vs.map(v => ({ version: v[0].version || '', os: sameOs ? '' : osOf(v), inBuild: verInBuild(v) })),
       device: e.device, category: kindOf(e.category), author: e.author || '', license: e.license || '',
       summary: e.summary || e.description || '', oses: g.map(x => x.os).filter(Boolean),
       available: g.some(x => x.available), onUnit: e.on_unit || '', repo: e.repo,
@@ -1105,6 +1128,16 @@ function renderLibrary() {
     if (!ens.length) return '';
     return sectionPromo(x, ens, !!lib.query.trim());
   }));
+  // TELOS is not on the shelves: a search for it, or a device with nothing else, gets a row that opens its page
+  const tq = lib.query.trim().toLowerCase();
+  const telosFor = telosItems().some(i => !lib.device || i.device === lib.device);
+  if (telosFor && (tq ? tq.length > 2 && 'telos drive loader'.includes(tq) : lib.device && !list.length)) {
+    $('lib-sections').append(el('a', { class: 'section-promo', href: '#telos' },
+      el('span', { class: 'promo-text' }, el('strong', {}, 'TELOS'),
+        el('span', {}, `Flash once, then keep your mods on the unit. It is set up on a page of its own${
+          chosen ? ', for the ' + chosen.name : ''}.`)),
+      el('span', { class: 'promo-go', 'aria-hidden': 'true' }, '→')));
+  }
   if (!list.length && !$('lib-sections').childElementCount) {
     $('lib-cards').append(el('p', { class: 'empty' }, lib.query.trim() ? 'No mod matches that.'
       : `No mods ${chosen ? 'for the ' + chosen.name + ' ' : ''}here yet. Add your own with + Add your own .elemod.`));
@@ -1166,7 +1199,8 @@ function renderHome(every) {
     const n = every.filter(en => !en.own && en.device === t.key).length;
     const yours = !!sd && sd.key === t.key;
     a.classList.toggle('yours', yours);
-    meta.textContent = (shop.all.length ? (n ? `${n} mod${n === 1 ? '' : 's'}` : 'No mods yet') : '\u00a0')
+    const telos = telosItems().some(i => i.device === t.key);
+    meta.textContent = (shop.all.length ? (n ? `${n} mod${n === 1 ? '' : 's'}` : telos ? 'TELOS' : 'No mods yet') : '\u00a0')
       + (yours ? ` · yours, OS ${st.stock.os}` : '');
   }
 }
@@ -1407,6 +1441,7 @@ function card(en) {
       act.kind === 'in' ? '✓ In build' : act.kind === 'clash' ? 'Clashes' : '+ Add')
     : el('button', { type: 'button', class: 'add have', disabled: true }, en.available ? '✓ Added' : 'Soon');
   const sites = en.shop ? pick.sites : (pick.sites || []).length;
+  const several = (en.versions || []).length > 1;
   return el('article', { class: 'card' + (s.inBuild ? ' live' : '') + (en.available ? '' : ' unavailable')
     + (s.clashing.length ? ' clashing' : '') },
     cover,
@@ -1414,7 +1449,12 @@ function card(en) {
       el('div', { class: 'card-main' },
         el('div', { class: 'card-title' },
           el('div', {},
-            el('h3', {}, en.title, en.version ? el('span', { class: 'ver' }, 'v' + en.version) : ''),
+            el('h3', {}, en.title, several ? '' : en.version ? el('span', { class: 'ver' }, 'v' + en.version) : ''),
+            several ? el('select', { class: 'ver-pick', 'data-mod': en.key, 'aria-label': `${en.title}: version`,
+              title: `${en.versions.length} versions of ${en.title}`, onchange: ev => pickVersion(en.key, ev.target.value) },
+            ...en.versions.map(v => el('option', { value: v.version, selected: v.version === en.version },
+              ['v' + v.version, v.os && 'OS ' + v.os, v.inBuild && 'in build'].filter(Boolean).join(' · '))))
+              : '',
             el('p', { class: 'meta' }, [deviceName(en.device), en.oses.length ? 'OS ' + en.oses.join(', ') : '']
               .filter(Boolean).join(' · '))),
           button),
@@ -1432,6 +1472,14 @@ function card(en) {
           (x => x.length ? el('button', { type: 'button', class: 'linkish', title: 'Send it to the TELOS store on your unit',
             'aria-label': `Send ${en.title} to TELOS`, onclick: () => (x.length === 1 ? sendToTelos(x[0], en) : open()) }, 'Send') : '')(telosSendable(en)),
           en.shop ? el('a', { href: en.available ? en.shop[0].homepage : en.shop[0].release_url, rel: 'noreferrer' }, 'Source') : ''))));
+}
+
+// a card's dropdown: the card shows that version of its mod (and its button, details and Send are that version's)
+function pickVersion(key, version) {
+  verPick.set(key, version);
+  renderLibrary();
+  const again = [...document.querySelectorAll('select.ver-pick')].find(x => x.dataset.mod === key && x.offsetParent);
+  if (again) again.focus();                        // the cards were drawn again: the keyboard stays on the dropdown
 }
 
 // Send to TELOS: the card's files the TELOS store takes (the shop's 'telos', not refused), the one for your stock
@@ -1731,7 +1779,8 @@ function renderTelosGuide() {
       act.push(el('a', { class: 'btn primary', href: '#build' }, 'Build your firmware →'));
     } else {
       text.push(`Your stock OS: `, el('strong', {}, `${sd.name} OS ${st.stock.os}`), '. ',
-        `${telosName(item)} goes in your build with the core it needs; mods you already ticked stay in it.`);
+        `${telosName(item)} goes in your build with the core it needs; mods you already ticked stay in it.`,
+        item.on_unit ? el('span', { class: 'on-unit' }, item.on_unit) : '');
       act.push(el('button', { type: 'button', class: 'btn primary', id: 'tg-add', disabled: !st.ready || st.busy,
         onclick: async ev => {
           await shopAdd([item], ev.currentTarget);
