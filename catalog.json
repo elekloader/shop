@@ -1077,11 +1077,11 @@
       "on_unit": "all the mods above, on a Digitakt MKI, OS 1.54."
     },
     {
-      "repo": "ceredmeat/FLEXMODS", "tag": "v1.5", "file": "visuals-0.5.elemod",
+      "repo": "ceredmeat/FLEXMODS", "tag": "v1.5.4", "file": "visuals-0.5.3.elemod",
       "device": "digitakt-mk1", "needs_core": "4.2",
-      "sha256": "5dc1aaf21c719804ff07d3e2b31605013245f3c4e1d624bcaf75287a6cb41dc7",
+      "sha256": "34db477c1afcc925e8a8a44bac7ce71d3b3c51b663dd4de7368bce2c370bc424",
       "summary": "Eye candy on master pages: a beat radar, a pet that lives on your music, screen effects, screensavers, a clock and tap meter, a scope, XY view and spectrum, and live art. With LED COLORS 1.0+ the trig keys follow the screensaver.",
-      "on_unit": "all the mods above, on a Digitakt MKI, OS 1.54."
+      "on_unit": "Digitakt MKI, OS 1.54."
     },
     {
       "repo": "ceredmeat/FLEXMODS", "tag": "v1.5", "file": "reverse-0.5.elemod",
