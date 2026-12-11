@@ -1,0 +1,985 @@
+{
+ "elemod": 2,
+ "id": "core",
+ "version": "0.4",
+ "title": "core",
+ "description": "The boot copier and the hook bus for Model:Cycles: every other mod needs it. From 0.2 it also exports the firmware locations mods use (fw_*), and from 0.3 it calls ev_boot once at boot, before the OS starts. From 0.4 also what a mod that links more mods on the unit needs (TELOS): ev_fs_ready (the +Drive's file system mounted), the file system's writes (fw_fs_open, fw_fs_write, ...), ev_sysex and fw_sysex_send, ev_crash, core_restart, the OS's tasks (core_tasks), and project saves and loads (ev_project_saved, ev_project_loaded, fw_project_slot). On its own it changes nothing the unit does.",
+ "category": "Framework",
+ "author": "drumkilla",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "model-cycles",
+  "product": "Model:Cycles",
+  "os": "1.13",
+  "syx_sha256": "44fe586269631a0ca7da25a3383fc6733c314809505fc3cc52f1e0ed9800640c",
+  "section3_sha256": "cc99d4f0175d34d1e91d046e6ec85a5e8ab58ab9edbb3c24406acd48cb99ee98",
+  "section3_len": 1744192
+ },
+ "sections": {
+  ".boot": {
+   "align": 4,
+   "len": 76,
+   "parts": [
+    [
+     "hex",
+     "41f90000000043f900000000203c0000000022d8538066fa43f900000000203c0000000067064299538066fa4e71203c000cc1004e7b00024e714eb9000000004eb94000045c4ef9400004b2"
+    ]
+   ]
+  },
+  ".run": {
+   "align": 4,
+   "len": 724,
+   "parts": [
+    [
+     "hex",
+     "2f0a45f900000000201a670c2f2f000820404e90588f60f0245f"
+    ],
+    [
+     "stock",
+     "0x400689f0",
+     10
+    ],
+    [
+     "stock",
+     "0x4000d0b8",
+     8
+    ],
+    [
+     "hex",
+     "4eb940076c1a508f2f0a45f900000000201a67102f2f00082f2f001020404e90508f60ec"
+    ],
+    [
+     "stock",
+     "0x40023c38",
+     8
+    ],
+    [
+     "hex",
+     "000000006126245f4a8066064ef9400060fe4e752f0a45f900000000610e245f4a8066064ef9400061584e75201a6712"
+    ],
+    [
+     "stock",
+     "0x40013bb2",
+     8
+    ],
+    [
+     "hex",
+     "20404e90508f4a8067ea4e752f0a45f900000000201a670620404e9060f6245f4e754ab90000000067284fefffec48d7070645f900000000221a670e20412f3940f07cf44e90588f60ee4cd707064fef001420394013e4d0"
+    ],
+    [
+     "stock",
+     "0x400ceeda",
+     10
+    ],
+    [
+     "hex",
+     "2f2f000c4eb94000fa624fef000c4ab900000000673e4fefffec48d7070345f900000000221a67242f017200122f00072f014eb940044d7449c02f002f2f0024206f000c4e904fef001060d84cd707034fef0014"
+    ],
+    [
+     "stock",
+     "0x400ceeda",
+     10
+    ],
+    [
+     "hex",
+     "2f2f000c4eb94000fcc24fef000c4ab900000000673e4fefffec48d7070345f900000000221a67242f0172004a2f000757c149c12f014eb940044d7449c02f00206f"
+    ],
+    [
+     "stock",
+     "0x4003ec12",
+     8
+    ],
+    [
+     "hex",
+     "60d84cd70703"
+    ],
+    [
+     "stock",
+     "0x40003f74",
+     10
+    ],
+    [
+     "hex",
+     "23c000000000487a000c4eb9400020aa588f4e752f0a45f900000000201a670c20402f2f00084e90588f60f0245f2079000000004ed04ef940004d104ab900000000673c4fefffec48d7070345f900000000201a67222040"
+    ],
+    [
+     "stock",
+     "0x400710a2",
+     10
+    ],
+    [
+     "hex",
+     "0020"
+    ],
+    [
+     "stock",
+     "0x4001df1e",
+     8
+    ],
+    [
+     "hex",
+     "67e44cd707034fef00144e754cd707034fef0014"
+    ],
+    [
+     "stock",
+     "0x40003998",
+     8
+    ],
+    [
+     "hex",
+     "4ef9400812fe0000000c0000000100000048404a0ab0404a0b0400004000404a4b04404a4b5800004000404e9a80404e5a80000040004049eae84049eb3c000010004049fd744049fdc80000080040a785c040a745c00000400040fccb1040fcbb100000100040ea566040ea16600000400040fb740c40fb746000008000404a9100404a99740002800040a7aec840a7cb280000400040fc00c840fc011c00008000"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 20
+  }
+ },
+ "symbols": {
+  "FW_FS_STAT": [
+   "abs",
+   1074244216
+  ],
+  "FW_FS_RENAME": [
+   "abs",
+   1074243396
+  ],
+  "FW_FS_MKDIR": [
+   "abs",
+   1074244678
+  ],
+  "FW_FS_UNLINK": [
+   "abs",
+   1074243946
+  ],
+  "FW_FS_CLOSE": [
+   "abs",
+   1074248732
+  ],
+  "FW_FS_WRITE": [
+   "abs",
+   1074248458
+  ],
+  "FW_FS_OPEN": [
+   "abs",
+   1074248798
+  ],
+  "FW_PROJECT_SLOT": [
+   "abs",
+   1074023796
+  ],
+  "PROJ_LOAD": [
+   "abs",
+   1073806530
+  ],
+  "PROJ_SAVE": [
+   "abs",
+   1073805922
+  ],
+  "FW_SYSEX_SEND": [
+   "abs",
+   1074276606
+  ],
+  "SYSEX_IN": [
+   "abs",
+   1074270966
+  ],
+  "SOFT_RESET": [
+   "abs",
+   1073761552
+  ],
+  "CRASH_SET": [
+   "abs",
+   1073750186
+  ],
+  "BOOTFLAGS": [
+   "abs",
+   1075045584
+  ],
+  "FS_MOUNTED": [
+   "abs",
+   1089502452
+  ],
+  "FW_FS_IDS": [
+   "abs",
+   1075820708
+  ],
+  "FW_FS_FIND_ID": [
+   "abs",
+   1074256944
+  ],
+  "FW_FS_READ": [
+   "abs",
+   1074248362
+  ],
+  "FW_FS_ENTRY": [
+   "abs",
+   1074257528
+  ],
+  "FW_FS_UNLOCK": [
+   "abs",
+   1073749494
+  ],
+  "FW_FS_LOCK": [
+   "abs",
+   1073749188
+  ],
+  "FW_RUNNING_TASK": [
+   "abs",
+   1110437680
+  ],
+  "FW_FS_LOCK_WORD": [
+   "abs",
+   1090416112
+  ],
+  "FW_FS_MOUNTED": [
+   "abs",
+   1089502452
+  ],
+  "FW_VIEW_REDRAW": [
+   "abs",
+   1074228206
+  ],
+  "FW_FONT_MEDIUM": [
+   "abs",
+   1075057164
+  ],
+  "FW_FONT_SMALL": [
+   "abs",
+   1075055280
+  ],
+  "FW_FONT_DROP": [
+   "abs",
+   1074208896
+  ],
+  "FW_FONT_MAKE": [
+   "abs",
+   1074209376
+  ],
+  "FW_TEXT": [
+   "abs",
+   1074207236
+  ],
+  "FW_FILL": [
+   "abs",
+   1074204870
+  ],
+  "FW_PLAY_KIT": [
+   "abs",
+   2147489764
+  ],
+  "FW_KITS": [
+   "abs",
+   1084005504
+  ],
+  "FW_KEY_HELD": [
+   "abs",
+   1074264820
+  ],
+  "FW_TRIG_HELD": [
+   "abs",
+   1074181942
+  ],
+  "FW_VALUE_SHOWN": [
+   "abs",
+   1074181892
+  ],
+  "FW_UI_STATES": [
+   "abs",
+   1074592168
+  ],
+  "FW_SELECTION_ACTIVE": [
+   "abs",
+   1073816594
+  ],
+  "FW_PROJECT_TRACKS": [
+   "abs",
+   1073802128
+  ],
+  "FW_PROJECT": [
+   "abs",
+   1074591846
+  ],
+  "BOOT_CACR": [
+   "abs",
+   835840
+  ],
+  "BOOT_INIT": [
+   "abs",
+   1
+  ],
+  "VBR_FN2": [
+   "abs",
+   1073743026
+  ],
+  "VBR_FN": [
+   "abs",
+   1073742940
+  ],
+  "NO_DTIM0": [
+   "abs",
+   1
+  ],
+  "ENCDISP": [
+   "abs",
+   1073766744
+  ],
+  "KEYDISP": [
+   "abs",
+   1073766654
+  ],
+  "DRAWALL": [
+   "abs",
+   1074228250
+  ],
+  "dispatch": [
+   ".run",
+   132
+  ],
+  "core_crash_stock": [
+   ".bss",
+   16
+  ],
+  "fw_fill": [
+   "abs",
+   1074204870
+  ],
+  "fw_sysex_send": [
+   "abs",
+   1074276606
+  ],
+  "core_boot_init": [
+   ".run",
+   156
+  ],
+  "core_draw": [
+   ".run",
+   36
+  ],
+  "core_zero": [
+   ".bss",
+   0
+  ],
+  "core_project_load": [
+   ".run",
+   328
+  ],
+  "fw_key_held": [
+   "abs",
+   1074264820
+  ],
+  "fw_selection_active": [
+   "abs",
+   1073816594
+  ],
+  "core_key": [
+   ".run",
+   84
+  ],
+  "core_crash_install": [
+   ".run",
+   422
+  ],
+  "fw_fs_rename": [
+   "abs",
+   1074243396
+  ],
+  "fw_trig_held": [
+   "abs",
+   1074181942
+  ],
+  "fw_fs_close": [
+   "abs",
+   1074248732
+  ],
+  "core_restart_now": [
+   ".run",
+   480
+  ],
+  "fw_fs_write": [
+   "abs",
+   1074248458
+  ],
+  "boot": [
+   ".boot",
+   0
+  ],
+  "fw_running_task": [
+   "abs",
+   1110437680
+  ],
+  "fw_fs_mkdir": [
+   "abs",
+   1074244678
+  ],
+  "fw_fs_stat": [
+   "abs",
+   1074244216
+  ],
+  "fw_fs_mounted": [
+   "abs",
+   1089502452
+  ],
+  "fw_font_make": [
+   "abs",
+   1074209376
+  ],
+  "fw_fs_unlock": [
+   "abs",
+   1073749494
+  ],
+  "core_crash": [
+   ".run",
+   446
+  ],
+  "core_sysex": [
+   ".run",
+   486
+  ],
+  "core_project_save": [
+   ".run",
+   234
+  ],
+  "fw_fs_find_id": [
+   "abs",
+   1074256944
+  ],
+  "fw_fs_open": [
+   "abs",
+   1074248798
+  ],
+  "fw_font_small": [
+   "abs",
+   1075055280
+  ],
+  "core_tick": [
+   ".run",
+   0
+  ],
+  "fw_view_redraw": [
+   "abs",
+   1074228206
+  ],
+  "fw_fs_unlink": [
+   "abs",
+   1074243946
+  ],
+  "core_enc": [
+   ".run",
+   108
+  ],
+  "fw_play_kit": [
+   "abs",
+   2147489764
+  ],
+  "fw_fs_lock_word": [
+   "abs",
+   1090416112
+  ],
+  "fw_kits": [
+   "abs",
+   1084005504
+  ],
+  "fw_fs_entry": [
+   "abs",
+   1074257528
+  ],
+  "fw_fs_lock": [
+   "abs",
+   1073749188
+  ],
+  "fw_text": [
+   "abs",
+   1074207236
+  ],
+  "fw_value_shown": [
+   "abs",
+   1074181892
+  ],
+  "core_restart": [
+   ".run",
+   480
+  ],
+  "fw_font_drop": [
+   "abs",
+   1074208896
+  ],
+  "fw_ui_states": [
+   "abs",
+   1074592168
+  ],
+  "core_tasks": [
+   ".run",
+   568
+  ],
+  "fw_project": [
+   "abs",
+   1074591846
+  ],
+  "fw_project_tracks": [
+   "abs",
+   1073802128
+  ],
+  "fw_fs_read": [
+   "abs",
+   1074248362
+  ],
+  "core_fs_ready": [
+   ".run",
+   178
+  ],
+  "fw_project_slot": [
+   "abs",
+   1074023796
+  ],
+  "fw_font_medium": [
+   "abs",
+   1075057164
+  ],
+  "fw_fs_ids": [
+   "abs",
+   1075820708
+  ]
+ },
+ "exports": [
+  "boot",
+  "core_boot_init",
+  "core_crash",
+  "core_crash_install",
+  "core_draw",
+  "core_enc",
+  "core_fs_ready",
+  "core_key",
+  "core_project_load",
+  "core_project_save",
+  "core_restart",
+  "core_restart_now",
+  "core_sysex",
+  "core_tasks",
+  "core_tick",
+  "core_zero",
+  "fw_fill",
+  "fw_font_drop",
+  "fw_font_make",
+  "fw_font_medium",
+  "fw_font_small",
+  "fw_fs_close",
+  "fw_fs_entry",
+  "fw_fs_find_id",
+  "fw_fs_ids",
+  "fw_fs_lock",
+  "fw_fs_lock_word",
+  "fw_fs_mkdir",
+  "fw_fs_mounted",
+  "fw_fs_open",
+  "fw_fs_read",
+  "fw_fs_rename",
+  "fw_fs_stat",
+  "fw_fs_unlink",
+  "fw_fs_unlock",
+  "fw_fs_write",
+  "fw_key_held",
+  "fw_kits",
+  "fw_play_kit",
+  "fw_project",
+  "fw_project_slot",
+  "fw_project_tracks",
+  "fw_running_task",
+  "fw_selection_active",
+  "fw_sysex_send",
+  "fw_text",
+  "fw_trig_held",
+  "fw_ui_states",
+  "fw_value_shown",
+  "fw_view_redraw"
+ ],
+ "imports": [
+  "__bss_start",
+  "__bss_words",
+  "__run_load",
+  "__run_start",
+  "__run_words",
+  "ev_boot",
+  "ev_crash",
+  "ev_draw",
+  "ev_enc",
+  "ev_fs_ready",
+  "ev_key",
+  "ev_project_loaded",
+  "ev_project_saved",
+  "ev_sysex",
+  "ev_tick"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".boot",
+   2,
+   "abs32",
+   "sym:__run_load",
+   0
+  ],
+  [
+   ".boot",
+   8,
+   "abs32",
+   "sym:__run_start",
+   0
+  ],
+  [
+   ".boot",
+   14,
+   "abs32",
+   "sym:__run_words",
+   0
+  ],
+  [
+   ".boot",
+   26,
+   "abs32",
+   "sym:__bss_start",
+   0
+  ],
+  [
+   ".boot",
+   32,
+   "abs32",
+   "sym:__bss_words",
+   0
+  ],
+  [
+   ".boot",
+   60,
+   "abs32",
+   "sec:.run",
+   156
+  ],
+  [
+   ".run",
+   4,
+   "abs32",
+   "sym:ev_tick",
+   0
+  ],
+  [
+   ".run",
+   56,
+   "abs32",
+   "sym:ev_draw",
+   0
+  ],
+  [
+   ".run",
+   88,
+   "abs32",
+   "sym:ev_key",
+   0
+  ],
+  [
+   ".run",
+   112,
+   "abs32",
+   "sym:ev_enc",
+   0
+  ],
+  [
+   ".run",
+   160,
+   "abs32",
+   "sym:ev_boot",
+   0
+  ],
+  [
+   ".run",
+   180,
+   "abs32",
+   "sym:ev_fs_ready",
+   0
+  ],
+  [
+   ".run",
+   196,
+   "abs32",
+   "sym:ev_fs_ready",
+   0
+  ],
+  [
+   ".run",
+   258,
+   "abs32",
+   "sym:ev_project_saved",
+   0
+  ],
+  [
+   ".run",
+   274,
+   "abs32",
+   "sym:ev_project_saved",
+   0
+  ],
+  [
+   ".run",
+   352,
+   "abs32",
+   "sym:ev_project_loaded",
+   0
+  ],
+  [
+   ".run",
+   368,
+   "abs32",
+   "sym:ev_project_loaded",
+   0
+  ],
+  [
+   ".run",
+   428,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   450,
+   "abs32",
+   "sym:ev_crash",
+   0
+  ],
+  [
+   ".run",
+   474,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   488,
+   "abs32",
+   "sym:ev_sysex",
+   0
+  ],
+  [
+   ".run",
+   504,
+   "abs32",
+   "sym:ev_sysex",
+   0
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x4000052c",
+   "len": 8,
+   "stock_sha256": "5880e46db520311a258ed2b990a1fa89bd4e7a65c18d550c30e88fa9c81ecd11",
+   "new": "4eb9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:boot",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400075f0",
+   "len": 6,
+   "stock_sha256": "905f211dc8443c388043cf38112866e76f0b2c25d4cab9c01b93cb427e43713a",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_tick",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4000765c",
+   "len": 6,
+   "stock_sha256": "51f1819c6c3a0c516407638048ba448ed727f193756e252f5b573605a285fc63",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_draw",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4000817a",
+   "len": 6,
+   "stock_sha256": "b1f232778dac92307182d0f8b57841c85d248d460700f04c5c3b5b55fbe9e314",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_key",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400081ce",
+   "len": 6,
+   "stock_sha256": "2e675b2b0cf71462c7a39e74041eb2d05b3e06035d762e50e83baa9c332ca844",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_enc",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400056da",
+   "len": 6,
+   "stock_sha256": "5e64ff4419ca12c81f470e4394aecf6290bee60b7d05e285daa90effe2ed5cac",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_fs_ready",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40038782",
+   "len": 6,
+   "stock_sha256": "bb7cb569bc18106be730464581635bbf95e60fdbbd2e10dc2634f1c0e12de26f",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_project_save",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400388c8",
+   "len": 6,
+   "stock_sha256": "bb7cb569bc18106be730464581635bbf95e60fdbbd2e10dc2634f1c0e12de26f",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_project_save",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40038846",
+   "len": 6,
+   "stock_sha256": "a217896e9c3e3282f724ff6215b5e7570603aad42a18520a10aeeffac6242a7b",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_project_load",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40078e84",
+   "len": 6,
+   "stock_sha256": "c298354736de532f39dbce920ca2b3d07c117d26f0f91d8f029e25ce4b6419d5",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_crash_install",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400812f6",
+   "len": 8,
+   "stock_sha256": "9b78b6778f56449ca9429e734d2140df96316ae0e9eea0b9d6eea089f82ddbd0",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_sysex",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {
+  "ev_tick": {
+   "entry": 4
+  },
+  "ev_draw": {
+   "entry": 4
+  },
+  "ev_key": {
+   "entry": 4
+  },
+  "ev_enc": {
+   "entry": 4
+  },
+  "ev_boot": {
+   "entry": 4
+  },
+  "ev_fs_ready": {
+   "entry": 4
+  },
+  "ev_sysex": {
+   "entry": 4
+  },
+  "ev_crash": {
+   "entry": 4
+  },
+  "ev_project_saved": {
+   "entry": 4
+  },
+  "ev_project_loaded": {
+   "entry": 4
+  }
+ },
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "core.s": "f7dbca6f33caf16ad83bd283b397a2c3cde5e963ff0f8372da02ead4433c5710",
+   "fw.s": "ddfc8745e0bb15d0e7ef7592072caea8c7a6679302266bda2a6c3e7f939513a2",
+   "boot.s": "256803b9d19412c15317f2aeded30aac2f43d28a0d993416856fcea53edb19a8",
+   "system.s": "afb6ceca0370bfed88eb02223be65c8372c3a00fdf144ea2c6d7bb79c94e5ee8",
+   "tasks.s": "f37aaeae90442e0218378971d9a3a289e8108a3fbdb473438322c7c37001bbec"
+  }
+ },
+ "signature": null
+}

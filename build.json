@@ -1,0 +1,2596 @@
+{
+ "elekloader": "0.12.1",
+ "commit": "5a70aac67b2863d0ecc4f7d92aed5c6f6ff8b2ab",
+ "site_version": "9d59a691d550",
+ "repository": "elekloader/elekloader",
+ "shop_repository": "elekloader/shop",
+ "shop_commit": "8253dd84f228a1d84888c822240557518ed82523",
+ "page": "shop",
+ "shop_url": null,
+ "commit_date": "2026-12-08T10:13:01-06:00",
+ "package_changes_not_in_zip": false,
+ "package_tree": "49ddbb071cbcd85ddeea5df615d8afbed838a1e2",
+ "release": "v0.12.1",
+ "same_as_release": false,
+ "zip_sha256": "ee77a06762aa3f0753dec340cad78e1da2fdfb7d42ebde20c23cb71d6436c16c",
+ "zip_files": 120,
+ "pyodide": "314.0.7",
+ "pyodide_tarball_sha256": "2abdcc2e35208af406e07724cffa85bc582ced97e9028383ecf5462541393f95",
+ "cores": [
+  {
+   "file": "core-2.1-os1.54.elemod",
+   "sha256": "8c1fe78ccd1427d6a93f181eaad9f064efb65cf6dd683192dbcc33e83dc548b9",
+   "id": "core",
+   "version": "2.1",
+   "device": "digitakt-mk1",
+   "os": "1.54",
+   "from": "irpina/digislicer v2.2"
+  },
+  {
+   "file": "core-2.1.elemod",
+   "sha256": "f38b0c193677a060b3fdb28fe71b9332be8a5e7d36ecaf91a3c86a61bab558eb",
+   "id": "core",
+   "version": "2.1",
+   "device": "digitakt-mk1",
+   "os": "1.53",
+   "from": "irpina/digislicer v2.2"
+  },
+  {
+   "file": "core-3.0-os1.54.elemod",
+   "sha256": "5bdefabdca61d344756a3d0448f414c715006937ab417eb002032a976e9196e7",
+   "id": "core",
+   "version": "3.0",
+   "device": "digitakt-mk1",
+   "os": "1.54",
+   "from": "irpina/elekloader core-v3.0"
+  },
+  {
+   "file": "core-3.0.elemod",
+   "sha256": "798a5e74b57a193c1b6d2a591dded79f5bb6828c08028e5c5db12f4443539385",
+   "id": "core",
+   "version": "3.0",
+   "device": "digitakt-mk1",
+   "os": "1.53",
+   "from": "irpina/elekloader core-v3.0"
+  },
+  {
+   "file": "core-4.0-os1.54.elemod",
+   "sha256": "8b6e5af584973f6eb3aaecffd8b6ab1825f15fabbb5e82eac38ba23aa5f49d39",
+   "id": "core",
+   "version": "4.0",
+   "device": "digitakt-mk1",
+   "os": "1.54",
+   "from": "irpina/elekloader core-v4.0"
+  },
+  {
+   "file": "core-4.0.elemod",
+   "sha256": "5f578843cf162621e09c92fdbfb5d92a162430eaa5f90c09d70d97ef7699fa61",
+   "id": "core",
+   "version": "4.0",
+   "device": "digitakt-mk1",
+   "os": "1.53",
+   "from": "irpina/elekloader core-v4.0"
+  },
+  {
+   "file": "core-4.5-os1.54.elemod",
+   "sha256": "f5a2b3523c88ad6b263ddf172796fb913db92ca5a533fca1823dbe4ebaffe9a0",
+   "id": "core",
+   "version": "4.5",
+   "device": "digitakt-mk1",
+   "os": "1.54"
+  },
+  {
+   "file": "core-4.5.elemod",
+   "sha256": "a7f0b5b7aa2a5c9cef9f437cfdb06cc5add9354c08485bcd9b5ee7ed3c2da495",
+   "id": "core",
+   "version": "4.5",
+   "device": "digitakt-mk1",
+   "os": "1.53"
+  },
+  {
+   "file": "core-a4mk2-0.12.elemod",
+   "sha256": "509851c7b406513c3ebbb999e164c8708a5fae946fbd952bccd95fb601720f12",
+   "id": "core",
+   "version": "0.12",
+   "device": "analog-four-mk2",
+   "os": "1.56"
+  },
+  {
+   "file": "core-ar2-0.24.elemod",
+   "sha256": "61df2350a4000614ab20e1f362a95301c35c48bf8054a647d8f9720a86b3acb2",
+   "id": "core",
+   "version": "0.24",
+   "device": "analog-rytm-mk2",
+   "os": "1.74"
+  },
+  {
+   "file": "core-ar2-0.3.elemod",
+   "sha256": "6b97dfb3d65ca7d9d292e4ed61dd845e43b2d4f6dc71e7e7d235f27abc4b3e58",
+   "id": "core",
+   "version": "0.3",
+   "device": "analog-rytm-mk2",
+   "os": "1.74",
+   "from": "irpina/elekloader core-ar2-v0.3"
+  },
+  {
+   "file": "core-ar2-0.7.elemod",
+   "sha256": "f1e9cb2c39eb52af15e7cf8ad25596e46f550e4f748bc9dd60d63a44da2dd9c1",
+   "id": "core",
+   "version": "0.7",
+   "device": "analog-rytm-mk2",
+   "os": "1.74",
+   "from": "irpina/elekloader core-ar2-v0.7"
+  },
+  {
+   "file": "core-dn1-2.3-os1.44.elemod",
+   "sha256": "fb2af06001576c1ac1cf2c10e86be863866b612259344e79646b48e3ad8a08d5",
+   "id": "core",
+   "version": "2.3",
+   "device": "digitone-mk1",
+   "os": "1.44",
+   "from": "irpina/elekloader core-dn1-v2.3"
+  },
+  {
+   "file": "core-dn1-2.3.elemod",
+   "sha256": "51a32a2c3457e52a2aeb6ba7646081c0dbf8c3b4927d48aaa80c752369b722ba",
+   "id": "core",
+   "version": "2.3",
+   "device": "digitone-mk1",
+   "os": "1.43",
+   "from": "irpina/elekloader core-dn1-v2.3"
+  },
+  {
+   "file": "core-dn1-3.2-os1.44.elemod",
+   "sha256": "f2c6a28c3ff8c65d961afc78e87961b9378988d2d9b8b482f7033bc4362d08f6",
+   "id": "core",
+   "version": "3.2",
+   "device": "digitone-mk1",
+   "os": "1.44",
+   "from": "irpina/elekloader core-dn1-v3.2"
+  },
+  {
+   "file": "core-dn1-3.2.elemod",
+   "sha256": "999834c7fd2c62c65a05acfde3c815530cc7447898297e145540c84e545acfd3",
+   "id": "core",
+   "version": "3.2",
+   "device": "digitone-mk1",
+   "os": "1.43",
+   "from": "irpina/elekloader core-dn1-v3.2"
+  },
+  {
+   "file": "core-dn1-4.0-os1.44.elemod",
+   "sha256": "05bd7c0a505188380fcd2ccfd41ab03bbc77640c7186644862aed2db2a2bf13e",
+   "id": "core",
+   "version": "4.0",
+   "device": "digitone-mk1",
+   "os": "1.44",
+   "from": "irpina/elekloader core-dn1-v4.0"
+  },
+  {
+   "file": "core-dn1-4.0.elemod",
+   "sha256": "cbcb3cd26858bf5af9c1e70af326844877f3b1739d0138ce52ed7e98561a45d5",
+   "id": "core",
+   "version": "4.0",
+   "device": "digitone-mk1",
+   "os": "1.43",
+   "from": "irpina/elekloader core-dn1-v4.0"
+  },
+  {
+   "file": "core-dn1-4.1-os1.44.elemod",
+   "sha256": "616714428ca824824efd2bc67eb7b80155ae5547d83abdd60914b063a28b83a9",
+   "id": "core",
+   "version": "4.1",
+   "device": "digitone-mk1",
+   "os": "1.44",
+   "from": "irpina/elekloader core-dn1-v4.1"
+  },
+  {
+   "file": "core-dn1-4.1.elemod",
+   "sha256": "8d3fbe93a47ace1de40e3b08ade654d56a09e882df6b815fcb4659abbe5c2612",
+   "id": "core",
+   "version": "4.1",
+   "device": "digitone-mk1",
+   "os": "1.43",
+   "from": "irpina/elekloader core-dn1-v4.1"
+  },
+  {
+   "file": "core-dn1-5.5-os1.44.elemod",
+   "sha256": "a3946be6d7bd20b16e88e6d66b314bfcf9c2eb3882a6f41ac1260e5d5944f4b9",
+   "id": "core",
+   "version": "5.5",
+   "device": "digitone-mk1",
+   "os": "1.44"
+  },
+  {
+   "file": "core-dn1-5.5.elemod",
+   "sha256": "dd473eb08e470857e2bcbfe95ccb49f89505b120fd0787174115a4c335963110",
+   "id": "core",
+   "version": "5.5",
+   "device": "digitone-mk1",
+   "os": "1.43"
+  },
+  {
+   "file": "core-dn2-0.5.elemod",
+   "sha256": "102a143f95611116294c0be4e74936c30f62fc040340e1e1b800dd8dad79613f",
+   "id": "core",
+   "version": "0.5",
+   "device": "digitone-mk2",
+   "os": "1.12"
+  },
+  {
+   "file": "core-dt2-1.2.elemod",
+   "sha256": "c567e4583a2789573ec82574387755992ad08a444acd8d1d1fb8d8709410861b",
+   "id": "core",
+   "version": "1.2",
+   "device": "digitakt-mk2",
+   "os": "1.17"
+  },
+  {
+   "file": "core-mc-0.4.elemod",
+   "sha256": "56f71cf4419cf95c8e41342534cc279ae3287589578913f5a4061443ead1d138",
+   "id": "core",
+   "version": "0.4",
+   "device": "model-cycles",
+   "os": "1.13"
+  },
+  {
+   "file": "core-ms-0.4.elemod",
+   "sha256": "bf427bedcd70655845a4067f33e00e67a8df4e3576350279e097b80d75ff66c3",
+   "id": "core",
+   "version": "0.4",
+   "device": "model-samples",
+   "os": "1.13"
+  },
+  {
+   "file": "core-ot-0.3.1.elemod",
+   "sha256": "bd466e036022e78f22ad786906edce457f9ebb4934dde6a9775c483141032c06",
+   "id": "core",
+   "version": "0.3.1",
+   "device": "octatrack",
+   "os": "1.40C",
+   "from": "irpina/elekloader core-ot-v0.3.1"
+  },
+  {
+   "file": "core-ot-0.42.elemod",
+   "sha256": "5202cb46e7825cf9a52575be1b799ed4b6406aec2aa703e72e59bf02a95eff07",
+   "id": "core",
+   "version": "0.42",
+   "device": "octatrack",
+   "os": "1.40C"
+  }
+ ],
+ "shop": [
+  {
+   "file": "machine-pages-1.2.elemod",
+   "sha256": "8526d61694c798bc765ae07b48ff613126d071813e887df516281c17a56c6c94",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.2"
+  },
+  {
+   "file": "machine-pages-1.2-os1.54.elemod",
+   "sha256": "d716bbeb70c8f7c9e8acc8bdb81681217eb8eb25ce700fe9a6ab786fed02d1f0",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.2"
+  },
+  {
+   "file": "machine-pages-1.7.elemod",
+   "sha256": "1c3c9ca55d22f8926c9a5bffb593b282959d0de598cfc27dc249a075796e59bc",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.7"
+  },
+  {
+   "file": "machine-pages-1.7-os1.54.elemod",
+   "sha256": "a643d7b64957421a069d1f9f2d43ad036a37556ceb9fcd5c8d5b9d95df40cce6",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.7"
+  },
+  {
+   "file": "machine-pages-1.12.elemod",
+   "sha256": "8844175831c0b9a7ca86964c8c6397b0d96d5dd2c0ce0d038d6e67477fb3df12",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.12"
+  },
+  {
+   "file": "machine-pages-1.12-os1.54.elemod",
+   "sha256": "5bed3e9df8732d7edf4214034ddf7ad51d4825ef2cf7dfb88d122fc7a2c49140",
+   "available": true,
+   "from": "elekloader/elekloader machine-pages-v1.12"
+  },
+  {
+   "file": "digislicer-2.5.elemod",
+   "sha256": "846a2ec329d5ebd490a5201169d053c7a9b4645a33469f4b33021a38167e658a",
+   "available": true,
+   "from": "irpina/digislicer v2.5"
+  },
+  {
+   "file": "digislicer-2.5-os1.54.elemod",
+   "sha256": "6dd4c6d97db4d2de14a1461175651155f2f344e4f4e39019810378fd145ad6f8",
+   "available": true,
+   "from": "irpina/digislicer v2.5"
+  },
+  {
+   "file": "digihealth-1.0.elemod",
+   "sha256": "b2ce4d6ad0bea1623f59b53c359860573f99ab1bfb55d20c224a623f27d135c2",
+   "available": true,
+   "from": "irpina/digihealth v1.1.1"
+  },
+  {
+   "file": "digihealth-1.0-os1.54.elemod",
+   "sha256": "84c39e08eff429dfc7766d09b91d323524275eba1df9de55a30074e7338863bb",
+   "available": true,
+   "from": "irpina/digihealth v1.1.1"
+  },
+  {
+   "file": "digihealth-1.1.elemod",
+   "sha256": "e30ddf521fd92d71b585a02cfcdc391a33ff841723b9c8ee5a30d026cd5cc319",
+   "available": true,
+   "from": "irpina/digihealth v1.1.1"
+  },
+  {
+   "file": "digihealth-1.1-os1.44.elemod",
+   "sha256": "b4b093b53a4865f737d5b31203a7c333f3c3d4cca64d5c4c3b3358fb114dd2a2",
+   "available": true,
+   "from": "irpina/digihealth v1.1.1"
+  },
+  {
+   "file": "machines-0.1.elemod",
+   "sha256": "4cd0962454c67b5045ee131a5da38725b9ca7f75c49471cc161e3407b65686bf",
+   "available": true,
+   "from": "irpina/elekloader machines-dn1-v0.1"
+  },
+  {
+   "file": "machines-0.1-os1.44.elemod",
+   "sha256": "5f5589daa6866265ca75d9ae53ed0f6ae6369dfc8a0c5ea3c8a264bf778f862e",
+   "available": true,
+   "from": "irpina/elekloader machines-dn1-v0.1"
+  },
+  {
+   "file": "fxkit-0.1.elemod",
+   "sha256": "427eeb94fa5c0cd65949ca26b2942758431eca6e2f1ac03145c5e9ea6a5cc043",
+   "available": true,
+   "from": "irpina/elekloader fxkit-v0.1"
+  },
+  {
+   "file": "fxkit-0.1-os1.44.elemod",
+   "sha256": "321c2135140a1f5c5a4152e7b73d3818de2f1bf6da3714d04c39dc8bdadf0dd4",
+   "available": true,
+   "from": "irpina/elekloader fxkit-v0.1"
+  },
+  {
+   "file": "digitables-1.3.elemod",
+   "sha256": "a9a2335d0f0c80c17103062bb731a3560af5aca3b05b1b4650713dd273ca5511",
+   "available": true,
+   "from": "irpina/digitables v1.3"
+  },
+  {
+   "file": "digiswarm-0.2.elemod",
+   "sha256": "1355e20b538631dd1c07111a4e0b764dd3d1dc4b4d2179fe977c2a7563c44fc2",
+   "available": true,
+   "from": "irpina/digiswarm v0.2"
+  },
+  {
+   "file": "digiswarm-0.2-os1.44.elemod",
+   "sha256": "d1efc7fd94ea3bb6137611d04a162cead75492a808c4f772731c378e7fe62aac",
+   "available": true,
+   "from": "irpina/digiswarm v0.2"
+  },
+  {
+   "file": "digiprism-0.2.elemod",
+   "sha256": "7243ab7ea3ad14f74aacb09f83d299bb41dbd27a43e2c1b9f529af99e446566d",
+   "available": true,
+   "from": "irpina/digiprism v0.2"
+  },
+  {
+   "file": "digiprism-0.2-os1.44.elemod",
+   "sha256": "da66c4101e7ab8ab08837a426ecc2b449dea4ea292781d198bc200660e4198b5",
+   "available": true,
+   "from": "irpina/digiprism v0.2"
+  },
+  {
+   "file": "digitide-0.2.elemod",
+   "sha256": "37b087b1b2de413f1c236821d96ed67126e104cf93dc69de44751185c5068f2a",
+   "available": true,
+   "from": "irpina/digitide v0.2"
+  },
+  {
+   "file": "digitide-0.2-os1.44.elemod",
+   "sha256": "9139d071e18a24b8d30012824f5a1db6adc2d8e6608503d7b29aadf33e4f8605",
+   "available": true,
+   "from": "irpina/digitide v0.2"
+  },
+  {
+   "file": "digitriad-0.2.elemod",
+   "sha256": "3a3459c3bd8ee469573f4dacc5706833837c7245aef4b4f4af4eb700a9e19a51",
+   "available": true,
+   "from": "irpina/digitriad v0.2"
+  },
+  {
+   "file": "digitriad-0.2-os1.44.elemod",
+   "sha256": "af56ad2e7cbfd1956b0b8d5a09ab3a72afee95d98f7f119c04fecf191f3d4cc1",
+   "available": true,
+   "from": "irpina/digitriad v0.2"
+  },
+  {
+   "file": "digireel-0.2.elemod",
+   "sha256": "cf833ca138037ff5f011f664776da9371ae466ba66898f5d4f4b479653eef19f",
+   "available": true,
+   "from": "irpina/digireel v0.2"
+  },
+  {
+   "file": "digireel-0.2-os1.44.elemod",
+   "sha256": "2e71c3feae3403954770a3d43268acea5e86b58b310eb5c3df0be0922bec224d",
+   "available": true,
+   "from": "irpina/digireel v0.2"
+  },
+  {
+   "file": "digihoard-0.2.elemod",
+   "sha256": "671b0d176cb75152a9d75686cd2af87b60257843d4016a74880e5a940d3f2aaf",
+   "available": true,
+   "from": "irpina/digihoard v0.2"
+  },
+  {
+   "file": "digihoard-0.2-os1.44.elemod",
+   "sha256": "2683e840e5afa1dd27f815a866929ebc9c1e7aefa3e123f57c5c77d235057a96",
+   "available": true,
+   "from": "irpina/digihoard v0.2"
+  },
+  {
+   "file": "digihalo-0.2.elemod",
+   "sha256": "0bf8f6a1b62399b6ee125674f24a09a3d4b6319c57a914201b4df76ade4a6147",
+   "available": true,
+   "from": "irpina/digihalo v0.2"
+  },
+  {
+   "file": "digihalo-0.2-os1.44.elemod",
+   "sha256": "4c4fc5552bd2f71eff15042e9d6520f825348e424bd290914d7e5c135eb81e21",
+   "available": true,
+   "from": "irpina/digihalo v0.2"
+  },
+  {
+   "file": "DigiArp-MIDI-DA27-0.9-dev11.elemod",
+   "sha256": "b82506a6adb3c39545eb6daa731e5e28d09e6c61a07dcedb312a65066b84ff58",
+   "available": true,
+   "from": "aleks-karachevtsev/Digitone-MIDI-Arpeggiator v0.9.0-beta"
+  },
+  {
+   "file": "arpmenu-0.1-os1.44.elemod",
+   "sha256": "61ec1ee6f1e55469d60fcb2860ba41975eca12608d71aa4a5ba98f19cb142ca7",
+   "available": true,
+   "from": "irpina/digiarpmenu v0.1"
+  },
+  {
+   "file": "arpmenu-0.1.elemod",
+   "sha256": "a73963e963a760a2370df594732084135eaeec378a898d187df82b5ff2456314",
+   "available": true,
+   "from": "irpina/digiarpmenu v0.1"
+  },
+  {
+   "file": "solo-0.2-os1.44.elemod",
+   "sha256": "84db1c437e06ba13fcf42bda6913dc727b6006bb1d5965ee092282888333046a",
+   "available": true,
+   "from": "irpina/digisolo v0.2"
+  },
+  {
+   "file": "solo-0.2.elemod",
+   "sha256": "455683fa0d11bb261ef7032eca48169c6fc05199e443f2360e248d2c60d90025",
+   "available": true,
+   "from": "irpina/digisolo v0.2"
+  },
+  {
+   "file": "loopback-0.2-os1.44.elemod",
+   "sha256": "8624656edf31f5de7031317fb18ed7ee79d7941fca5b44674f943f1bcdb6dd7b",
+   "available": true,
+   "from": "irpina/digiloop v0.2"
+  },
+  {
+   "file": "loopback-0.2.elemod",
+   "sha256": "c4a2099920ed3e1e137f6accb4d641984084c7b2faa422b40c6730d043e6b6f2",
+   "available": true,
+   "from": "irpina/digiloop v0.2"
+  },
+  {
+   "file": "pcsound-0.2-os1.44.elemod",
+   "sha256": "b2003d7474e8b35efa180aeb51702a0e1f9b588017649e2fb2727b4e9632227e",
+   "available": true,
+   "from": "irpina/digipcsound v0.2"
+  },
+  {
+   "file": "pcsound-0.2.elemod",
+   "sha256": "c0d3db636ad76d33bdb27c007e0e63fcafce8255d8d71af33d33f36a72830c6c",
+   "available": true,
+   "from": "irpina/digipcsound v0.2"
+  },
+  {
+   "file": "choke-0.2-os1.44.elemod",
+   "sha256": "dcfc5839f8db90293021574d196f805be89ebc4028ce87ee2c4e5d9bc9615cac",
+   "available": true,
+   "from": "irpina/digichoke v0.2"
+  },
+  {
+   "file": "choke-0.2.elemod",
+   "sha256": "58af5dc5ae99739f0c952a7f58febc36133e47e342f3a8a5cb93cc40700e0b66",
+   "available": true,
+   "from": "irpina/digichoke v0.2"
+  },
+  {
+   "file": "mutiny-0.2.1.elemod",
+   "sha256": "c77e2c42516787bd565c2f6351aee13581ca6a9ca52bd710d3221220e3b79f5a",
+   "available": true,
+   "from": "mbaumannn/mutiny v0.2.1"
+  },
+  {
+   "file": "seq-events-0.1-os1.44.elemod",
+   "sha256": "0727ece76a560c30ee27e4d19d18536e81340f60d7deaf294fc213d05124cd21",
+   "available": true,
+   "from": "mbaumannn/mutiny v0.2.0"
+  },
+  {
+   "file": "flexbus-1.0-digitone-flexbus.elemod",
+   "sha256": "59b4655fdd53750fee338c579a8391ca0ceb10827a16572cad976150b918bbd2",
+   "available": true,
+   "from": "DigiAlchemydsp/Flex-Plus v1.0"
+  },
+  {
+   "file": "usercfg-0.6a.elemod",
+   "sha256": "c905fef2f5321a2362ed41cf9d918f4fc9f3b87d7bf4c9f024346a1ccb361708",
+   "available": true,
+   "from": "DigiAlchemydsp/CTRL-PLUS v0.6a"
+  },
+  {
+   "file": "xtal-1.2-os1.44.elemod",
+   "sha256": "3baf1d5e66fe07dc374737ed93e31b05b566c6efb64e52c8c651c3b46e6c56f1",
+   "available": true,
+   "from": "DigiAlchemydsp/ESOTERIKA v1.4"
+  },
+  {
+   "file": "void-1.2-os1.44.elemod",
+   "sha256": "8b5aa3488f1365e0b4cb6c8ff8ed6e4acb5d0a137de0ceb8cb227928fcbca513",
+   "available": true,
+   "from": "DigiAlchemydsp/ESOTERIKA v1.4"
+  },
+  {
+   "file": "ruin-1.2-os1.44.elemod",
+   "sha256": "24d3075d670fcce2f6aebe93ce6556b16efd6146216ae12f139266e53d63291b",
+   "available": true,
+   "from": "DigiAlchemydsp/ESOTERIKA v1.4"
+  },
+  {
+   "file": "esoterika-1.2-os1.44.elemod",
+   "sha256": "7154123a79183391768f86a4c497c6338eb61c69fb1458657689ae353e062a4e",
+   "available": true,
+   "from": "DigiAlchemydsp/ESOTERIKA v1.4"
+  },
+  {
+   "file": "crepus-1.1-os1.44.elemod",
+   "sha256": "5e9f7d5fcf379976efdf063a32e25eb056a97321c68c92e5d9706a3c0d3ed901",
+   "available": true,
+   "from": "DigiAlchemydsp/ESOTERIKA v1.4"
+  },
+  {
+   "file": "filterplus-dn-1.0.elemod",
+   "sha256": "82daf461ea712751bb85f7404b43292620c610df77d701531cf840ce2f9d6101",
+   "available": true,
+   "from": "DigiAlchemydsp/FILTER-PLUS v1.0"
+  },
+  {
+   "file": "drumplus-1.0.elemod",
+   "sha256": "59b8dcc775b6dd0d7ebf17bf3205f40cc8f410c688d5b1f4c3d2ed2ba39ea487",
+   "available": true,
+   "from": "DigiAlchemydsp/DRUM-PLUS v1.0.1"
+  },
+  {
+   "file": "digifilter-dn-1.3.elemod",
+   "sha256": "806ed6ff7215db1d5c2bd4c4c51c6448a72fff7bc1c5a901ee3cedd94aaa317e",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiFilter v1.3"
+  },
+  {
+   "file": "filter-fx-dn-1.2.elemod",
+   "sha256": "19324605026c1f727c1f651cf213e57fbf1443cd201388b431b83ee084efd883",
+   "available": true,
+   "from": "DigiAlchemydsp/Filter-FX v1.2"
+  },
+  {
+   "file": "tonefx-4.1a.elemod",
+   "sha256": "feb3b2da58366797fcf5e617fe3b02468976caa88f81fdc7194ee63ab5871b65",
+   "available": true,
+   "from": "DigiAlchemydsp/Tone-FX v4.1a"
+  },
+  {
+   "file": "tonefx-4.3b-os1.44.elemod",
+   "sha256": "770e2a9dd1f92660ec5d31483bb21b3649a2929df5efc01a35c3dc55435acd53",
+   "available": true,
+   "from": "DigiAlchemydsp/Tone-FX v4.3b"
+  },
+  {
+   "file": "digidoom-0.21.elemod",
+   "sha256": "3b37cf1ce083ff34d099975a6a6bfef9cfc770aa7b31fa944ba05973d6a42423",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiAlchemy-GamePack-1 v0.21"
+  },
+  {
+   "file": "dn-aba-bootanim.elemod",
+   "sha256": "bb3e4a7c5322ef3cd6e30f96c4ee050ba33a6054d716dd00f5bde685546b4e75",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dn-digitrash.elemod",
+   "sha256": "6e8388e88f2995310bb7d6a0e13ffad72b6a29f5fc14187ab6c25901e6fd8cae",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dn-match.elemod",
+   "sha256": "bd2b1a0e61f248af78ff1836b9b8111649d7a6c7f10c9914956fa79203dcebc1",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dn-rare-splash.elemod",
+   "sha256": "ab7582343354c7f4261900ab967dab28aed540b8c3583e0ffcbdc347ec0b85ae",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dn-vinyl.elemod",
+   "sha256": "49347ccf10d9ae266bc9cdfb4da19f83254f9dfc4f5a1564564da130aef98ec1",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "digitrash-dn.elemod",
+   "sha256": "1ceaeb2bd9e13bccc8f11958d17967c3e754563615fa59284cf3f2e9a3bcc4f6",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "loox-dn.elemod",
+   "sha256": "e12ed56b54a7dc37bcfca113ce27239032ccd248680676dffc0a5e0b7a34a554",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "planet1-dn.elemod",
+   "sha256": "7749c381acbfd922b40a9e36ab9f64be44fd1f9676ce71962aed1a1cee2eb8b2",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "reach-dn.elemod",
+   "sha256": "d7d614246dd28d50e5d31701173e4592d91e56376cc65d084530de97b32fbf19",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "tidemoon-dn.elemod",
+   "sha256": "96ab48ba7921d36e89c8b16841a39a9808a4901762b5741e3964de1d813340b5",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "telos-0.4-dn1-1.43.elemod",
+   "sha256": "23423f2fae4a9df90168e16beebe77c2eb1b44482228b3076b58894bacd7907a",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "telos-0.4-dn1-1.44.elemod",
+   "sha256": "cbdbe274d6f2fdc7c9295d1aad523dfbadd0c0e5c2f579b2ca205773cc5acf12",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "drummode-0.10.6.elemod",
+   "sha256": "2f803cbac0a44f8274bba1c3403530e61b4fa7c7bed3d4bb449f75c51174b03d",
+   "available": true,
+   "from": "morriess/Digitone-Drum-Mode v0.10.6"
+  },
+  {
+   "file": "dulcarnon-0.13.elemod",
+   "sha256": "5e0736f0241e8e9b2250fd32091a944f900006a62d213f6252b528886d29fe39",
+   "available": true,
+   "from": "Dracyr/digipivi v0.13"
+  },
+  {
+   "file": "bactmacro-0.1.elemod",
+   "sha256": "17743a444c1b01bfb366c09a1d5d4d75241e006ac609b063b6f892f6b47b2c30",
+   "available": true,
+   "from": "Dracyr/digipivi shop-0.12"
+  },
+  {
+   "file": "digineighbor-0.6.elemod",
+   "sha256": "380837f86c05cf6d0aba2dfc930a4309cc6b2e99b2e8c6a450f0abe6e844dccd",
+   "available": true,
+   "from": "irpina/digineighbor v0.6"
+  },
+  {
+   "file": "digineighbor-0.6-os1.54.elemod",
+   "sha256": "664cb3286b1f7b18ee757ce67c3d38d878741f8ebf6920da21d1eb576a6aeec0",
+   "available": true,
+   "from": "irpina/digineighbor v0.6"
+  },
+  {
+   "file": "digisophie-1.2.0.elemod",
+   "sha256": "704ce73d8e86c154bc5085c3f5cc392a50c324820c09e3f46e836d4a184ef82d",
+   "available": true,
+   "from": "soejrd/digisophie v1.2.0"
+  },
+  {
+   "file": "digimono-0.24.elemod",
+   "sha256": "8e4dd3ae443f85d6e70b686c4f3565c0c534f5d4efd677b8c3c64aceb25557a0",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digimono-0.24-os1.54.elemod",
+   "sha256": "00b060b864c4412d669544421b22b1032ac64bfbd3a930cda1deda095b634dee",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digimacro-1.2.elemod",
+   "sha256": "76803565917a2660611f720ee020a2a28a81726687951bab21ae91c5795fa1f6",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digimacro-1.2-os1.54.elemod",
+   "sha256": "d99823b2cd3c2933d49882ca55fa705a87a80f649929ba0bb554b692fc367ba8",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digi101-0.25.elemod",
+   "sha256": "ea7c3956baeeb2de30e7d233c1da182471f376fd9d5823c58268683af331fddf",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digi101-0.25-os1.54.elemod",
+   "sha256": "4285b1c619d6b8bc90d44c90aa3609facd146e05b20e6805357f5821452f3e31",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digipoly-2.1.elemod",
+   "sha256": "6fc08067b4e3841618022f4668a3060d205c1c9062da3536ab4799e504cab970",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digipoly-2.1-os1.54.elemod",
+   "sha256": "460dc14ed4cf531f446aee8f9328b630ce39beb5b857d51c4b5794245202b901",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digimatrix-1.0c.elemod",
+   "sha256": "dc2c9d32dde13e759e923a0d94a99c6fb1a7571434cc89ed3fd37deaaef5c2af",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digimatrix-1.0c-os1.54.elemod",
+   "sha256": "ce044908388369567b87b0890860706cdf1afab8877c6e852814414cd5e0cba3",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digieq-1.0c.elemod",
+   "sha256": "eb5c75fbc5b1ecda248f205730d2b7d9e129a52a9c19bccf3ef47ed4c78e712f",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digieq-1.0c-os1.54.elemod",
+   "sha256": "d0ee392ba21d65909d44b81f689a02c3d9cb7a1d02406ddaea19bdd5ecc9a87b",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "tonefx-3.2a3.elemod",
+   "sha256": "c37a8a727594392f03457609d5dcfabbb7fa2816420efc8a146a144fd25b29a5",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "tonefx-3.2a3-os1.54.elemod",
+   "sha256": "c490c6f22fcdd727184256690bcce9a6d41854f0f27e593aa86f547ac17ceef9",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digiutils-1.9a.elemod",
+   "sha256": "8697ac1fe883cb8fc6ee29f441f6172bde5b24506a1a4337358d66106844b5c1",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digiutils-1.9a-os1.54.elemod",
+   "sha256": "ed13ca17753e4885b195c2ee7183ce370ad2fdd5b9f730de8a03962fc9397765",
+   "available": true,
+   "from": "gdeo607/digi1_mods 32fd22a"
+  },
+  {
+   "file": "digistring-0.8.0.elemod",
+   "sha256": "7f4360f7d003ecbb1a0e628abf24be7ce4f277c617fa2ddb8a752144613c01ff",
+   "available": true,
+   "from": "Alez22/digistring v0.8.0"
+  },
+  {
+   "file": "digistring-0.8.0-os1.54.elemod",
+   "sha256": "6166b1f32700ae2e107f9fcc1af8723da2680e7f4d6b186ec84ab5a9536b89dc",
+   "available": true,
+   "from": "Alez22/digistring v0.8.0"
+  },
+  {
+   "file": "digistring-fast-0.8.0.elemod",
+   "sha256": "dc5257270155d1c0434fde164ee3d0bafb8cc4e5102896f302fa40f46fb960ce",
+   "available": true,
+   "from": "Alez22/digistring v0.8.0"
+  },
+  {
+   "file": "digistring-fast-0.8.0-os1.54.elemod",
+   "sha256": "7d2c681592ae3fea5d91a09523a74cc604f2be60f8ac0261ae733f8233586316",
+   "available": true,
+   "from": "Alez22/digistring v0.8.0"
+  },
+  {
+   "file": "dt-fm-1.2.1-os1.53.elemod",
+   "sha256": "7f0f01f29a87d6a102915f55fcdee57e68eeb747512a904991411c5c0b6643d5",
+   "available": true,
+   "from": "mtalikka/DT-FM v1.2.1"
+  },
+  {
+   "file": "dt-fm-1.2.1-os1.54.elemod",
+   "sha256": "336612bce704d2b52b39cf9a8fbb0b9dcaf3b95367c753a3e3e0c1d4ae360b3e",
+   "available": true,
+   "from": "mtalikka/DT-FM v1.2.1"
+  },
+  {
+   "file": "ob1-0.5-os1.53.elemod",
+   "sha256": "ba0cf68479c27ec071d487077495cffb9ecaa82710b80f65d4adff1770d3a23e",
+   "available": true,
+   "from": "simonjohansson/elektrob-1 ob1-v0.5"
+  },
+  {
+   "file": "ob1-0.6-os1.54.elemod",
+   "sha256": "9ec967f0a63a5d1992bc4cbc5a7dd2e3e53e9fda21f8122c45087f4e056a64dd",
+   "available": true,
+   "from": "simonjohansson/elektrob-1 ob1-v0.6"
+  },
+  {
+   "file": "digisophie-1.2.0-os1.54.elemod",
+   "sha256": "743439412b1039cba809f5cd401671490628759c6536d519ade7e69c2c1fa072",
+   "available": true,
+   "from": "soejrd/digisophie v1.2.0"
+  },
+  {
+   "file": "flexbus-dt-1.0-digitakt-flexbus.elemod",
+   "sha256": "9e9fa4c5c3be54dec5d915e0a7ac19dbf704f2c24ca2743992836137fc442ff6",
+   "available": true,
+   "from": "DigiAlchemydsp/Flex-Plus v1.0"
+  },
+  {
+   "file": "filterplus-1.0.elemod",
+   "sha256": "1a311d337c243a0d4a204172d61671c7aeacdc1fa535f0138def6f074f333656",
+   "available": true,
+   "from": "DigiAlchemydsp/FILTER-PLUS v1.0"
+  },
+  {
+   "file": "digifilter-1.3.elemod",
+   "sha256": "05169b93bde4dfd698f2844b664f3530270941c1a256fac2b79b1899901a3c23",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiFilter v1.3"
+  },
+  {
+   "file": "filter-fx-1.2-dt.elemod",
+   "sha256": "ce501eec504a9aae5687f4b3e7b3f8b180e66430073f715e5c990e152047075a",
+   "available": true,
+   "from": "DigiAlchemydsp/Filter-FX v1.2"
+  },
+  {
+   "file": "tonefx-4.1a-dt.elemod",
+   "sha256": "f92afac798bb34ae46125c54238a4ef2962054de3fc24adffab12fe1f7c11318",
+   "available": true,
+   "from": "DigiAlchemydsp/Tone-FX v4.1a"
+  },
+  {
+   "file": "tonefx-4.1a-dt-os1.54.elemod",
+   "sha256": "6a5648158c8814faccd59ef54d2427ac117b6d25d606e9facbce6fb556ea9b5e",
+   "available": true,
+   "from": "DigiAlchemydsp/Tone-FX v4.1a"
+  },
+  {
+   "file": "dt-aba-bootanim.elemod",
+   "sha256": "573b504eb2f4320811432551ebdb1f23573aad59bcaba7182f69eb86cba444a0",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dt-digitrash.elemod",
+   "sha256": "88b83a8cf980e2fc4c92f0307681833f563a691d2401a855de3304a4dbc9672f",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dt-match.elemod",
+   "sha256": "f463ea384da0e576021484c192841617fc177b7c5d105030dc944197a8e8266c",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dt-rare-splash.elemod",
+   "sha256": "3249ce123063e535d7778847731d5fb1487d0a54fa853a6d7c617d4f98f801f3",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "dt-vinyl.elemod",
+   "sha256": "a894bfeedc96a72ec9395bd940810b8b99111a274b9f300645637eee55aaaa8f",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiSplash v1.2"
+  },
+  {
+   "file": "digitrash-dt.elemod",
+   "sha256": "a70f949d345c067311373479ee0683f3b275a0dd7dce3deb21278242a7b18614",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "loox-dt.elemod",
+   "sha256": "7c219504be529570938e1beeecde757076f671658b25cce26def81f2c1bc4e00",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "planet1-dt.elemod",
+   "sha256": "ad43fb1102ce3dd7bc1dc1a8eda470279dcdbf0945be8b0e0b773b32ba2945ad",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "reach-dt.elemod",
+   "sha256": "91c92906569801e9095b4c187ff4c3cb80347adaf5c2dfddfad949a9276d8655",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "tidemoon-dt.elemod",
+   "sha256": "d2c3c5c169db72760c2eba9729c71e426ef291fa11bf68169ae96f5730a058d0",
+   "available": true,
+   "from": "DigiAlchemydsp/DigiCandy 2c36609"
+  },
+  {
+   "file": "DigiArp-0.62.0dev0.elemod",
+   "sha256": "b7c8bbe77faefbf0b16863babcbc563b64a999e9f31d7717e91cba5056ab6456",
+   "available": true,
+   "from": "MatthCrn/DigiArp v0.62.0dev0"
+  },
+  {
+   "file": "ledcolors-1.2.elemod",
+   "sha256": "4b63c049caeea3c8b6f4f9bcdebbbc5b17259a0b8c73df0e6c8d4f30385684dd",
+   "available": true,
+   "from": "ceredmeat/DIGITAKT-LED-COLORS 1.2LEDCOLORS"
+  },
+  {
+   "file": "fxlocks-0.2.elemod",
+   "sha256": "30e902131a05d5174a4c894051ed9f491a9d6c6e25e81c4dd45286057443e96e",
+   "available": true,
+   "from": "ceredmeat/digitakt-fx-locks Digitakt-FX-Locks"
+  },
+  {
+   "file": "seq-events-0.1-os1.54.elemod",
+   "sha256": "f7393b8d8321020148258fbc3b92fd605318994b029052c78eb603b70d675e0e",
+   "available": true,
+   "from": "ceredmeat/digitakt-fx-locks Digitakt-FX-Locks"
+  },
+  {
+   "file": "ctrlall-0.2.elemod",
+   "sha256": "a89cb867879b5f0b6eec7d6ff6314bd1398cbe80b5815cb7397665bb181ae77d",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.0"
+  },
+  {
+   "file": "humanise-0.3.elemod",
+   "sha256": "e20d807fba2432c4b3bc0ece337587e096bc66f996754098d326a944a739bd01",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "lfoplus-0.6.elemod",
+   "sha256": "c1b7b2b1b566bed554f98ff37ad90bfecd0d32b03b8cfaa07a795aaa76853174",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "mutesnap-0.2.elemod",
+   "sha256": "1f07324278d6e9d8a9ea1ad470c5a6ae66fb5cc5a82b87040c63c64814cc5664",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "euclidacc-0.3.elemod",
+   "sha256": "e2217877bd1f09f90d6307c731a9dd28bbad002d510cfbefe8c253396b128621",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "kitab-0.2.elemod",
+   "sha256": "e19f3c2fcba07a6f645be1e9ca1d0511900f1188f2c9ad4fc59b2f1e0549ad65",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.0"
+  },
+  {
+   "file": "modsettings-0.1.elemod",
+   "sha256": "5083f4d00706384f31f360d5b680d449857c66a181c14c7fac31e70efaa28067",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.0"
+  },
+  {
+   "file": "realunits-0.2.elemod",
+   "sha256": "57ccb6c50a89528ccad0c3bc68ad04b9ee75ced1c2b146173b66a42cfa5213d2",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.0"
+  },
+  {
+   "file": "tracksolo-0.2.elemod",
+   "sha256": "2fca50ade29f2942e47cb0151484a58995996fd753d489a09011b2fe4ccaada5",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.0"
+  },
+  {
+   "file": "seq-events-dt-0.2-os1.53.elemod",
+   "sha256": "652fe1ccbdef9f52fe6b79a5a2e73102c223893c358b3a46b7a83ff191d568b8",
+   "available": true,
+   "from": "ntrrptr/transpose-dt v0.6.3"
+  },
+  {
+   "file": "transpose-dt-0.6.3-os1.53.elemod",
+   "sha256": "c69b4fc125f338a1be492f189226603959c681d0988d36eab44249cf45aa868d",
+   "available": true,
+   "from": "ntrrptr/transpose-dt v0.6.3"
+  },
+  {
+   "file": "transpose-dt-0.6.3-os1.54.elemod",
+   "sha256": "87f550b511211c481867b3cedd97f13ba60fe6f2cb062d74e37b26bc3f78d6e4",
+   "available": true,
+   "from": "ntrrptr/transpose-dt v0.6.3"
+  },
+  {
+   "file": "midi-loopback-1.6-os1.53.elemod",
+   "sha256": "2e8ea38c370e8286012c68ae76377529823a692abe7052fe4bf45594d8c74e2a",
+   "available": true,
+   "from": "ntrrptr/midi-loopback-dt v1.6"
+  },
+  {
+   "file": "scenes-0.3.elemod",
+   "sha256": "c51a0d45fd0a2f79e9440c80e83599456c90f099e28fd90a16d87010909765f8",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "visuals-0.5.3.elemod",
+   "sha256": "34db477c1afcc925e8a8a44bac7ce71d3b3c51b663dd4de7368bce2c370bc424",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5.4"
+  },
+  {
+   "file": "reverse-0.5.elemod",
+   "sha256": "3ce186ba654bb65cb664aadf6cae2e5028741ec04787f902e5dbfa794c399430",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "midi-loopback-1.6-os1.54.elemod",
+   "sha256": "2d63627d76dd81ecee33b5c4895478bd309fa6d74fc9f11cda823d9b5e6c901c",
+   "available": true,
+   "from": "ntrrptr/midi-loopback-dt v1.6"
+  },
+  {
+   "file": "multitrig-0.6.elemod",
+   "sha256": "d71edd12849a3a45b90e51e1c44c4540b74bc7bcf1f395781f79b09ef79b31f4",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "digiwave-0.5.elemod",
+   "sha256": "2becde2d9f0e602dad8bbfa35b03398d231b760b8fe58ce1aa94934db258444c",
+   "available": true,
+   "from": "ceredmeat/DIGIWAVE v0.5"
+  },
+  {
+   "file": "polymeter-0.2.elemod",
+   "sha256": "a5aa3998204e72bc407f6b6079c577f31682f79a8e68206b96a6160274ad3985",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5.1"
+  },
+  {
+   "file": "density-0.3.elemod",
+   "sha256": "55287e8d703c598349783f9540c499a0b103be3881d7bc6156c1ddb9f9bd4cc5",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5.1"
+  },
+  {
+   "file": "trigmodes-0.5.elemod",
+   "sha256": "074bbe289634f0df2d755761d77f62f0699af004898b6efbc9ce8b057e5e5e47",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.2"
+  },
+  {
+   "file": "freqseq-0.6.elemod",
+   "sha256": "7358d69175290c27c8d2e649a3a67d2428293e6ed7fe53dbdde7bed2df5c462c",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "noinput-0.6-os1.53.elemod",
+   "sha256": "4507d63db6dbe29119c7b380aac97ae56388b7d6945efa8175da7a57955e2b66",
+   "available": true,
+   "from": "ntrrptr/noinput-dt v0.6"
+  },
+  {
+   "file": "noinput-0.6-os1.54.elemod",
+   "sha256": "49f4a87bf3c57835d6ac0585baf000e58c42a02320d3a8581f8a53785773f5a8",
+   "available": true,
+   "from": "ntrrptr/noinput-dt v0.6"
+  },
+  {
+   "file": "drive-0.6.elemod",
+   "sha256": "2da59a709ee95f5f0c828faf85d7cc93c571e13b833839650896415a563182a3",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "djfilter-0.8.elemod",
+   "sha256": "9e11e221f01982c2ba74aa6e40d3ba844ef1f522980588faee2c944753c88bca",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "t9-keyscale-0.14.elemod",
+   "sha256": "8710e4f87fff921f64ff7b198a380b976d889475ec0df5f976486d084097cb76",
+   "available": true,
+   "from": "zambari/t9-keyscale v0.14"
+  },
+  {
+   "file": "midiarp-0.2.elemod",
+   "sha256": "d3c073602b5f37195e60806b875c70047ca12813e5876f28d31679520d9f9e52",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "fill-0.3.elemod",
+   "sha256": "9198fb0717c4605b681b7d1275cfedcfeb97c790020aeccb13a7a7919476b736",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "digiarcade-0.1.elemod",
+   "sha256": "8b872261a4123a1248f79b1c4352d34a452c0304259006effe9f64a36703538c",
+   "available": true,
+   "from": "ceredmeat/DigiArcade v0.1"
+  },
+  {
+   "file": "zibens-0.7.elemod",
+   "sha256": "194882d8d9883b6d8fb82e95b2f9088985d4b11484fe036381153475a2c27d78",
+   "available": true,
+   "from": "ceredmeat/ZIBENS v0.7"
+  },
+  {
+   "file": "undertone-1.0.elemod",
+   "sha256": "073a94e8917d9be9315d900df3d267e8c3d2e6faa0e0a6894372869a318a435b",
+   "available": true,
+   "from": "ceredmeat/UNDERTONE v1.0"
+  },
+  {
+   "file": "vilnis-0.4.elemod",
+   "sha256": "68fd0233fbf336b39fa7c5f52e16c4171100c5a99e83f5c13b53950c47032005",
+   "available": true,
+   "from": "ceredmeat/VILNIS v0.4"
+  },
+  {
+   "file": "dash-0.2.elemod",
+   "sha256": "f0cec253e41fcf03f85ca188d6c34b176e993ca116c13254f55b4d2a4f193db1",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "dice-0.1.elemod",
+   "sha256": "e5e8663b8bebda03b79f61ce4e0fc855049ddadf7ee91d3c51f209e6b0143462",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "geq-0.1.elemod",
+   "sha256": "3d7b94b8d6c7b4adfc1caebc18c4bd568d71ad0e9cd43929af58a55a113f022e",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "glue-0.1.elemod",
+   "sha256": "dccd332cd47fffa0b6dcc9e8a30479b47c2cfd8b391587f7591a32cf1b0bd84e",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "help-0.1.elemod",
+   "sha256": "5025fc4e807b519dd4bc48e0897aa06066fb5a2431dc6e402a6bbf3d1a214f75",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "maximizer-0.1.elemod",
+   "sha256": "e0964a1074b853d03efde0a66db5f1f2053f916a584bb7003949659d81e326cb",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "projlink-0.1.elemod",
+   "sha256": "576516ddba30161d7682d9fd9de62d7552201b5be2cdaf92062bea9cf65ae4be",
+   "available": true,
+   "from": "ceredmeat/FLEXMODS v1.5"
+  },
+  {
+   "file": "telos-0.4.2-dt1-1.53.elemod",
+   "sha256": "db51b13434cb651be6b1ec6313046f5a14549e20582006f84a35a1e2a254aac5",
+   "available": true,
+   "from": "elekloader/telos v0.4.2"
+  },
+  {
+   "file": "telos-0.4.2-dt1-1.54.elemod",
+   "sha256": "7539350835f33ff39263dd610b0f6bf5c9c993a292056dc57a794dbc34337415",
+   "available": true,
+   "from": "elekloader/telos v0.4.2"
+  },
+  {
+   "file": "analoghealth-1.3.elemod",
+   "sha256": "c32aa50cd6fdbbd75484792abe3d2663fb3511dd33ae2c1cf5dc548b62a22088",
+   "available": true,
+   "from": "Iced-Cream/analoghealth v1.3"
+  },
+  {
+   "file": "comp-preview-1.1-os1.74.elemod",
+   "sha256": "0af33e7ceb3c6753d95c0c4ae790414959b93874224dd3a0765e8e8a024c79d6",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "ctrl-all-1.2-os1.74.elemod",
+   "sha256": "cc7d1b3c1b1fe6e5053511eea98398333fb74a9ad844be4395b78bc28d31bc7b",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "env-reset-amp-1.0-os1.74.elemod",
+   "sha256": "881bcfeda180d548c63ed9eded2b79bc4387300a8638b6e9800754dddccc40d1",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "euclid-accents-1.2-os1.74.elemod",
+   "sha256": "8d07137fb2c735446bb2635014bf960fd321d671e31bddef5069342f05d9b7d6",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "filter-hz-1.0-os1.74.elemod",
+   "sha256": "25055fc7662efd8b1035f7840ccb5c02087ca384ae0801917560c9f5fe16512a",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "kit-ab-1.0-os1.74.elemod",
+   "sha256": "4e36608c9745c985a7b99ab9ab43f25e518451b53c6ba184f517d631c96daa64",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "lfo-rnd-1.5-os1.74.elemod",
+   "sha256": "735c05d18d0e94e0df17863de264bdd90173d75840f299d46c410ec5f510528e",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.5"
+  },
+  {
+   "file": "main-rms-1.0-os1.74.elemod",
+   "sha256": "cbd69edb906e10db5278d8202e2f9c9e8abbb7dbff553bad404c5f834e825d54",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "slice-loop-1.0-os1.74.elemod",
+   "sha256": "b1b8f51bd12c8077817ff870d8fd0e20df92b641ea0413b6846141011ff01cf9",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "voice-dac-1.7-os1.74.elemod",
+   "sha256": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.5"
+  },
+  {
+   "file": "velocity-humanise-1.2-os1.74.elemod",
+   "sha256": "e711124d1b7b65ca571dab2494657774be84fcde9c3d576e60104967b0840515",
+   "available": true,
+   "from": "Iced-Cream/rytm2_mods v1.4"
+  },
+  {
+   "file": "octabam-tuner-363861e.elemod",
+   "sha256": "1e2447d88c953b09584bcd0b84a9b7733bb87264b6542169d0f2686f9762dff6",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-quantizer-363861e.elemod",
+   "sha256": "cabc7e126796ab3bd4574e78ab9c0ea69031128278f95a2f8b03e0d6e655f1b6",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-repitch-363861e.elemod",
+   "sha256": "1d53f38f6b2bd0541c4dc2e6196859e68464f4f9339537c26a447e56b7f1ae33",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-direct-jump-363861e.elemod",
+   "sha256": "53169664f2aa8073720c9e2422dfc58bcd6f472c56dff7e0b7193723b2dd9310",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-rlen-plen-363861e.elemod",
+   "sha256": "a4af12dc94910a7e52bc94d63cb0a672f92c51aae3fdef582abab524d830f98d",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-midi-scenes-363861e.elemod",
+   "sha256": "3d06bb5e9dfcc6789c2d39a5b78ddf9ec770e4c4d6a38fd30f7e4d14ae39e1e3",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-scenes-p2-363861e.elemod",
+   "sha256": "5609e2eabb3ac09374e6c8bbb5a9577568f6e39dfbde589a83b89c7fd8157a27",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-cc-map-363861e.elemod",
+   "sha256": "a57eff6a7ca72bd2c20a002ee7073ee95a5365f9cf971b2aedb8e3ee9da0e2c3",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-cc-feedback-363861e.elemod",
+   "sha256": "6d994b332c9d9844be6879e550b3024ce692a4f6812bf0892dabd3ee1e6dd476",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-recorder-hold-363861e.elemod",
+   "sha256": "55dbd9ba0997cc7628b2ca0922b91b177cfadd52d56f310851d89b3e7d783c74",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-recorder-spacing-363861e.elemod",
+   "sha256": "d9fe947770d36a36c37f37221eb32d6ef6728ba46300670624e865624a4b7849",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-flex-seekbind-363861e.elemod",
+   "sha256": "fb995dcdac85c3492830ed23816d6afe16dc74127f23838b3ffdbed03ff79466",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-flex-seekbind-ctr-363861e.elemod",
+   "sha256": "800f8fa478c11acc953fdbd211e72dcdd545a438f13904c7b648066fea796c40",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-lofi-amf-fix-363861e.elemod",
+   "sha256": "c61de0bf9130ef31595a99bab6a907a2f67a8122d076535e119df015f3ff0b5a",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-midi-363861e.elemod",
+   "sha256": "d21d871cccdc7be7da9f9823e68bc31fcc891f59418b941dbabe4d9f659faaa4",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-crossbar-363861e.elemod",
+   "sha256": "36b522b41636046852fef89bfdf88eb8a20a86161553ba6125a51d6090b557c7",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-audio-out-tracks-main-cue-363861e.elemod",
+   "sha256": "a0d4ef2e0e998ea5d392e17a1139e9961987c80e1db4c6521f7d070d56d06d5a",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-audio-out-tracks-363861e.elemod",
+   "sha256": "7d16d043886df801a8b9715f8c08dc240bcc83e40545188ff1a4e85dfcf84e42",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-audio-out-main-cue-363861e.elemod",
+   "sha256": "4f9dd7330f3cffdfc49f55b0a9bcdb47026a2dd0a8852bee9b31dce13d3b2589",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-audio-out-main-363861e.elemod",
+   "sha256": "cb71d3e8c99233f7a5a6cb712059ce17fa4a70ce96aa936559f4aac2e6942e6b",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-audio-out-master-363861e.elemod",
+   "sha256": "98a8d12cbd002a25dc05da1ab6f54b244aeeaf94999489d319f5e22eadb14039",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-main-cue-ab-363861e.elemod",
+   "sha256": "5dfa5a78318b33169cbd372d77cb0784179edd1bbfe5d08924b0a88be0452742",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-main-cue-cd-363861e.elemod",
+   "sha256": "f0181a3420af9ca568da1fda71eadddb951ff1cc9039a4f0cb2072f4e35a8538",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-main-cue-abcd-363861e.elemod",
+   "sha256": "2032081ba13a9b85c5459fb679e8bb4716c818ea657468c326908ca1439ace3e",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-ab-363861e.elemod",
+   "sha256": "3672ec49d8cd550dd519e7e0c959733ebde13f73dada8354fdda223aae60492b",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-cd-363861e.elemod",
+   "sha256": "5d2b7291381ca0fc69b8ed0930343686e5d641dda57ddc8d4cf11ca11753a421",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-tracks-abcd-363861e.elemod",
+   "sha256": "2d20459aa62c226f73e1db54994434dbdc57b2656c58041976e38cd8de5e90a2",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-cue-ab-363861e.elemod",
+   "sha256": "f998c28a6b0441f58ee5a563b15be0fa6a92f3c34411b245809035b1cd49fe2c",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-cue-cd-363861e.elemod",
+   "sha256": "9b679ba37441e47f20f60c3ddf26df8d42cb98d9dd80ea35f4e992972fbdabec",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-cue-abcd-363861e.elemod",
+   "sha256": "598edd522c858f00bfc51fb965857df1fea043a45c5353f5cd1451f9fe96600c",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-ab-363861e.elemod",
+   "sha256": "c1e3729a13db0a4241faf78996e7a4f29b8851b27f2d0787e4d5b5c52ae94086",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-cd-363861e.elemod",
+   "sha256": "193c898bdac962f8a8896fcdcc068e57e670929f3f4b174c626e9b0cb7d8b2bd",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "octabam-usb-io-main-abcd-363861e.elemod",
+   "sha256": "2b9ccbb39fa757ac68ac56ee248d7f4d2cd0f087a894944adaba450bd0932ba3",
+   "available": true,
+   "from": "irpina/octabam2elemod v1.0"
+  },
+  {
+   "file": "midi-lfo-run-1.0.elemod",
+   "sha256": "2f48afd6624266cacd65ed630185fc42478069de445aa7971960f30f97693aac",
+   "available": true,
+   "from": "vitel2/digitone2-mods midi-lfo-run-v1.0"
+  },
+  {
+   "file": "blocks-1.0.elemod",
+   "sha256": "569520858355dbcd69acaff0b7179a74c552210a4e338f842b36d43007bf5c4c",
+   "available": true,
+   "from": "vitel2/digitone2-mods blocks-v1.0"
+  },
+  {
+   "file": "lfo-preset-shuffle-1.0.elemod",
+   "sha256": "30ec53688aaeb326ab83ad4a875df853cb454c70b469f36ffda91250c27a5a1e",
+   "available": true,
+   "from": "vitel2/digitone2-mods lfo-preset-shuffle-v1.0"
+  },
+  {
+   "file": "midi-lfo3-1.0.elemod",
+   "sha256": "7179c097dd6e5259fdd560ec7e65769fe237422cede6070a6b69122cb2bb804c",
+   "available": true,
+   "from": "vitel2/digitone2-mods midi-lfo3-v1.0"
+  },
+  {
+   "file": "telos-0.4-dn2-1.12.elemod",
+   "sha256": "0e7ace8b21ee9ecc15d09682c7e584b8e92aff1fc32b33512c39cab3b93a3550",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "telos-0.4-dt2-1.17.elemod",
+   "sha256": "8f1f0f29abe9fbec0cd24721ac19f3e2067f75e1831d516d0c16325bab4f8f0a",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "telos-0.4-mc-1.13.elemod",
+   "sha256": "b48d81841e1ec0c3d802f8aa2a3eeb7eb99157036188e0c8a7b35b06268c3089",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "telos-0.4-ms-1.13.elemod",
+   "sha256": "52147b34efac7bc099682f70a38df7c059f7acda9238ddbe32898ababf9fdae2",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "telos-0.4-ot-1.40c.elemod",
+   "sha256": "00ca3f0048ea58d4bbe94f8d3a1db75d4afc8577383d7564be27558978060dbc",
+   "available": true,
+   "from": "elekloader/telos v0.4"
+  },
+  {
+   "file": "settings-0.2.elemod",
+   "sha256": "ef0d24f1bba72cd7fd9132ae81793a89eb8e2c6465afdd3ec282e95589f9a8f3",
+   "available": true,
+   "from": "elekloader/elekloader settings-ot-v0.2"
+  },
+  {
+   "file": "hugman-project-name-2.2.elemod",
+   "sha256": "89cf86cd7c47dc09dd9f261cd538e833ca69a46ed38d98a2d7c9b9b0f775ea10",
+   "available": false,
+   "from": "YanHugman/hugman-ms-mods v1.4"
+  },
+  {
+   "file": "analog-bd-0.2.3-experimental-os1.74.elemod",
+   "sha256": "1251b3ca8e66e1cdfbd85baafa257ffe02bc06175d673527f5729b8f28e8866a",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "audio-in-fx-0.3.2-experimental-os1.74.elemod",
+   "sha256": "e00d1a49f97334545a5c0ae0a5ee9f835e14680db2fc0fc25ad308474078a85b",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "boomkick-0.1.0-experimental-os1.53.elemod",
+   "sha256": "2413a447095664916e5230fda1e52ead90ef04a831a8bdbd32b8ae7299f383d0",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "boomkick-0.1.0-experimental-os1.54.elemod",
+   "sha256": "ae351dedf927da3c6c26fd691c5fcd9acd8a92394943f10b6d6536ddb64ebb67",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "cc-names-2.1.1-os1.53.elemod",
+   "sha256": "24aff56846b356b6f0c78459ee38854980804d39949d149076e53f24fe0755ac",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "cc-names-2.1.1-os1.54.elemod",
+   "sha256": "78de45bbe8a206422f14c227b5a1b4db7214b388ec06410c7513385287627459",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "cc-recall-0.1.0-experimental-os1.54.elemod",
+   "sha256": "bde67ff2d8b1eaa966fa9fcb64ef242bc02e11e37a9ab1701e4b695d65db029c",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "cc-remap-0.1.0-experimental-os1.54.elemod",
+   "sha256": "32e1e805e8c075fe800b7ac9f6b66a784c6cc74b3ae3dd9464b540431574be6c",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "chorus-0.1.0-experimental-os1.74.elemod",
+   "sha256": "70be8884028e84dea2d55371a78684a7e7c43028d0c9c238bdc6a0b508d5b0ab",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "control-in-actions-0.1.5-experimental-os1.74.elemod",
+   "sha256": "59f69448f26e0b8e722e3a6dd8460da93ca27c7d6527343f63206eef4b705922",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "crossfader-0.1.0-experimental-os1.54.elemod",
+   "sha256": "ee5249a93c8374e255583c7af670239942265f8ea01a19dda2f17ab472efbb72",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "ctrl-in-perf-0.1.0-experimental-os1.74.elemod",
+   "sha256": "6b6fdb7de3852f0bd7a72e1e55a1074fbccb73214a88fe56a2b9b5f6ed77cb05",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "digiperform-0.1.4-experimental-os1.53.elemod",
+   "sha256": "f3700850477ecf52dd821e0a601a9425bf1ea21a8daf5c7827077ea12c4e0cc6",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "digiperform-0.1.4-experimental-os1.54.elemod",
+   "sha256": "1a6a5fe353b2d35e16e5a7370457564b2f21724b26b28f8bba9384a197164062",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "dt-support-1.0.1-os1.53.elemod",
+   "sha256": "2164a3bf1d89743189616127a5bc7e93743f2a691502d4750f517915fbd0180c",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "dt-support-1.0.1-os1.54.elemod",
+   "sha256": "7378c51c4970df68a47e51c9a85402b91577a1495931f2ef4ec566a572dd0b88",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "euclid-notes-0.2.4-experimental-os1.56.elemod",
+   "sha256": "36ecb6bd5fb25daa63a1dbffd059be0815d8b1d1f128c0288a5c7bcdc54c173d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "euclidean-1.1.6-os1.53.elemod",
+   "sha256": "98888434af4c54c851758de61a775672e02dceca62e6b66f93c041df8effd8f1",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "euclidean-1.1.6-os1.54.elemod",
+   "sha256": "78427e214f70528cdbaecb60d8860ec7c9a9559594b894f6c693968082744856",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "flanger-0.1.0-experimental-os1.74.elemod",
+   "sha256": "42b96d1ec813ad2c6bf2e86b818418e18a3530047b8e3a5d2b4448c48a203923",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "fx-track-0.1.0-experimental-os1.54.elemod",
+   "sha256": "41bf21913edd74c38f5a5d8b306da618e11b928a6219ca830b42986ab0a68fc5",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "hh-alloy-0.1.0-experimental-os1.74.elemod",
+   "sha256": "94b251524e1a522807b67e30669780340f7ea21e3585dba927efa83a0a7c4214",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "improved-amp-0.1.3-experimental-os1.74.elemod",
+   "sha256": "f6d550bda336f36884f48267d6b30c12ce9538ef55481e71f597bfaae47aee36",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "improved-comp-0.1.0-experimental-os1.74.elemod",
+   "sha256": "89fe8a3b97290c9b4881f431c749b268d1c31dbfa12cce72c0b4521ce0955f94",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "improved-fltr-0.1.0-experimental-os1.74.elemod",
+   "sha256": "4166dea707e7af17ea49c415750840c02cd5f9f6b9880c1985624c570c78f655",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "improved-machine-browser-0.1.0-experimental-os1.74.elemod",
+   "sha256": "03ce01cf8f87bd5b59b657d18495bd27228bbdf7cbd42023148f3f7a3bc5dfe2",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "input-prefader-0.2.0-experimental-os1.54.elemod",
+   "sha256": "3ac8c4f98a0dbbdf92de6f6c4578de994002acc187776ebd74e1d041fed82b26",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "kitbank-0.2.0-experimental-os1.44.elemod",
+   "sha256": "2f1784acc1fc40d5cf4a1240a131150547c20dfbd5dad0a324a16f9bb69acd42",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "light-taps-0.1.0-experimental-os1.74.elemod",
+   "sha256": "16a0d98169d80180197ff158334b543ce06a78407cd55c97ec63535d21602215",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "live-looper-0.1.0-experimental-os1.54.elemod",
+   "sha256": "c2e8c7f4dd88527d054fde1fb9175e88a0ee02c2d1b431d53dcc7dd983a997f1",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "live-rec-retrig-fix-0.2.2-experimental-os1.74.elemod",
+   "sha256": "6db99decbb02225ebabc0bc261471cc06f4b1b413c2fc3c2a893af24d657e7b9",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "loop-sync-0.2.0-experimental-os1.74.elemod",
+   "sha256": "2dd3d6718c76b89930a64e43e6a71509bdf425d9b17285b7eb6eea443ecbc196",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-engine-0.1.0-experimental-os1.74.elemod",
+   "sha256": "8797a97142e1457fbccd3df687e7068759a9aa476b0c759f0e6c4949d40f3911",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-expression-0.13.0-experimental-os1.54.elemod",
+   "sha256": "62029347f2df196e3f266f125be2ccd15f6e8c0820236aeef57a7b2045d9d4f6",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-feedback-0.1.0-experimental-os1.74.elemod",
+   "sha256": "590803e11e7cef3bb981cae26fd50e4c20dd7ac9b11ca5c77bdf6222d4c3980d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-mute-0.1.0-experimental-os1.74.elemod",
+   "sha256": "f83da7acba1869d70b6ebc1e53f004112db2dfe60ae948f0f9e36841bd640a5c",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-retrig-2.0.1-os1.53.elemod",
+   "sha256": "ffe2e60aba95ae09df36ecc3d9e5d185c64e97f52fa02c1ff4ca84e9709486b9",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "midi-retrig-2.0.1-os1.54.elemod",
+   "sha256": "29d1f2f99bf47c4688808253a19cfad0627845370170949b19159640f2116d3d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "mono-synth-0.1.0-experimental-os1.74.elemod",
+   "sha256": "64d9877cfa8bfe5e2aa00ab85b3aa7b513dbd7a2cd715c9744677b04af1b59c3",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "mute-latch-0.1.0-experimental-os1.17.elemod",
+   "sha256": "2e47115e6821153430e5ae56479863fce411467cd640a69a93aa8d6f5c2bda08",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "note-accumulator-1.1.1-os1.53.elemod",
+   "sha256": "5e52d94a0991469c2efc83531d96fb42ffacc6de11aa287de6df54929f500f23",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "note-accumulator-1.1.1-os1.54.elemod",
+   "sha256": "1f9004c33e91eb8f7eba0ba44c8c0f0dcd2c3731116218f510ab04b7fbdd471e",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "phaser-0.1.0-experimental-os1.74.elemod",
+   "sha256": "a2582fe34f1b3f24a39d27cad224457581653b706d31a76eff521048275d0c17",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "quick-fill-trig-condition-0.2.0-experimental-os1.74.elemod",
+   "sha256": "0480e613140879da6d728c63b990113f080f98d0c12a543f0d03e22049ec1772",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "ram-machines-1.3.1-os1.53.elemod",
+   "sha256": "75cad6c7148709ea1e9188def89ebae200497ad78b295d9762a4af83dca15a6d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "ram-machines-1.3.1-os1.54.elemod",
+   "sha256": "0e6d4ca589b84da505b29e3b245b326635c1148730a86d87a93c8ff0dad221eb",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "rave-stab-0.2.0-experimental-os1.74.elemod",
+   "sha256": "ac7cb38abfcef3f56cdf46876f7a13da32430d8642d6751530630854449566a8",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "sample-layer-0.1.0-experimental-os1.74.elemod",
+   "sha256": "e112d4380d8135c98e73641ab9cbc03335fcdcd1c8b4dca3fddde7080e169533",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "sample-tools-0.2.2-os1.53.elemod",
+   "sha256": "dea6b2624b278bb2f469c166c792aa3b4f93cd585d62244bd4dc07c6264ceb73",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "sample-tools-0.2.2-os1.54.elemod",
+   "sha256": "7a8c98d1a839b2f48b58a4464f958465c4f238961abe5ca3aacdb39e7c341d2d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "digitakt-qol-1.5.0.elemod",
+   "sha256": "bc84b9a7d9be292eb6d36bffd7b99f2555e000470c68c4dcb0ddeec6f3cc0245",
+   "available": true,
+   "from": "sumuglitch/digitakt_mk1_mods v1.5.0"
+  },
+  {
+   "file": "playplus-ultra-1.1.0-eco-os1.54.elemod",
+   "sha256": "a35863b46e07b3cc28107bacf61efef0a597a76741d72f85e1b30ffdafae9bbf",
+   "available": true,
+   "from": "sumuglitch/playplus-ultra playplus-ultra-v1.1.0"
+  },
+  {
+   "file": "silent-pad-trig-0.9.0-experimental-os1.74.elemod",
+   "sha256": "5096026874ef49d258913384bdc307d838a07422ff834cf42f560db4529bb785",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "temp-save-0.1.0-experimental-os1.74.elemod",
+   "sha256": "b7ce860c8b2350c6606f633a6a8aeab6ba9cb2822589e73deaa0253ce2367e86",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "track-names-0.1.3-experimental-os1.17.elemod",
+   "sha256": "51053686785d7f5b6a433ea0a43c6261f9e9044a2601c8a1692d926234c2226d",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "wavefolder-0.1.0-experimental-os1.74.elemod",
+   "sha256": "3b5621c0ed3608c0931d2d1bd41998e9832560fbdafaa07dc1c3e0ae4ff90795",
+   "available": true,
+   "from": "repeat98/modwerk e202fa6"
+  },
+  {
+   "file": "sendbus-0.1.elemod",
+   "sha256": "3f15815882a0336e819e99f6a881844207d481d8545ee69b72cae3e3254415f1",
+   "available": true,
+   "from": "elekloader/elekloader sendbus-ar2-v0.1"
+  },
+  {
+   "file": "voices-0.1.elemod",
+   "sha256": "9751cee6086e4505f01782da5e0adfcec95a1292e519950c0689208816ad27aa",
+   "available": true,
+   "from": "elekloader/elekloader voices-ar2-v0.1"
+  },
+  {
+   "file": "amp-record-0.1.elemod",
+   "sha256": "1077f42fe9ee59a198c52a0e49b49fd78ff26a7d9d6a2ccab08d05cb80c8a094",
+   "available": true,
+   "from": "elekloader/elekloader amp-ar2-v0.1"
+  },
+  {
+   "file": "telos-0.4-ar2-1.74.elemod",
+   "sha256": "19f0517a65848d74d0c4e2fe513bdd67abf97ef3f8c6acb98989117a35257659",
+   "available": true,
+   "from": "elekloader/telos v0.4.1"
+  },
+  {
+   "file": "telos-0.4-a4mk2-1.56.elemod",
+   "sha256": "eb140113fc717ed4011e4b278a92759194e84675da4b38acb46bdb84efbd76c8",
+   "available": true,
+   "from": "elekloader/telos v0.4.1"
+  },
+  {
+   "file": "octabam-apply-scene-e202fa6.elemod",
+   "sha256": "8a95e5d9801a5d8f8c951c292b944601635b8b188603fcf6448c0585e63e6912",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-bar-led-e202fa6.elemod",
+   "sha256": "826fccccdc1e911182c9cab731645c9de173568eaf94df6390f10c59a70bf5b6",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-direct-jump-kyoti-e202fa6.elemod",
+   "sha256": "6ced91f5121fffb986c4329083254352ec49b6e34711aabf4ec835950b71cc69",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-previewvol-e202fa6.elemod",
+   "sha256": "2151d80f44a5d5bda9bd180b08ea1dda41def3f566b105bfc9df0822f016c39f",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-quantize-live-rec-toggle-e202fa6.elemod",
+   "sha256": "b1c60d14feb8413074a0e04c418d1ef406cdfccb4935df42b5ab984891865ee9",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-recorder-loop-fix-e202fa6.elemod",
+   "sha256": "04c4a061ff0c8b598a90cf65a0cde2ec78707d9660f0f257d0a284f53256dcee",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-slow-lfo-e202fa6.elemod",
+   "sha256": "2ff97516ee3c6217af7be6b740734f9c3b4955969fadb4e65feed9f64b37a133",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-temp-save-e202fa6.elemod",
+   "sha256": "78030eb269bcc41b12ead1a9a451e2538ce445fafae9dad71b832a37b3c6949b",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-track-solo-e202fa6.elemod",
+   "sha256": "3a28217fb216b7207ac77c047165b818f8a7489c6a6d677b538c79c81ec04e28",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  },
+  {
+   "file": "octabam-vector-e202fa6.elemod",
+   "sha256": "735d7bb586d55b637bc08980b1e9990832d66b6bda2470118c9176336f390209",
+   "available": true,
+   "from": "irpina/octabam2elemod modwerk-e202fa6"
+  }
+ ],
+ "files": {
+  "LICENSE.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+  "NOTICE.txt": "f77431d5a0085b91f84ec42baf10d9003360c153605846aa3f154e03473cf43a",
+  "app.js": "69abee8a1dae0be1dbe914abe8f91499232fae19bbd19b17c2299ebb2287a409",
+  "bridge.py": "4c838bd4a4acd60772944181b0a76254768261b2a57c150ac9cbce49bc60223d",
+  "core/core-2.1-os1.54.elemod": "8c1fe78ccd1427d6a93f181eaad9f064efb65cf6dd683192dbcc33e83dc548b9",
+  "core/core-2.1.elemod": "f38b0c193677a060b3fdb28fe71b9332be8a5e7d36ecaf91a3c86a61bab558eb",
+  "core/core-3.0-os1.54.elemod": "5bdefabdca61d344756a3d0448f414c715006937ab417eb002032a976e9196e7",
+  "core/core-3.0.elemod": "798a5e74b57a193c1b6d2a591dded79f5bb6828c08028e5c5db12f4443539385",
+  "core/core-4.0-os1.54.elemod": "8b6e5af584973f6eb3aaecffd8b6ab1825f15fabbb5e82eac38ba23aa5f49d39",
+  "core/core-4.0.elemod": "5f578843cf162621e09c92fdbfb5d92a162430eaa5f90c09d70d97ef7699fa61",
+  "core/core-4.5-os1.54.elemod": "f5a2b3523c88ad6b263ddf172796fb913db92ca5a533fca1823dbe4ebaffe9a0",
+  "core/core-4.5.elemod": "a7f0b5b7aa2a5c9cef9f437cfdb06cc5add9354c08485bcd9b5ee7ed3c2da495",
+  "core/core-a4mk2-0.12.elemod": "509851c7b406513c3ebbb999e164c8708a5fae946fbd952bccd95fb601720f12",
+  "core/core-ar2-0.24.elemod": "61df2350a4000614ab20e1f362a95301c35c48bf8054a647d8f9720a86b3acb2",
+  "core/core-ar2-0.3.elemod": "6b97dfb3d65ca7d9d292e4ed61dd845e43b2d4f6dc71e7e7d235f27abc4b3e58",
+  "core/core-ar2-0.7.elemod": "f1e9cb2c39eb52af15e7cf8ad25596e46f550e4f748bc9dd60d63a44da2dd9c1",
+  "core/core-dn1-2.3-os1.44.elemod": "fb2af06001576c1ac1cf2c10e86be863866b612259344e79646b48e3ad8a08d5",
+  "core/core-dn1-2.3.elemod": "51a32a2c3457e52a2aeb6ba7646081c0dbf8c3b4927d48aaa80c752369b722ba",
+  "core/core-dn1-3.2-os1.44.elemod": "f2c6a28c3ff8c65d961afc78e87961b9378988d2d9b8b482f7033bc4362d08f6",
+  "core/core-dn1-3.2.elemod": "999834c7fd2c62c65a05acfde3c815530cc7447898297e145540c84e545acfd3",
+  "core/core-dn1-4.0-os1.44.elemod": "05bd7c0a505188380fcd2ccfd41ab03bbc77640c7186644862aed2db2a2bf13e",
+  "core/core-dn1-4.0.elemod": "cbcb3cd26858bf5af9c1e70af326844877f3b1739d0138ce52ed7e98561a45d5",
+  "core/core-dn1-4.1-os1.44.elemod": "616714428ca824824efd2bc67eb7b80155ae5547d83abdd60914b063a28b83a9",
+  "core/core-dn1-4.1.elemod": "8d3fbe93a47ace1de40e3b08ade654d56a09e882df6b815fcb4659abbe5c2612",
+  "core/core-dn1-5.5-os1.44.elemod": "a3946be6d7bd20b16e88e6d66b314bfcf9c2eb3882a6f41ac1260e5d5944f4b9",
+  "core/core-dn1-5.5.elemod": "dd473eb08e470857e2bcbfe95ccb49f89505b120fd0787174115a4c335963110",
+  "core/core-dn2-0.5.elemod": "102a143f95611116294c0be4e74936c30f62fc040340e1e1b800dd8dad79613f",
+  "core/core-dt2-1.2.elemod": "c567e4583a2789573ec82574387755992ad08a444acd8d1d1fb8d8709410861b",
+  "core/core-mc-0.4.elemod": "56f71cf4419cf95c8e41342534cc279ae3287589578913f5a4061443ead1d138",
+  "core/core-ms-0.4.elemod": "bf427bedcd70655845a4067f33e00e67a8df4e3576350279e097b80d75ff66c3",
+  "core/core-ot-0.3.1.elemod": "bd466e036022e78f22ad786906edce457f9ebb4934dde6a9775c483141032c06",
+  "core/core-ot-0.42.elemod": "5202cb46e7825cf9a52575be1b799ed4b6406aec2aa703e72e59bf02a95eff07",
+  "core/index.json": "c4e68bee1e2f7ceed4c513d9621245aa521b42a1fafb26c6019e91d76c5485d3",
+  "devices.json": "2c970c4e7d965fb5ea2644adc5b4133b93937672e11290efd63adcdbf18b6dc6",
+  "devices/analog-four-accent-flip.webp": "ada0a2b3fa4c8af3db8effc81629e589c8bf4d36573a475b331615611e5f9002",
+  "devices/analog-four-accent-poster.webp": "f243c0d729daa437b863b3df17f45d33370524718e82276c58354d90e0c1bcfb",
+  "devices/analog-four-accent-spin.webp": "2d874c1455c1ca015efc267663867d27b1acfb0a2cfec242524282806fcd8f14",
+  "devices/analog-four-edge-poster.webp": "0acae4539df4da7656f5783f0f053ec2e7759fe4f7392640e631832322e08e86",
+  "devices/analog-four-flip.webp": "53b37f9802987d4b6e0cf3768aed89e409b19a0ee1f77250e92b6af8ea560f73",
+  "devices/analog-four-poster.webp": "ce8b6684c7e88e8106c6235f9c289be324ea0715567437fcd0edfe3fa459139e",
+  "devices/analog-four-spin.webp": "e81b58b2599a1a19ca1d24d4b654cc032778a0d3a43b87b0ae266a03b2f5d9ec",
+  "devices/analog-heat-accent-flip.webp": "c1fd3a489ac7daa40371b2186aae2844849c62fe3ceb1ab7e45a00fc5cfee432",
+  "devices/analog-heat-accent-poster.webp": "a0df391858ab0865a785eb5e2cfba259a9befaebcd20387d4f8299c6ae299a41",
+  "devices/analog-heat-accent-spin.webp": "d96567211f2b6b6be8c1e5b8b2eb86eca9a2f30306807a9a21b27d1d37193508",
+  "devices/analog-heat-edge-poster.webp": "ff49e4e08fc4c35c5dbbc82963d058c7d629c3b1624cbae5e26889aff4f70cd8",
+  "devices/analog-heat-flip.webp": "3b9b02695b4e00981bc034fd3e4d4591dce3f866e45c3f90e62caaf28702602c",
+  "devices/analog-heat-poster.webp": "f01589c93b1d57769876361e4af37af26d5fb6ded702bf58cbde329254cd28aa",
+  "devices/analog-heat-spin.webp": "4c44897d98e1882634889d49ea553ddb71e95170c7f61af000f7ed5458757686",
+  "devices/cover-amp-and-filter.webp": "fb211035744d5fdb7dd177acbbbf9465e46838240cbd9c66ed1224e369065e94",
+  "devices/cover-analog-monosynth.webp": "0c68c155b1a3f6981f3e63d188ae5453592085b17fce3a61bcd2191afad4cee7",
+  "devices/cover-arp-menu.webp": "954b777efbd6a1513d4bcf950687ab9436ea4425ebd1847e297644da0d6fdf1b",
+  "devices/cover-arp-midi.webp": "8760574e5d3bbbc82e0686310bd8a1169df79cd124037c01420486f5f4cdaf43",
+  "devices/cover-arp-pitch-table.webp": "7cf7cf3f96679888ed471ebce7166030c906697e026365abd0fb5286e82b00cb",
+  "devices/cover-arpeggiator.webp": "47dfd7edb9131b037e285c2b20f837a53be6fa0b59e5a6a048b4765477943eb2",
+  "devices/cover-boot-splash.webp": "0f0563a989666e7ad122884b3b4761b70849e8842bb6f06f8e47ac4a26e111b7",
+  "devices/cover-browser-and-names.webp": "1f748912dc9d6f7878ec64de603aaa802f1f94a178ea4a6bae7a9584db07923d",
+  "devices/cover-bug-fix-effect.webp": "b67ba59bf08bf37bdb159339f1171d6638ab49c3676ac9ff8a27d9df94aadc45",
+  "devices/cover-bug-fix-lfo.webp": "4644279cec2d413067e54d438a1451ce707fb97630e2735367da7f53d0920883",
+  "devices/cover-bug-fix-recorder.webp": "b33c0412dd67052d8361150fdfda8d8d9c9edc0d95f3bc97a916ffbbab40315e",
+  "devices/cover-bug-fix-seek.webp": "6f034c4b9aa822f8c7caee14acc9862fa240658138c153f7705621fefac17d73",
+  "devices/cover-bug-fix.webp": "536836c2f6d63dabaadf6ce491c7db5722a7ee025c768fa7f95ff2db298e68ab",
+  "devices/cover-choke-groups.webp": "e3d4c5f9b358a7e2d6225b11d6a1b5a062a578822e5f5caa8028feb707725626",
+  "devices/cover-chords-and-polyphony.webp": "83e068b6c821ad7c76c3cb30002185bda807ab4dfa64b513fca38343180df485",
+  "devices/cover-chorus-flanger-phaser.webp": "af5327b0ea263f33efea97af955c6dcdf7a9e8ac23db8e9a4dab9490d5ce6fad",
+  "devices/cover-clock-and-sync.webp": "528c3ed4eee679185226c2409563d6c67b925b3a71b1b8b5c8ff3eafad082656",
+  "devices/cover-compressor.webp": "10f3e18d2814155d8e1d80a353435e973f0bc2f43e710bca0e7956853626dd9d",
+  "devices/cover-control-all.webp": "ef51004e9563e9eb1fecb607b71c33980d923e408c8483f5274582a92d094506",
+  "devices/cover-control-input.webp": "29ea1f901ebc1768eb992bd2474c7ce3b607fa84f3f9a73f29b76b415917e599",
+  "devices/cover-delay-taps.webp": "77a493a55a17cd19ee749d1d96158374b9204afaf428a68bec6f055b596b3a7a",
+  "devices/cover-drive-and-saturation.webp": "120862a7e44ae9f886ad296faef8677b87b9f236fa19333ae247f251bb31e5b0",
+  "devices/cover-drum-synth.webp": "11e774e71b13f98215a4d1dcd1672ee5d90d1173e6ec5b565aa24523a1113cc3",
+  "devices/cover-envelope.webp": "1b8b3c26f21ec28009137a03a035f907cb3ee528613c904e97e5bef69e671e3b",
+  "devices/cover-eq-2.webp": "9a5781d1ddd62379baacf6657c7ae4ab9a1934dc0407d1b7b8dbcd62619691fe",
+  "devices/cover-eq.webp": "7dc483682f095c4ccfeae552c419be178d12a139ba85e618b9af676405cf12fd",
+  "devices/cover-euclidean-2.webp": "bdb615c83a802183f88ac9548e2e5df4314146f8217007058e2973302972f01d",
+  "devices/cover-euclidean.webp": "0400e9be8321fe48e3db3c2483a2fa3f53a5a932db185b1744eaad91d4bfab1e",
+  "devices/cover-feedback.webp": "88d01e3d40fdc8875a3d988a25eab0c01d1b666527ae7b72841db78c7fcbccb4",
+  "devices/cover-filter-sweep.webp": "ec10ec07e2f012e4557079ea1e235875d5a67d0fa6a8a0e6b4d585c1e9727a9a",
+  "devices/cover-fm-synthesis.webp": "6b9c7f410ea6667324d3a2a662b58d85e48545052a776a8ed9960d5a1be5f4bc",
+  "devices/cover-framework-events.webp": "add0749c4533b5393e64ffd4f615f2bbaf31b0c1a9ee934689c3ae74771120b6",
+  "devices/cover-framework-fxkit.webp": "5d7749c8c4358c8b422379ec4ccfce8407d1812a5a11f57cab066de83f18faa4",
+  "devices/cover-framework-machines.webp": "719b34a94aff2ecec0e20badf15119f5051f45ecb80b846e4b613130d75b437e",
+  "devices/cover-framework-pages.webp": "0456d14a33d7e87d4551f8608eb855d838c9bf97c1aeb048280cd50ceda23f8b",
+  "devices/cover-framework-project.webp": "8cf19f98eab702f3482c9846efdd999842c4b0f302af0e1154b31cfe4d6f7596",
+  "devices/cover-framework-settings.webp": "7232fa5e4f5157751ea8b3c4db32472c6593ba834cd99bac305faa2dbb90daec",
+  "devices/cover-framework.webp": "31c6d42c1a700c3c79ac2f9b15e599de5fd78c11007e5ffa9c9a8b6769656c37",
+  "devices/cover-games.webp": "dee190f54313bebd0520c0217d98ad47edf827bc265075a43235731ae9f27013",
+  "devices/cover-granular.webp": "4f5f6db2dd78475b2fa261124b93885682111894e68837acb6a399cde1284461",
+  "devices/cover-info-and-help.webp": "0feea43110e6b3603f6249ab0100632c356424b848014c60847f3c9da38e5308",
+  "devices/cover-kick-and-drum-voices.webp": "2cad6e30445fc8878302179db96026d8df5317735c9b0d622eb89cfb86a35f05",
+  "devices/cover-kit-ab.webp": "6cd3db28348c965edb4f1d8423547d7f5dfe22b21f79f9ab6e3265af6d90a149",
+  "devices/cover-led-bar-and-taps.webp": "abf850e82f65827bfd018b0ea1d6442bcfff9f270a233e95d396bf2cef6e04af",
+  "devices/cover-lfo-matrix.webp": "c3863861d663debcc9447819da73a9140922e76a815013d3b2097cfa25f39cb3",
+  "devices/cover-lfo-midi.webp": "3c2b30d82f01fc92244efd7aed158b8042458a47278d65d91ae233b1b822b9d2",
+  "devices/cover-lfo-random.webp": "3a6147090a688ed20136a1089ed5f9acf01947e0a482d99d26d23e7c01bb7b23",
+  "devices/cover-lfo-waves.webp": "ab7a1d0a095bceca9658e984680e2e47c1892b3fbe0903ca0839123814d041a2",
+  "devices/cover-lfo.webp": "aaacdeca5d83e673f4c86f025e0d3ea0ddbd04876d590aa8c20b9f5d2b538915",
+  "devices/cover-looper-and-recorder.webp": "50b91a613af5ff27720f884ad433c095f0796fd132f6bfc2d65314dbdf4a6c3c",
+  "devices/cover-meter-and-scope-2.webp": "419fe4547210694b9886074b0960c3b9a0aed9bd6d887a3e816c6b05d59a51b0",
+  "devices/cover-meter-and-scope.webp": "5e00334951762ebd5a4a46317cd033b550f4600818ba1f9a9792c03d1ac12a4c",
+  "devices/cover-midi-cc-2.webp": "8308657af570b2a57dba78e77228918775af20a68a5bc05b5913a7c2d824bdbe",
+  "devices/cover-midi-cc-names.webp": "dfc4c4ede78d372aa1b0ef71791bc85cb5bef02fb20ffa121c37002ed69a2421",
+  "devices/cover-midi-cc.webp": "d3a21d80dd8a1249b5638e9b1c01c54ab10755a2ca8943697a3fca0fd24a8ab9",
+  "devices/cover-midi-loopback-2.webp": "cd6134d137e75c9d7f461cb8554f10ac84bbf8fdd894ae86ed47918dc7f06bcf",
+  "devices/cover-midi-loopback.webp": "6d62f10c2eceb3c16909d80f6d28f5057d860d73218f291dc65e51b63a71a2a7",
+  "devices/cover-mod-loader.webp": "6b768c6b22080db16bb8db8e28cc8c00892cd2a1a7c63b63c43e141d428d2745",
+  "devices/cover-monosynth-101.webp": "95276b0b8214be09327ceefa7e66696a0351c7f3e462d4f64e33cd63eb16150f",
+  "devices/cover-monosynth-macro.webp": "18226aa3744b980c20635fcd309b98df5d85323623dd61bc1c2919aa1da12453",
+  "devices/cover-monosynth-monomachine.webp": "15b7730e5fbe28f5df8eee74799824f0cd6c486013b495123d7b3be48d8de67d",
+  "devices/cover-monosynth-oberheim.webp": "704e4cb548c100a175f5edd5f7dca3c10fe96daaae68031e04fafac50c47aa2a",
+  "devices/cover-multi-effect-pedal.webp": "b6f54239286aaf45913762a17e6870f1afede0bc89f426857c94b5aaea653131",
+  "devices/cover-note-accumulator.webp": "cb0d5a5a3fcca6139a6af0d572ce2581c851ec793742208a05d6d1979d3fe080",
+  "devices/cover-note-locks.webp": "351f5318fd585b954c4af6d802f3aea3494de3c3a6e698de153ba9e9cbeba8f4",
+  "devices/cover-parameter-locks-2.webp": "d6c4434bcd107a505aea344b308d64f5e49c8f77c33d1888fff2ee27b5647e85",
+  "devices/cover-parameter-locks.webp": "091ea03aa2a396658db8120dffa1604f277aa3205ced9ef9a8e8e906c5ce50ec",
+  "devices/cover-pattern-chain.webp": "a27f87dc084d9527e2f137a41e0502aa734105bdf6e4399240946fb3a0f1ce8e",
+  "devices/cover-performance-macros.webp": "fe4f9c2b952442c7c5307dd29accc1b7fd26f535e77c847766135372678a96d9",
+  "devices/cover-pitch-shifter.webp": "ca615378abf774baf8cbeff010bdc8ed64ad550ef856c8eee2ec12f47cb7d193",
+  "devices/cover-polymeter.webp": "c960837909a099e2759b05cf6ed4cc98732c4328a80031e18bf7d55752e8b1f9",
+  "devices/cover-preview-volume.webp": "2c549388ae7021ddac0e1b958cd4945144e3b5c8bddc848b098ea168a94d2c08",
+  "devices/cover-random-and-probability.webp": "4674987c575f7400a4742041bbbc3712c411ed082cc129fe111bc8b6ca357fbd",
+  "devices/cover-resampling.webp": "4d3e9ff278fd1e58f684562b295e79616302dbf202b5d68580fe03ce1ba3da09",
+  "devices/cover-retrig.webp": "e10d93ec6102fc5b3d5a56db4f6929e3608770af7e17830152ce07e8f44b1ac6",
+  "devices/cover-reverb.webp": "7ffdf23ceee4a4f027a43fc727aa5a799aa59e3ea792ba4fef58afe1e803c700",
+  "devices/cover-reverse-playback.webp": "e111c2efb8f576ae8c07647bb0fe332facbee90e68a9517fbff83bbddf6d5f5e",
+  "devices/cover-sample-chain-and-kits.webp": "698d6904dbe959129d297876c9a668515a64dbc04067c29b19e05c94d114c1a3",
+  "devices/cover-sample-layering.webp": "f8d84a4e263544521f103311b116cddea565fe85371a8fae1b71cec87adfc43e",
+  "devices/cover-sample-trim.webp": "59d9ccacec52f4db8a64d1f126c0420869c57599755b387bde1f54f1c80d8375",
+  "devices/cover-scenes-and-crossfader-2.webp": "27f0d9edbd8c9d91ebe9d2a8d5b13084728d0adc23262ad69762b91ab3119675",
+  "devices/cover-scenes-and-crossfader.webp": "2f2cb9ef98d81df4284cb0098e63bfe49020424f971d820c732c870839c927cc",
+  "devices/cover-screen-and-lights-2.webp": "b1a80dcff9e792404f241a249f9e85dce8d8cd66fd44f2d123142ce8bb7e8409",
+  "devices/cover-screen-and-lights.webp": "5d5545ca89dd6804009d9506575ba446c973389df15ce7bd0f7106a84007cbf9",
+  "devices/cover-screen-mirror.webp": "d78d3ec1240bb5c4f88adf27ae495c04433251bbf842c63c67997b9c381b0396",
+  "devices/cover-send-bus-and-routing.webp": "6337d0b4ccf421508de964495efffcf06b0b9c7910bbd8508428a31955c5cebd",
+  "devices/cover-send-effects.webp": "650ed868242f2c7705bf301330625c452aefc79b70563ca17075a91a0057c6dc",
+  "devices/cover-shimmer-and-ambience.webp": "e855b60e023352e28fcaa9e58b4d3b6d5f96dccc0f1f63ae82c66e1139941c4e",
+  "devices/cover-sidechain.webp": "ec82338399188204631013a3e01f6ea78dd2e37fbd7787e539cca41521cb5f19",
+  "devices/cover-slice-editor.webp": "4acba414d45d83a413ed61030134e3279a0457395d152c7e8d654cfb1063b747",
+  "devices/cover-solo-and-mute-2.webp": "96bfc37fca8d5bc332855c699f862bf336d7a59dffbd6115d869730f25db0c7d",
+  "devices/cover-solo-and-mute.webp": "53c4150589ec974210dc16e1a14af0f7a136ea697b84ccf5a29356942bedac1d",
+  "devices/cover-string-synthesis.webp": "f8fdb7cf1c902dbafb90e32e5afa3d3c00c077d17e5c6ebff07813db6de0e61b",
+  "devices/cover-stutter-and-glitch.webp": "af61048a55bed1b3ced1a1428fc521ab6593f588cf0939c2b2129de788e72785",
+  "devices/cover-system-monitor-2.webp": "7a646f9ce3a81818f4fb1edf991018d6f34ad4a577c8b7f7b508d064e046e181",
+  "devices/cover-system-monitor.webp": "54279d36c0bf1258fe1fada863bfcbd498cc5fb9e9e107adbb193e14ca9235b9",
+  "devices/cover-tape-character.webp": "9ebbd628478603c113fbd1ff012ea3a2f7304f1f60ed401000daab4ad41a2479",
+  "devices/cover-temp-save-and-kits.webp": "b31589bcb16b189f89dcde8cefdcdb94f3f6a16375aede99fb30125bbc465413",
+  "devices/cover-time-stretch.webp": "0904ce3d748aace14aeba296047932526f166025b6a64a15900d2dc1abb8e6fc",
+  "devices/cover-transpose-and-scale.webp": "35b78bbb223343a1af5c3c0bd3b6f7853b2037f77d0d84262a9be48d7f60753d",
+  "devices/cover-trig-conditions-2.webp": "72fa3709bf4414382ca576c6441b49da87ac6555d3ef5dad32a2a06248581365",
+  "devices/cover-trig-conditions.webp": "4a5d9518ba0321270e9e928dd18bf9d13e8c6a6e4b0565b1321f0d3b13ba205a",
+  "devices/cover-turing-sequencer-2.webp": "9e2f5d001c8dc6da36cc86e2ca69024d117c23bda93a85be60a3c0d5cbed7370",
+  "devices/cover-turing-sequencer.webp": "3904966eec1d9e9eb8c190c0c04473f960c9ec65a1d958ee699c647785ffd397",
+  "devices/cover-units-readout.webp": "56f92c7271982c097742c1ba652dcc4bbd69faebd30b32a03483a210d4147cf7",
+  "devices/cover-usb-audio-io.webp": "b8a6af32ed31b831fa838f1205ad0920a137dce5f39961bbd1d3d293af9cd241",
+  "devices/cover-usb-audio-main-cue.webp": "5b4130d9d302f9f76fe5a02a860b8192fd65a4bdf835ebc24473f177ed91b603",
+  "devices/cover-usb-audio-master.webp": "8bfe235fb31326bb5d27abc5bac02fd610ed923b312a686f2a83f0d005a39d4f",
+  "devices/cover-usb-audio-out.webp": "ce5faacb1d522874c04a0f29d2ac3bcdd6bec452b255dc0622d05f3a44200f03",
+  "devices/cover-usb-audio-tracks.webp": "771f676b2d4243d0971d1620ca076676e30a3e845275f5e94b6f18ff16071134",
+  "devices/cover-usb-audio.webp": "39ef7288b9e786746db10606a2c9d1cc7c0437214c3ae7d6988165571cc6aa39",
+  "devices/cover-vector.webp": "b68e26c8ee5ef7c1f788a5fb28137d01204f99fecbd1ec352e0670d1e1b3adab",
+  "devices/cover-velocity-humanise.webp": "23a1c2597d8e9de40e5ee66f987b328cd75d2d9983886e02f62049a825c5480d",
+  "devices/cover-wavefolder.webp": "1d1c72135df85a5beec631b119a48f8ce374cd556271baca752e3d89bf5d75af",
+  "devices/cover-wavetable.webp": "424a23086ab0b2ccd0ea3dd75f41d28feeeedb11862240daf3b4c0894456b3f5",
+  "devices/digitakt-accent-flip.webp": "00e0c360a4fd8d8f9bbd56d7a83e94ba2206b3104f3250c612d7c6727dd28925",
+  "devices/digitakt-accent-poster.webp": "42bc4f0d05bfe10650927d2fef9fe40c7f77e8cb69fd4375ce07a2033919cc43",
+  "devices/digitakt-accent-spin.webp": "7ce687f33c3329753937dcec81279dbe016a43bcea34ab6f0ba29aebbf9fc597",
+  "devices/digitakt-edge-poster.webp": "25f53e564af4782d7028bbdaf21ccab10598bf1aca0fa801abac4326777d8323",
+  "devices/digitakt-flip.webp": "06f951e6f97bb53fca161c8fc7ca758c48319b34c4701637c8450a3649c3c880",
+  "devices/digitakt-poster.webp": "66a09297ef3ff500512466bc2a6286f4328ed99cbb6866d8a4b87e5662409903",
+  "devices/digitakt-spin.webp": "3df416946678649e2475b6f3fc67543aec0e884dc64dc5be3383c7498c8afe97",
+  "devices/digitakt2-accent-flip.webp": "d0a08c8ebc1b9ff9c43524e213a09f98f6643fec146c550f4539de3d82365fbc",
+  "devices/digitakt2-accent-poster.webp": "f8c1d75c2c150ffdadb246628e6b38599453fa4f717bdbaf430a7ed3c9ab6c66",
+  "devices/digitakt2-accent-spin.webp": "8c7897a6b56661e578b15ab9bf0e4b86ad08c21992a764c665124685a6400887",
+  "devices/digitakt2-edge-poster.webp": "89061c453c95fb90c2a8a8b711506a7f4b27b24a10b6455bed905dc3b73caedb",
+  "devices/digitakt2-flip.webp": "fa197873f3008b62be77d8041168c09403e752a021e2db0404f16d9d83dc2f4b",
+  "devices/digitakt2-poster.webp": "21b94468858d65d691aaa4d4f5607581e1b638d06326ad6c1b3b33dfdb8f75d2",
+  "devices/digitakt2-spin.webp": "c00dbc609bcf5fdda08d750575afc0e7cb939365e168c079247719650bc43fc1",
+  "devices/digitone-accent-flip.webp": "fbd3b6b3a20541f5cdba73de5c271da32a1d1847b1e6cdba1d735385981504cb",
+  "devices/digitone-accent-poster.webp": "6d2b50c6d40556d040170a75ce68da9aefdb3e1d1e2a1279b97c8e45d36ba1a7",
+  "devices/digitone-accent-spin.webp": "9a146d23ad37c5ea637813f698fc5bc76f13907396e492f0d878dd743a0e582e",
+  "devices/digitone-edge-poster.webp": "25f53e564af4782d7028bbdaf21ccab10598bf1aca0fa801abac4326777d8323",
+  "devices/digitone-flip.webp": "b862fc701b8f9cf1eae0ec627b06f99d8265f3dd94078d2d93f08834b7f98396",
+  "devices/digitone-poster.webp": "8b0fccd117561f9cd5049ef6fc4c157cc609c31bae6aa171a04fe47ad8bdf17c",
+  "devices/digitone-spin.webp": "71efb93acee4fc20b11867a868f02f4a34ba6d6057115dc88022e5336d997139",
+  "devices/digitone2-accent-flip.webp": "9de2157432dbf18699ce58005a36c6ca01da0c5334a0b2db861bac37e4384c4e",
+  "devices/digitone2-accent-poster.webp": "7af36d59a8931822e2db22304037554678206e82aea3c08da69323638ac18a52",
+  "devices/digitone2-accent-spin.webp": "82a5f55b4172a4d0b82aa326f4a2401bf228aa083ed6aae054e0cdc584f7ecca",
+  "devices/digitone2-edge-poster.webp": "89061c453c95fb90c2a8a8b711506a7f4b27b24a10b6455bed905dc3b73caedb",
+  "devices/digitone2-flip.webp": "27a59f3a64d1b6e3174a9ac4ee0ea3c655a90157fd9b566343e90f4d4c756388",
+  "devices/digitone2-poster.webp": "115532b202b4354f30a610586d05225f8a0bb6f1c87be332f2bc9ef96d7198ac",
+  "devices/digitone2-spin.webp": "cbd779ae0061dbffce1ef3a41d5ca7ac7de9de6f26bc1dcb67908c6af6d3445d",
+  "devices/model-cycles-accent-flip.webp": "7bc30b2e9b8fb6c498623d060f6ed2453985d2827bb31522844f89f78b32de9d",
+  "devices/model-cycles-accent-poster.webp": "de906f2fb45def229839fe4d56de0fec17399f3eda47e40c47d796272b7d5ff6",
+  "devices/model-cycles-accent-spin.webp": "0424eb39f18825a95504434265d7dc883de0beb0f9d5d6fed04eb8300fa443d3",
+  "devices/model-cycles-edge-poster.webp": "084a0f19fba45d05f395c91ddf2a29d08b9a45f6e1d214e13989eeb2361d9a54",
+  "devices/model-cycles-flip.webp": "c2ae6d48a5edf05fe683d09414dde9675c276f8a43b06aeb2356a73e9e1b44b2",
+  "devices/model-cycles-poster.webp": "9ab34d92c9e039c5d72dc1e8d56e2a7113063f32532ff7c3f4467b83fed8c2f9",
+  "devices/model-cycles-spin.webp": "342198d2e71c3eceaa434d63b78f86383ee7e9ed79617d30f694fe36e6ab207e",
+  "devices/model-samples-accent-flip.webp": "6e1105397713b12540d53b7c14818757b8e1e7eb969a9d11a056fd55628c23fd",
+  "devices/model-samples-accent-poster.webp": "c702b64d06e720bc1c9850101ff7e25e8932f01aed5117491655fff9fe096a4e",
+  "devices/model-samples-accent-spin.webp": "7af9ec64cea22aae975ccbf31df7f69bd6670401ee27623f451da347c2cbeea4",
+  "devices/model-samples-edge-poster.webp": "084a0f19fba45d05f395c91ddf2a29d08b9a45f6e1d214e13989eeb2361d9a54",
+  "devices/model-samples-flip.webp": "e8118f5d309a465da82581fcfc9ff48f8d84fa070066c4b644c7300b4d6a7da8",
+  "devices/model-samples-poster.webp": "46474717b72daa54f1376043f4b68d6c3ddde9b49e9750630956128852fe8cdd",
+  "devices/model-samples-spin.webp": "4f80ade95f95b677c825beea51beedc9738b6167f570c040214870be414a7a1e",
+  "devices/octatrack-accent-flip.webp": "cf32231a964aee4b4c2c6bcc27d3a42ba8e11083405a2ceffc22abbcbf80947f",
+  "devices/octatrack-accent-poster.webp": "af8d37db88d26294f7a2ed7de6594967e2a05baef1a95462833817db40b75569",
+  "devices/octatrack-accent-spin.webp": "07a2dc41b0c151cfaad781ca11fda56140c6274c6cc548897d110810c97342b3",
+  "devices/octatrack-edge-poster.webp": "64e869880118823ebc778ce075dc1c5a1d4eca344a099f21e342da33d225b075",
+  "devices/octatrack-flip.webp": "f0df1efc65880c0977041507094bc54be88e29194270fe5e7de088b1c8c4341c",
+  "devices/octatrack-poster.webp": "ae261a9cc606bb32a4691acfe407ba89ec814dff581341c3de42e877afba68c9",
+  "devices/octatrack-spin.webp": "a3e9ee31c0a1c9fa92a972629e4011d4806851365621e4e1129a4a8a5cbc62b7",
+  "devices/rytm-accent-flip.webp": "2c396eff61725235583c1e2e6f0d2be4655ea148ae6f8ca7991cb2ccbeb68069",
+  "devices/rytm-accent-poster.webp": "1cff3117ad3d1ff145d448716756af075fdf307948ac8b2eed7107710728775d",
+  "devices/rytm-accent-spin.webp": "7e0bc54d2e1ba2c68074edc5108123075ac14a7cb445735b4b9aef53890392f1",
+  "devices/rytm-edge-poster.webp": "e989229351ab078a08fd3999a997105b2be351465d92b9f36b1fa795e2c4c8a3",
+  "devices/rytm-flip.webp": "c4cf477b83cdafc0678708566f4b171d5c99370eceaa795998eb2d8785f64adc",
+  "devices/rytm-poster.webp": "01668825bdf1e84c8c3082cf108094d171972d7affef3a39d0d603bb419072b7",
+  "devices/rytm-spin.webp": "f71a29aef67397682653ea82aa8c4423af0c14950aac93c44f4102853a22f097",
+  "devices/syntakt-accent-flip.webp": "d8476723325604f3f2f9b1f70608f7fb14dd2c735c6524c09723e16e91b18b0b",
+  "devices/syntakt-accent-poster.webp": "7f4b26bcb3bef5c44804c80871dc664db96f15460bcb6c84350d10721fbeae65",
+  "devices/syntakt-accent-spin.webp": "6326e32a98ce7a0191df88117763ea4b14f1426f1e75e7ecf7ef52e0a0c740fe",
+  "devices/syntakt-edge-poster.webp": "25f53e564af4782d7028bbdaf21ccab10598bf1aca0fa801abac4326777d8323",
+  "devices/syntakt-flip.webp": "d230380d3dc935b8ebc3b0dc65dd23c12ca0c3fb29f58fb5c71a264ea42d088c",
+  "devices/syntakt-poster.webp": "0d1066bb78657e866c0a21d5e764174653d2fb53baaad0ebf8b1ec0c54619574",
+  "devices/syntakt-spin.webp": "d180ba1bb6cb0feed737784ff4865ebdef1162ee404beb1f9340c4ae5a67b337",
+  "elekloader.zip": "ee77a06762aa3f0753dec340cad78e1da2fdfb7d42ebde20c23cb71d6436c16c",
+  "engine/7f87b12af285/bridge.js": "c7756f8ad6697b7af94f77355aae425a76f5251873aa9fee47b2c232fc214458",
+  "engine/7f87b12af285/bytes.js": "f198198fef76055ddcb3b2ef69a50f9ee2aa9f7ad35f9375d93b26c485384439",
+  "engine/7f87b12af285/codec/aplib.js": "8e7a8839c3a87545229530dbca0a63ed46eaaf3c847a80cecc795e83fdc6b84d",
+  "engine/7f87b12af285/codec/elz.js": "29929abf5aea8c9a00d5ae18fab19c1d1f1c241fdb24bcabe6ef9b0f6aed806c",
+  "engine/7f87b12af285/codec/transport.js": "9f2ce3194680fe84fcb7c635277e534d463d633ad8b08642875327a113ec3051",
+  "engine/7f87b12af285/container.js": "2892670b989f9a82363eb5112a586d520e776fd1791e659eba62945da0e75393",
+  "engine/7f87b12af285/datarpc.js": "05de519f2a9edf0e0a5c046ddf89f9a1fbc2488609dde236a15cf406f4ee986b",
+  "engine/7f87b12af285/desc.js": "5ba5ec4e134f037cffdca99fbc9820fd0e9880f30ece2984c6b4eb0e19070bd3",
+  "engine/7f87b12af285/devices.js": "d71a48acf232d03a8ff3f5f3a437b3515ad2d5dae7792f153fc64703c7ffdad7",
+  "engine/7f87b12af285/drive.js": "4b0e3d46c2c0fb11ca18e138db764705e1a051fe088ce8519ce5221c67544239",
+  "engine/7f87b12af285/drivestore.js": "18b2939ba0a8886441b27ef314f599e9ca05118ea5e63390100859e5188bb117",
+  "engine/7f87b12af285/dsp.js": "46c722d8f31723fe4293807a30fea7a0e37f3e10ae5f4cc36ad60af8d576439a",
+  "engine/7f87b12af285/elek.js": "15ee732bd19d758d1b4099876e464b1a19fc8030aa0f41d592e37bd4c7cca168",
+  "engine/7f87b12af285/elemod.js": "7a9fbeec5f57d22d60bbf9b39e16325ac8c2c32a3a6af9e415b16ef810c2dfef",
+  "engine/7f87b12af285/formats.js": "6ef4b72f1aaca7f33b325b8801c7e0f7d6a2cc08e69f786ebc27022e3f398869",
+  "engine/7f87b12af285/index.js": "96232a6cd46e15991c0b724f18663af20e870d7442c89fea36997214fec36fae",
+  "engine/7f87b12af285/isa/coldfire.js": "b4629b78290f37aaeab238c1bbfac7da96b7f1ed7f8dd8c59f694d4b6ba78d39",
+  "engine/7f87b12af285/kit/build.js": "db9594ec5650bad647be54fe89653307fc6fae651e43b32bb1670874153a8766",
+  "engine/7f87b12af285/kit/catalog.js": "2975991e67801b433994b3d3f5629bd0f02bd2d103565283172925bf1d975147",
+  "engine/7f87b12af285/kit/client.js": "aa92a0ccdfa58c89cf0121c0515306a2bee8cb1fb50d59e6409e70be5e292860",
+  "engine/7f87b12af285/kit/index.js": "c2c3932ea2e0e887f3b8e1c65123088cd849cb7e31249e1469a2e48e6e26dfb1",
+  "engine/7f87b12af285/kit/protocol.js": "95da7879393c3904a2bd8c3bafba152ffe3d8782d5a210382d6ec0c4f4d8e4e0",
+  "engine/7f87b12af285/kit/serve.js": "82a34d33d6b73d4c9e677a2ffc244ad8807dab1531f04d3adecc02b077c8da07",
+  "engine/7f87b12af285/kit/worker.js": "903abbbe0fee4ecc9efa41b2f3aeca9dc0dba80d88fdd40d299ea391e5ffb73d",
+  "engine/7f87b12af285/link.js": "4877c1ecfff62f6a904a63e22153999a33918bff406a3255e43c60cebe38c5ba",
+  "engine/7f87b12af285/model.js": "227b4de8167f21d12bc1c0a1e6f4ec89c68ad3ed9589ce6b7d8e545faff44eca",
+  "engine/7f87b12af285/patch.js": "3dacf7d3b53500df47c24c53171246c0d1bf09e48dacaa73f8a7183121d69659",
+  "engine/7f87b12af285/py.js": "ea758a7a1c31903632f87a4b785cd7457f1faf3520506289406e882770234f6c",
+  "engine/7f87b12af285/pyjson.js": "fb62e0c934d9bc9273e2b67a643004afff8f9f0e813c73d9edfa0a655fc0c01b",
+  "engine/7f87b12af285/sharc.js": "af471aae3d81cd21bcbb7b5915342d9f59519c25f20c5f8ea18c99f6f191f1f6",
+  "engine/7f87b12af285/store.js": "4af30317ef03090fd675a7d9d0e41dbb87c93cd1349f4d767591885cb87ff642",
+  "engine/7f87b12af285/syx.js": "186134de4898251be28539daa11380ad87bee8cc26a16e1c0999cfdc8aa56f60",
+  "engine/7f87b12af285/telos.js": "a253bef5f386cfa5e7720fcf91aa024e93b4cf1a686bed545045243342632c3a",
+  "engine/7f87b12af285/version.js": "49996ad21f8e08e5671fec7eaade219b62d26dc23352a2762b997cb3629c0be9",
+  "engine/7f87b12af285/zip.js": "a37f1a54a80352c06ab2c0b1f9e2ce5dff4807cc4cda5762b2e4b8269a2c3b02",
+  "gif.js": "ab30ff0c8363ba8a618988d116d375c62e078260c7690fbd6404a8aa4fa026d4",
+  "index.html": "8e84b4ed43108b1620c86476e9164c3076884466ff990a6a95bde77a2c85bc4f",
+  "pyodide/NOTICE.txt": "e3600bddc9a835089b38a1886933cb5ae08498df845c2780c1c3717dcd5cfd14",
+  "pyodide/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+  "pyodide/pyodide.asm.mjs": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+  "pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+  "pyodide/pyodide.mjs": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+  "pyodide/python_stdlib.zip": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+  "shop/DigiArp-0.62.0dev0.elemod": "b7c8bbe77faefbf0b16863babcbc563b64a999e9f31d7717e91cba5056ab6456",
+  "shop/DigiArp-MIDI-DA27-0.9-dev11.elemod": "b82506a6adb3c39545eb6daa731e5e28d09e6c61a07dcedb312a65066b84ff58",
+  "shop/amp-record-0.1.elemod": "1077f42fe9ee59a198c52a0e49b49fd78ff26a7d9d6a2ccab08d05cb80c8a094",
+  "shop/analog-bd-0.2.3-experimental-os1.74.elemod": "1251b3ca8e66e1cdfbd85baafa257ffe02bc06175d673527f5729b8f28e8866a",
+  "shop/analoghealth-1.3.elemod": "c32aa50cd6fdbbd75484792abe3d2663fb3511dd33ae2c1cf5dc548b62a22088",
+  "shop/arpmenu-0.1-os1.44.elemod": "61ec1ee6f1e55469d60fcb2860ba41975eca12608d71aa4a5ba98f19cb142ca7",
+  "shop/arpmenu-0.1.elemod": "a73963e963a760a2370df594732084135eaeec378a898d187df82b5ff2456314",
+  "shop/audio-in-fx-0.3.2-experimental-os1.74.elemod": "e00d1a49f97334545a5c0ae0a5ee9f835e14680db2fc0fc25ad308474078a85b",
+  "shop/bactmacro-0.1.elemod": "17743a444c1b01bfb366c09a1d5d4d75241e006ac609b063b6f892f6b47b2c30",
+  "shop/blocks-1.0.elemod": "569520858355dbcd69acaff0b7179a74c552210a4e338f842b36d43007bf5c4c",
+  "shop/boomkick-0.1.0-experimental-os1.53.elemod": "2413a447095664916e5230fda1e52ead90ef04a831a8bdbd32b8ae7299f383d0",
+  "shop/boomkick-0.1.0-experimental-os1.54.elemod": "ae351dedf927da3c6c26fd691c5fcd9acd8a92394943f10b6d6536ddb64ebb67",
+  "shop/bounties.json": "9190c5e8f2121b252183eba6301fdac4d81d244b8719bea5e71a3c88faa642fd",
+  "shop/cc-names-2.1.1-os1.53.elemod": "24aff56846b356b6f0c78459ee38854980804d39949d149076e53f24fe0755ac",
+  "shop/cc-names-2.1.1-os1.54.elemod": "78de45bbe8a206422f14c227b5a1b4db7214b388ec06410c7513385287627459",
+  "shop/cc-recall-0.1.0-experimental-os1.54.elemod": "bde67ff2d8b1eaa966fa9fcb64ef242bc02e11e37a9ab1701e4b695d65db029c",
+  "shop/cc-remap-0.1.0-experimental-os1.54.elemod": "32e1e805e8c075fe800b7ac9f6b66a784c6cc74b3ae3dd9464b540431574be6c",
+  "shop/choke-0.2-os1.44.elemod": "dcfc5839f8db90293021574d196f805be89ebc4028ce87ee2c4e5d9bc9615cac",
+  "shop/choke-0.2.elemod": "58af5dc5ae99739f0c952a7f58febc36133e47e342f3a8a5cb93cc40700e0b66",
+  "shop/chorus-0.1.0-experimental-os1.74.elemod": "70be8884028e84dea2d55371a78684a7e7c43028d0c9c238bdc6a0b508d5b0ab",
+  "shop/claims.json": "926255a67b9bfdef93300bbce8b23a6013c89a388fb2d271bef99d233636c513",
+  "shop/comp-preview-1.1-os1.74.elemod": "0af33e7ceb3c6753d95c0c4ae790414959b93874224dd3a0765e8e8a024c79d6",
+  "shop/control-in-actions-0.1.5-experimental-os1.74.elemod": "59f69448f26e0b8e722e3a6dd8460da93ca27c7d6527343f63206eef4b705922",
+  "shop/crepus-1.1-os1.44.elemod": "5e9f7d5fcf379976efdf063a32e25eb056a97321c68c92e5d9706a3c0d3ed901",
+  "shop/crossfader-0.1.0-experimental-os1.54.elemod": "ee5249a93c8374e255583c7af670239942265f8ea01a19dda2f17ab472efbb72",
+  "shop/ctrl-all-1.2-os1.74.elemod": "cc7d1b3c1b1fe6e5053511eea98398333fb74a9ad844be4395b78bc28d31bc7b",
+  "shop/ctrl-in-perf-0.1.0-experimental-os1.74.elemod": "6b6fdb7de3852f0bd7a72e1e55a1074fbccb73214a88fe56a2b9b5f6ed77cb05",
+  "shop/ctrlall-0.2.elemod": "a89cb867879b5f0b6eec7d6ff6314bd1398cbe80b5815cb7397665bb181ae77d",
+  "shop/dash-0.2.elemod": "f0cec253e41fcf03f85ca188d6c34b176e993ca116c13254f55b4d2a4f193db1",
+  "shop/density-0.3.elemod": "55287e8d703c598349783f9540c499a0b103be3881d7bc6156c1ddb9f9bd4cc5",
+  "shop/dice-0.1.elemod": "e5e8663b8bebda03b79f61ce4e0fc855049ddadf7ee91d3c51f209e6b0143462",
+  "shop/digi101-0.25-os1.54.elemod": "4285b1c619d6b8bc90d44c90aa3609facd146e05b20e6805357f5821452f3e31",
+  "shop/digi101-0.25.elemod": "ea7c3956baeeb2de30e7d233c1da182471f376fd9d5823c58268683af331fddf",
+  "shop/digiarcade-0.1.elemod": "8b872261a4123a1248f79b1c4352d34a452c0304259006effe9f64a36703538c",
+  "shop/digidoom-0.21.elemod": "3b37cf1ce083ff34d099975a6a6bfef9cfc770aa7b31fa944ba05973d6a42423",
+  "shop/digieq-1.0c-os1.54.elemod": "d0ee392ba21d65909d44b81f689a02c3d9cb7a1d02406ddaea19bdd5ecc9a87b",
+  "shop/digieq-1.0c.elemod": "eb5c75fbc5b1ecda248f205730d2b7d9e129a52a9c19bccf3ef47ed4c78e712f",
+  "shop/digifilter-1.3.elemod": "05169b93bde4dfd698f2844b664f3530270941c1a256fac2b79b1899901a3c23",
+  "shop/digifilter-dn-1.3.elemod": "806ed6ff7215db1d5c2bd4c4c51c6448a72fff7bc1c5a901ee3cedd94aaa317e",
+  "shop/digihalo-0.2-os1.44.elemod": "4c4fc5552bd2f71eff15042e9d6520f825348e424bd290914d7e5c135eb81e21",
+  "shop/digihalo-0.2.elemod": "0bf8f6a1b62399b6ee125674f24a09a3d4b6319c57a914201b4df76ade4a6147",
+  "shop/digihealth-1.0-os1.54.elemod": "84c39e08eff429dfc7766d09b91d323524275eba1df9de55a30074e7338863bb",
+  "shop/digihealth-1.0.elemod": "b2ce4d6ad0bea1623f59b53c359860573f99ab1bfb55d20c224a623f27d135c2",
+  "shop/digihealth-1.1-os1.44.elemod": "b4b093b53a4865f737d5b31203a7c333f3c3d4cca64d5c4c3b3358fb114dd2a2",
+  "shop/digihealth-1.1.elemod": "e30ddf521fd92d71b585a02cfcdc391a33ff841723b9c8ee5a30d026cd5cc319",
+  "shop/digihoard-0.2-os1.44.elemod": "2683e840e5afa1dd27f815a866929ebc9c1e7aefa3e123f57c5c77d235057a96",
+  "shop/digihoard-0.2.elemod": "671b0d176cb75152a9d75686cd2af87b60257843d4016a74880e5a940d3f2aaf",
+  "shop/digimacro-1.2-os1.54.elemod": "d99823b2cd3c2933d49882ca55fa705a87a80f649929ba0bb554b692fc367ba8",
+  "shop/digimacro-1.2.elemod": "76803565917a2660611f720ee020a2a28a81726687951bab21ae91c5795fa1f6",
+  "shop/digimatrix-1.0c-os1.54.elemod": "ce044908388369567b87b0890860706cdf1afab8877c6e852814414cd5e0cba3",
+  "shop/digimatrix-1.0c.elemod": "dc2c9d32dde13e759e923a0d94a99c6fb1a7571434cc89ed3fd37deaaef5c2af",
+  "shop/digimono-0.24-os1.54.elemod": "00b060b864c4412d669544421b22b1032ac64bfbd3a930cda1deda095b634dee",
+  "shop/digimono-0.24.elemod": "8e4dd3ae443f85d6e70b686c4f3565c0c534f5d4efd677b8c3c64aceb25557a0",
+  "shop/digineighbor-0.6-os1.54.elemod": "664cb3286b1f7b18ee757ce67c3d38d878741f8ebf6920da21d1eb576a6aeec0",
+  "shop/digineighbor-0.6.elemod": "380837f86c05cf6d0aba2dfc930a4309cc6b2e99b2e8c6a450f0abe6e844dccd",
+  "shop/digiperform-0.1.4-experimental-os1.53.elemod": "f3700850477ecf52dd821e0a601a9425bf1ea21a8daf5c7827077ea12c4e0cc6",
+  "shop/digiperform-0.1.4-experimental-os1.54.elemod": "1a6a5fe353b2d35e16e5a7370457564b2f21724b26b28f8bba9384a197164062",
+  "shop/digipoly-2.1-os1.54.elemod": "460dc14ed4cf531f446aee8f9328b630ce39beb5b857d51c4b5794245202b901",
+  "shop/digipoly-2.1.elemod": "6fc08067b4e3841618022f4668a3060d205c1c9062da3536ab4799e504cab970",
+  "shop/digiprism-0.2-os1.44.elemod": "da66c4101e7ab8ab08837a426ecc2b449dea4ea292781d198bc200660e4198b5",
+  "shop/digiprism-0.2.elemod": "7243ab7ea3ad14f74aacb09f83d299bb41dbd27a43e2c1b9f529af99e446566d",
+  "shop/digireel-0.2-os1.44.elemod": "2e71c3feae3403954770a3d43268acea5e86b58b310eb5c3df0be0922bec224d",
+  "shop/digireel-0.2.elemod": "cf833ca138037ff5f011f664776da9371ae466ba66898f5d4f4b479653eef19f",
+  "shop/digislicer-2.5-os1.54.elemod": "6dd4c6d97db4d2de14a1461175651155f2f344e4f4e39019810378fd145ad6f8",
+  "shop/digislicer-2.5.elemod": "846a2ec329d5ebd490a5201169d053c7a9b4645a33469f4b33021a38167e658a",
+  "shop/digisophie-1.2.0-os1.54.elemod": "743439412b1039cba809f5cd401671490628759c6536d519ade7e69c2c1fa072",
+  "shop/digisophie-1.2.0.elemod": "704ce73d8e86c154bc5085c3f5cc392a50c324820c09e3f46e836d4a184ef82d",
+  "shop/digistring-0.8.0-os1.54.elemod": "6166b1f32700ae2e107f9fcc1af8723da2680e7f4d6b186ec84ab5a9536b89dc",
+  "shop/digistring-0.8.0.elemod": "7f4360f7d003ecbb1a0e628abf24be7ce4f277c617fa2ddb8a752144613c01ff",
+  "shop/digistring-fast-0.8.0-os1.54.elemod": "7d2c681592ae3fea5d91a09523a74cc604f2be60f8ac0261ae733f8233586316",
+  "shop/digistring-fast-0.8.0.elemod": "dc5257270155d1c0434fde164ee3d0bafb8cc4e5102896f302fa40f46fb960ce",
+  "shop/digiswarm-0.2-os1.44.elemod": "d1efc7fd94ea3bb6137611d04a162cead75492a808c4f772731c378e7fe62aac",
+  "shop/digiswarm-0.2.elemod": "1355e20b538631dd1c07111a4e0b764dd3d1dc4b4d2179fe977c2a7563c44fc2",
+  "shop/digitables-1.3.elemod": "a9a2335d0f0c80c17103062bb731a3560af5aca3b05b1b4650713dd273ca5511",
+  "shop/digitakt-qol-1.5.0.elemod": "bc84b9a7d9be292eb6d36bffd7b99f2555e000470c68c4dcb0ddeec6f3cc0245",
+  "shop/digitide-0.2-os1.44.elemod": "9139d071e18a24b8d30012824f5a1db6adc2d8e6608503d7b29aadf33e4f8605",
+  "shop/digitide-0.2.elemod": "37b087b1b2de413f1c236821d96ed67126e104cf93dc69de44751185c5068f2a",
+  "shop/digitrash-dn.elemod": "1ceaeb2bd9e13bccc8f11958d17967c3e754563615fa59284cf3f2e9a3bcc4f6",
+  "shop/digitrash-dt.elemod": "a70f949d345c067311373479ee0683f3b275a0dd7dce3deb21278242a7b18614",
+  "shop/digitriad-0.2-os1.44.elemod": "af56ad2e7cbfd1956b0b8d5a09ab3a72afee95d98f7f119c04fecf191f3d4cc1",
+  "shop/digitriad-0.2.elemod": "3a3459c3bd8ee469573f4dacc5706833837c7245aef4b4f4af4eb700a9e19a51",
+  "shop/digiutils-1.9a-os1.54.elemod": "ed13ca17753e4885b195c2ee7183ce370ad2fdd5b9f730de8a03962fc9397765",
+  "shop/digiutils-1.9a.elemod": "8697ac1fe883cb8fc6ee29f441f6172bde5b24506a1a4337358d66106844b5c1",
+  "shop/digiwave-0.5.elemod": "2becde2d9f0e602dad8bbfa35b03398d231b760b8fe58ce1aa94934db258444c",
+  "shop/djfilter-0.8.elemod": "9e11e221f01982c2ba74aa6e40d3ba844ef1f522980588faee2c944753c88bca",
+  "shop/dn-aba-bootanim.elemod": "bb3e4a7c5322ef3cd6e30f96c4ee050ba33a6054d716dd00f5bde685546b4e75",
+  "shop/dn-digitrash.elemod": "6e8388e88f2995310bb7d6a0e13ffad72b6a29f5fc14187ab6c25901e6fd8cae",
+  "shop/dn-match.elemod": "bd2b1a0e61f248af78ff1836b9b8111649d7a6c7f10c9914956fa79203dcebc1",
+  "shop/dn-rare-splash.elemod": "ab7582343354c7f4261900ab967dab28aed540b8c3583e0ffcbdc347ec0b85ae",
+  "shop/dn-vinyl.elemod": "49347ccf10d9ae266bc9cdfb4da19f83254f9dfc4f5a1564564da130aef98ec1",
+  "shop/drive-0.6.elemod": "2da59a709ee95f5f0c828faf85d7cc93c571e13b833839650896415a563182a3",
+  "shop/drummode-0.10.6.elemod": "2f803cbac0a44f8274bba1c3403530e61b4fa7c7bed3d4bb449f75c51174b03d",
+  "shop/drumplus-1.0.elemod": "59b8dcc775b6dd0d7ebf17bf3205f40cc8f410c688d5b1f4c3d2ed2ba39ea487",
+  "shop/dt-aba-bootanim.elemod": "573b504eb2f4320811432551ebdb1f23573aad59bcaba7182f69eb86cba444a0",
+  "shop/dt-digitrash.elemod": "88b83a8cf980e2fc4c92f0307681833f563a691d2401a855de3304a4dbc9672f",
+  "shop/dt-fm-1.2.1-os1.53.elemod": "7f0f01f29a87d6a102915f55fcdee57e68eeb747512a904991411c5c0b6643d5",
+  "shop/dt-fm-1.2.1-os1.54.elemod": "336612bce704d2b52b39cf9a8fbb0b9dcaf3b95367c753a3e3e0c1d4ae360b3e",
+  "shop/dt-match.elemod": "f463ea384da0e576021484c192841617fc177b7c5d105030dc944197a8e8266c",
+  "shop/dt-rare-splash.elemod": "3249ce123063e535d7778847731d5fb1487d0a54fa853a6d7c617d4f98f801f3",
+  "shop/dt-support-1.0.1-os1.53.elemod": "2164a3bf1d89743189616127a5bc7e93743f2a691502d4750f517915fbd0180c",
+  "shop/dt-support-1.0.1-os1.54.elemod": "7378c51c4970df68a47e51c9a85402b91577a1495931f2ef4ec566a572dd0b88",
+  "shop/dt-vinyl.elemod": "a894bfeedc96a72ec9395bd940810b8b99111a274b9f300645637eee55aaaa8f",
+  "shop/dulcarnon-0.13.elemod": "5e0736f0241e8e9b2250fd32091a944f900006a62d213f6252b528886d29fe39",
+  "shop/env-reset-amp-1.0-os1.74.elemod": "881bcfeda180d548c63ed9eded2b79bc4387300a8638b6e9800754dddccc40d1",
+  "shop/esoterika-1.2-os1.44.elemod": "7154123a79183391768f86a4c497c6338eb61c69fb1458657689ae353e062a4e",
+  "shop/euclid-accents-1.2-os1.74.elemod": "8d07137fb2c735446bb2635014bf960fd321d671e31bddef5069342f05d9b7d6",
+  "shop/euclid-notes-0.2.4-experimental-os1.56.elemod": "36ecb6bd5fb25daa63a1dbffd059be0815d8b1d1f128c0288a5c7bcdc54c173d",
+  "shop/euclidacc-0.3.elemod": "e2217877bd1f09f90d6307c731a9dd28bbad002d510cfbefe8c253396b128621",
+  "shop/euclidean-1.1.6-os1.53.elemod": "98888434af4c54c851758de61a775672e02dceca62e6b66f93c041df8effd8f1",
+  "shop/euclidean-1.1.6-os1.54.elemod": "78427e214f70528cdbaecb60d8860ec7c9a9559594b894f6c693968082744856",
+  "shop/fill-0.3.elemod": "9198fb0717c4605b681b7d1275cfedcfeb97c790020aeccb13a7a7919476b736",
+  "shop/filter-fx-1.2-dt.elemod": "ce501eec504a9aae5687f4b3e7b3f8b180e66430073f715e5c990e152047075a",
+  "shop/filter-fx-dn-1.2.elemod": "19324605026c1f727c1f651cf213e57fbf1443cd201388b431b83ee084efd883",
+  "shop/filter-hz-1.0-os1.74.elemod": "25055fc7662efd8b1035f7840ccb5c02087ca384ae0801917560c9f5fe16512a",
+  "shop/filterplus-1.0.elemod": "1a311d337c243a0d4a204172d61671c7aeacdc1fa535f0138def6f074f333656",
+  "shop/filterplus-dn-1.0.elemod": "82daf461ea712751bb85f7404b43292620c610df77d701531cf840ce2f9d6101",
+  "shop/flanger-0.1.0-experimental-os1.74.elemod": "42b96d1ec813ad2c6bf2e86b818418e18a3530047b8e3a5d2b4448c48a203923",
+  "shop/flexbus-1.0-digitone-flexbus.elemod": "59b4655fdd53750fee338c579a8391ca0ceb10827a16572cad976150b918bbd2",
+  "shop/flexbus-dt-1.0-digitakt-flexbus.elemod": "9e9fa4c5c3be54dec5d915e0a7ac19dbf704f2c24ca2743992836137fc442ff6",
+  "shop/freqseq-0.6.elemod": "7358d69175290c27c8d2e649a3a67d2428293e6ed7fe53dbdde7bed2df5c462c",
+  "shop/fx-track-0.1.0-experimental-os1.54.elemod": "41bf21913edd74c38f5a5d8b306da618e11b928a6219ca830b42986ab0a68fc5",
+  "shop/fxkit-0.1-os1.44.elemod": "321c2135140a1f5c5a4152e7b73d3818de2f1bf6da3714d04c39dc8bdadf0dd4",
+  "shop/fxkit-0.1.elemod": "427eeb94fa5c0cd65949ca26b2942758431eca6e2f1ac03145c5e9ea6a5cc043",
+  "shop/fxlocks-0.2.elemod": "30e902131a05d5174a4c894051ed9f491a9d6c6e25e81c4dd45286057443e96e",
+  "shop/geq-0.1.elemod": "3d7b94b8d6c7b4adfc1caebc18c4bd568d71ad0e9cd43929af58a55a113f022e",
+  "shop/glue-0.1.elemod": "dccd332cd47fffa0b6dcc9e8a30479b47c2cfd8b391587f7591a32cf1b0bd84e",
+  "shop/help-0.1.elemod": "5025fc4e807b519dd4bc48e0897aa06066fb5a2431dc6e402a6bbf3d1a214f75",
+  "shop/hh-alloy-0.1.0-experimental-os1.74.elemod": "94b251524e1a522807b67e30669780340f7ea21e3585dba927efa83a0a7c4214",
+  "shop/humanise-0.3.elemod": "e20d807fba2432c4b3bc0ece337587e096bc66f996754098d326a944a739bd01",
+  "shop/improved-amp-0.1.3-experimental-os1.74.elemod": "f6d550bda336f36884f48267d6b30c12ce9538ef55481e71f597bfaae47aee36",
+  "shop/improved-comp-0.1.0-experimental-os1.74.elemod": "89fe8a3b97290c9b4881f431c749b268d1c31dbfa12cce72c0b4521ce0955f94",
+  "shop/improved-fltr-0.1.0-experimental-os1.74.elemod": "4166dea707e7af17ea49c415750840c02cd5f9f6b9880c1985624c570c78f655",
+  "shop/improved-machine-browser-0.1.0-experimental-os1.74.elemod": "03ce01cf8f87bd5b59b657d18495bd27228bbdf7cbd42023148f3f7a3bc5dfe2",
+  "shop/index.json": "cdee323e1116ee223e0c395bc7c1b987bdfcc7f7060998eddb0e76c8a12dd088",
+  "shop/input-prefader-0.2.0-experimental-os1.54.elemod": "3ac8c4f98a0dbbdf92de6f6c4578de994002acc187776ebd74e1d041fed82b26",
+  "shop/kit-ab-1.0-os1.74.elemod": "4e36608c9745c985a7b99ab9ab43f25e518451b53c6ba184f517d631c96daa64",
+  "shop/kitab-0.2.elemod": "e19f3c2fcba07a6f645be1e9ca1d0511900f1188f2c9ad4fc59b2f1e0549ad65",
+  "shop/kitbank-0.2.0-experimental-os1.44.elemod": "2f1784acc1fc40d5cf4a1240a131150547c20dfbd5dad0a324a16f9bb69acd42",
+  "shop/ledcolors-1.2.elemod": "4b63c049caeea3c8b6f4f9bcdebbbc5b17259a0b8c73df0e6c8d4f30385684dd",
+  "shop/lfo-preset-shuffle-1.0.elemod": "30ec53688aaeb326ab83ad4a875df853cb454c70b469f36ffda91250c27a5a1e",
+  "shop/lfo-rnd-1.5-os1.74.elemod": "735c05d18d0e94e0df17863de264bdd90173d75840f299d46c410ec5f510528e",
+  "shop/lfoplus-0.6.elemod": "c1b7b2b1b566bed554f98ff37ad90bfecd0d32b03b8cfaa07a795aaa76853174",
+  "shop/light-taps-0.1.0-experimental-os1.74.elemod": "16a0d98169d80180197ff158334b543ce06a78407cd55c97ec63535d21602215",
+  "shop/live-looper-0.1.0-experimental-os1.54.elemod": "c2e8c7f4dd88527d054fde1fb9175e88a0ee02c2d1b431d53dcc7dd983a997f1",
+  "shop/live-rec-retrig-fix-0.2.2-experimental-os1.74.elemod": "6db99decbb02225ebabc0bc261471cc06f4b1b413c2fc3c2a893af24d657e7b9",
+  "shop/loop-sync-0.2.0-experimental-os1.74.elemod": "2dd3d6718c76b89930a64e43e6a71509bdf425d9b17285b7eb6eea443ecbc196",
+  "shop/loopback-0.2-os1.44.elemod": "8624656edf31f5de7031317fb18ed7ee79d7941fca5b44674f943f1bcdb6dd7b",
+  "shop/loopback-0.2.elemod": "c4a2099920ed3e1e137f6accb4d641984084c7b2faa422b40c6730d043e6b6f2",
+  "shop/loox-dn.elemod": "e12ed56b54a7dc37bcfca113ce27239032ccd248680676dffc0a5e0b7a34a554",
+  "shop/loox-dt.elemod": "7c219504be529570938e1beeecde757076f671658b25cce26def81f2c1bc4e00",
+  "shop/machine-pages-1.12-os1.54.elemod": "5bed3e9df8732d7edf4214034ddf7ad51d4825ef2cf7dfb88d122fc7a2c49140",
+  "shop/machine-pages-1.12.elemod": "8844175831c0b9a7ca86964c8c6397b0d96d5dd2c0ce0d038d6e67477fb3df12",
+  "shop/machine-pages-1.2-os1.54.elemod": "d716bbeb70c8f7c9e8acc8bdb81681217eb8eb25ce700fe9a6ab786fed02d1f0",
+  "shop/machine-pages-1.2.elemod": "8526d61694c798bc765ae07b48ff613126d071813e887df516281c17a56c6c94",
+  "shop/machine-pages-1.7-os1.54.elemod": "a643d7b64957421a069d1f9f2d43ad036a37556ceb9fcd5c8d5b9d95df40cce6",
+  "shop/machine-pages-1.7.elemod": "1c3c9ca55d22f8926c9a5bffb593b282959d0de598cfc27dc249a075796e59bc",
+  "shop/machines-0.1-os1.44.elemod": "5f5589daa6866265ca75d9ae53ed0f6ae6369dfc8a0c5ea3c8a264bf778f862e",
+  "shop/machines-0.1.elemod": "4cd0962454c67b5045ee131a5da38725b9ca7f75c49471cc161e3407b65686bf",
+  "shop/main-rms-1.0-os1.74.elemod": "cbd69edb906e10db5278d8202e2f9c9e8abbb7dbff553bad404c5f834e825d54",
+  "shop/maximizer-0.1.elemod": "e0964a1074b853d03efde0a66db5f1f2053f916a584bb7003949659d81e326cb",
+  "shop/midi-engine-0.1.0-experimental-os1.74.elemod": "8797a97142e1457fbccd3df687e7068759a9aa476b0c759f0e6c4949d40f3911",
+  "shop/midi-expression-0.13.0-experimental-os1.54.elemod": "62029347f2df196e3f266f125be2ccd15f6e8c0820236aeef57a7b2045d9d4f6",
+  "shop/midi-feedback-0.1.0-experimental-os1.74.elemod": "590803e11e7cef3bb981cae26fd50e4c20dd7ac9b11ca5c77bdf6222d4c3980d",
+  "shop/midi-lfo-run-1.0.elemod": "2f48afd6624266cacd65ed630185fc42478069de445aa7971960f30f97693aac",
+  "shop/midi-lfo3-1.0.elemod": "7179c097dd6e5259fdd560ec7e65769fe237422cede6070a6b69122cb2bb804c",
+  "shop/midi-loopback-1.6-os1.53.elemod": "2e8ea38c370e8286012c68ae76377529823a692abe7052fe4bf45594d8c74e2a",
+  "shop/midi-loopback-1.6-os1.54.elemod": "2d63627d76dd81ecee33b5c4895478bd309fa6d74fc9f11cda823d9b5e6c901c",
+  "shop/midi-mute-0.1.0-experimental-os1.74.elemod": "f83da7acba1869d70b6ebc1e53f004112db2dfe60ae948f0f9e36841bd640a5c",
+  "shop/midi-retrig-2.0.1-os1.53.elemod": "ffe2e60aba95ae09df36ecc3d9e5d185c64e97f52fa02c1ff4ca84e9709486b9",
+  "shop/midi-retrig-2.0.1-os1.54.elemod": "29d1f2f99bf47c4688808253a19cfad0627845370170949b19159640f2116d3d",
+  "shop/midiarp-0.2.elemod": "d3c073602b5f37195e60806b875c70047ca12813e5876f28d31679520d9f9e52",
+  "shop/modsettings-0.1.elemod": "5083f4d00706384f31f360d5b680d449857c66a181c14c7fac31e70efaa28067",
+  "shop/mono-synth-0.1.0-experimental-os1.74.elemod": "64d9877cfa8bfe5e2aa00ab85b3aa7b513dbd7a2cd715c9744677b04af1b59c3",
+  "shop/multitrig-0.6.elemod": "d71edd12849a3a45b90e51e1c44c4540b74bc7bcf1f395781f79b09ef79b31f4",
+  "shop/mute-latch-0.1.0-experimental-os1.17.elemod": "2e47115e6821153430e5ae56479863fce411467cd640a69a93aa8d6f5c2bda08",
+  "shop/mutesnap-0.2.elemod": "1f07324278d6e9d8a9ea1ad470c5a6ae66fb5cc5a82b87040c63c64814cc5664",
+  "shop/mutiny-0.2.1.elemod": "c77e2c42516787bd565c2f6351aee13581ca6a9ca52bd710d3221220e3b79f5a",
+  "shop/noinput-0.6-os1.53.elemod": "4507d63db6dbe29119c7b380aac97ae56388b7d6945efa8175da7a57955e2b66",
+  "shop/noinput-0.6-os1.54.elemod": "49f4a87bf3c57835d6ac0585baf000e58c42a02320d3a8581f8a53785773f5a8",
+  "shop/note-accumulator-1.1.1-os1.53.elemod": "5e52d94a0991469c2efc83531d96fb42ffacc6de11aa287de6df54929f500f23",
+  "shop/note-accumulator-1.1.1-os1.54.elemod": "1f9004c33e91eb8f7eba0ba44c8c0f0dcd2c3731116218f510ab04b7fbdd471e",
+  "shop/ob1-0.5-os1.53.elemod": "ba0cf68479c27ec071d487077495cffb9ecaa82710b80f65d4adff1770d3a23e",
+  "shop/ob1-0.6-os1.54.elemod": "9ec967f0a63a5d1992bc4cbc5a7dd2e3e53e9fda21f8122c45087f4e056a64dd",
+  "shop/octabam-apply-scene-e202fa6.elemod": "8a95e5d9801a5d8f8c951c292b944601635b8b188603fcf6448c0585e63e6912",
+  "shop/octabam-bar-led-e202fa6.elemod": "826fccccdc1e911182c9cab731645c9de173568eaf94df6390f10c59a70bf5b6",
+  "shop/octabam-cc-feedback-363861e.elemod": "6d994b332c9d9844be6879e550b3024ce692a4f6812bf0892dabd3ee1e6dd476",
+  "shop/octabam-cc-map-363861e.elemod": "a57eff6a7ca72bd2c20a002ee7073ee95a5365f9cf971b2aedb8e3ee9da0e2c3",
+  "shop/octabam-direct-jump-363861e.elemod": "53169664f2aa8073720c9e2422dfc58bcd6f472c56dff7e0b7193723b2dd9310",
+  "shop/octabam-direct-jump-kyoti-e202fa6.elemod": "6ced91f5121fffb986c4329083254352ec49b6e34711aabf4ec835950b71cc69",
+  "shop/octabam-flex-seekbind-363861e.elemod": "fb995dcdac85c3492830ed23816d6afe16dc74127f23838b3ffdbed03ff79466",
+  "shop/octabam-flex-seekbind-ctr-363861e.elemod": "800f8fa478c11acc953fdbd211e72dcdd545a438f13904c7b648066fea796c40",
+  "shop/octabam-lofi-amf-fix-363861e.elemod": "c61de0bf9130ef31595a99bab6a907a2f67a8122d076535e119df015f3ff0b5a",
+  "shop/octabam-midi-scenes-363861e.elemod": "3d06bb5e9dfcc6789c2d39a5b78ddf9ec770e4c4d6a38fd30f7e4d14ae39e1e3",
+  "shop/octabam-previewvol-e202fa6.elemod": "2151d80f44a5d5bda9bd180b08ea1dda41def3f566b105bfc9df0822f016c39f",
+  "shop/octabam-quantize-live-rec-toggle-e202fa6.elemod": "b1c60d14feb8413074a0e04c418d1ef406cdfccb4935df42b5ab984891865ee9",
+  "shop/octabam-quantizer-363861e.elemod": "cabc7e126796ab3bd4574e78ab9c0ea69031128278f95a2f8b03e0d6e655f1b6",
+  "shop/octabam-recorder-hold-363861e.elemod": "55dbd9ba0997cc7628b2ca0922b91b177cfadd52d56f310851d89b3e7d783c74",
+  "shop/octabam-recorder-loop-fix-e202fa6.elemod": "04c4a061ff0c8b598a90cf65a0cde2ec78707d9660f0f257d0a284f53256dcee",
+  "shop/octabam-recorder-spacing-363861e.elemod": "d9fe947770d36a36c37f37221eb32d6ef6728ba46300670624e865624a4b7849",
+  "shop/octabam-repitch-363861e.elemod": "1d53f38f6b2bd0541c4dc2e6196859e68464f4f9339537c26a447e56b7f1ae33",
+  "shop/octabam-rlen-plen-363861e.elemod": "a4af12dc94910a7e52bc94d63cb0a672f92c51aae3fdef582abab524d830f98d",
+  "shop/octabam-scenes-p2-363861e.elemod": "5609e2eabb3ac09374e6c8bbb5a9577568f6e39dfbde589a83b89c7fd8157a27",
+  "shop/octabam-slow-lfo-e202fa6.elemod": "2ff97516ee3c6217af7be6b740734f9c3b4955969fadb4e65feed9f64b37a133",
+  "shop/octabam-temp-save-e202fa6.elemod": "78030eb269bcc41b12ead1a9a451e2538ce445fafae9dad71b832a37b3c6949b",
+  "shop/octabam-track-solo-e202fa6.elemod": "3a28217fb216b7207ac77c047165b818f8a7489c6a6d677b538c79c81ec04e28",
+  "shop/octabam-tuner-363861e.elemod": "1e2447d88c953b09584bcd0b84a9b7733bb87264b6542169d0f2686f9762dff6",
+  "shop/octabam-usb-audio-out-main-363861e.elemod": "cb71d3e8c99233f7a5a6cb712059ce17fa4a70ce96aa936559f4aac2e6942e6b",
+  "shop/octabam-usb-audio-out-main-cue-363861e.elemod": "4f9dd7330f3cffdfc49f55b0a9bcdb47026a2dd0a8852bee9b31dce13d3b2589",
+  "shop/octabam-usb-audio-out-master-363861e.elemod": "98a8d12cbd002a25dc05da1ab6f54b244aeeaf94999489d319f5e22eadb14039",
+  "shop/octabam-usb-audio-out-tracks-363861e.elemod": "7d16d043886df801a8b9715f8c08dc240bcc83e40545188ff1a4e85dfcf84e42",
+  "shop/octabam-usb-audio-out-tracks-main-cue-363861e.elemod": "a0d4ef2e0e998ea5d392e17a1139e9961987c80e1db4c6521f7d070d56d06d5a",
+  "shop/octabam-usb-crossbar-363861e.elemod": "36b522b41636046852fef89bfdf88eb8a20a86161553ba6125a51d6090b557c7",
+  "shop/octabam-usb-io-main-ab-363861e.elemod": "c1e3729a13db0a4241faf78996e7a4f29b8851b27f2d0787e4d5b5c52ae94086",
+  "shop/octabam-usb-io-main-abcd-363861e.elemod": "2b9ccbb39fa757ac68ac56ee248d7f4d2cd0f087a894944adaba450bd0932ba3",
+  "shop/octabam-usb-io-main-cd-363861e.elemod": "193c898bdac962f8a8896fcdcc068e57e670929f3f4b174c626e9b0cb7d8b2bd",
+  "shop/octabam-usb-io-main-cue-ab-363861e.elemod": "f998c28a6b0441f58ee5a563b15be0fa6a92f3c34411b245809035b1cd49fe2c",
+  "shop/octabam-usb-io-main-cue-abcd-363861e.elemod": "598edd522c858f00bfc51fb965857df1fea043a45c5353f5cd1451f9fe96600c",
+  "shop/octabam-usb-io-main-cue-cd-363861e.elemod": "9b679ba37441e47f20f60c3ddf26df8d42cb98d9dd80ea35f4e992972fbdabec",
+  "shop/octabam-usb-io-tracks-ab-363861e.elemod": "3672ec49d8cd550dd519e7e0c959733ebde13f73dada8354fdda223aae60492b",
+  "shop/octabam-usb-io-tracks-abcd-363861e.elemod": "2d20459aa62c226f73e1db54994434dbdc57b2656c58041976e38cd8de5e90a2",
+  "shop/octabam-usb-io-tracks-cd-363861e.elemod": "5d2b7291381ca0fc69b8ed0930343686e5d641dda57ddc8d4cf11ca11753a421",
+  "shop/octabam-usb-io-tracks-main-cue-ab-363861e.elemod": "5dfa5a78318b33169cbd372d77cb0784179edd1bbfe5d08924b0a88be0452742",
+  "shop/octabam-usb-io-tracks-main-cue-abcd-363861e.elemod": "2032081ba13a9b85c5459fb679e8bb4716c818ea657468c326908ca1439ace3e",
+  "shop/octabam-usb-io-tracks-main-cue-cd-363861e.elemod": "f0181a3420af9ca568da1fda71eadddb951ff1cc9039a4f0cb2072f4e35a8538",
+  "shop/octabam-usb-midi-363861e.elemod": "d21d871cccdc7be7da9f9823e68bc31fcc891f59418b941dbabe4d9f659faaa4",
+  "shop/octabam-vector-e202fa6.elemod": "735d7bb586d55b637bc08980b1e9990832d66b6bda2470118c9176336f390209",
+  "shop/optional.json": "528c13336c00de23c090be91fc671ebb7affeb547ddca043d87ac6259c36ba50",
+  "shop/pcsound-0.2-os1.44.elemod": "b2003d7474e8b35efa180aeb51702a0e1f9b588017649e2fb2727b4e9632227e",
+  "shop/pcsound-0.2.elemod": "c0d3db636ad76d33bdb27c007e0e63fcafce8255d8d71af33d33f36a72830c6c",
+  "shop/phaser-0.1.0-experimental-os1.74.elemod": "a2582fe34f1b3f24a39d27cad224457581653b706d31a76eff521048275d0c17",
+  "shop/planet1-dn.elemod": "7749c381acbfd922b40a9e36ab9f64be44fd1f9676ce71962aed1a1cee2eb8b2",
+  "shop/planet1-dt.elemod": "ad43fb1102ce3dd7bc1dc1a8eda470279dcdbf0945be8b0e0b773b32ba2945ad",
+  "shop/playplus-ultra-1.1.0-eco-os1.54.elemod": "a35863b46e07b3cc28107bacf61efef0a597a76741d72f85e1b30ffdafae9bbf",
+  "shop/polymeter-0.2.elemod": "a5aa3998204e72bc407f6b6079c577f31682f79a8e68206b96a6160274ad3985",
+  "shop/projlink-0.1.elemod": "576516ddba30161d7682d9fd9de62d7552201b5be2cdaf92062bea9cf65ae4be",
+  "shop/quick-fill-trig-condition-0.2.0-experimental-os1.74.elemod": "0480e613140879da6d728c63b990113f080f98d0c12a543f0d03e22049ec1772",
+  "shop/ram-machines-1.3.1-os1.53.elemod": "75cad6c7148709ea1e9188def89ebae200497ad78b295d9762a4af83dca15a6d",
+  "shop/ram-machines-1.3.1-os1.54.elemod": "0e6d4ca589b84da505b29e3b245b326635c1148730a86d87a93c8ff0dad221eb",
+  "shop/rave-stab-0.2.0-experimental-os1.74.elemod": "ac7cb38abfcef3f56cdf46876f7a13da32430d8642d6751530630854449566a8",
+  "shop/reach-dn.elemod": "d7d614246dd28d50e5d31701173e4592d91e56376cc65d084530de97b32fbf19",
+  "shop/reach-dt.elemod": "91c92906569801e9095b4c187ff4c3cb80347adaf5c2dfddfad949a9276d8655",
+  "shop/realunits-0.2.elemod": "57ccb6c50a89528ccad0c3bc68ad04b9ee75ced1c2b146173b66a42cfa5213d2",
+  "shop/reverse-0.5.elemod": "3ce186ba654bb65cb664aadf6cae2e5028741ec04787f902e5dbfa794c399430",
+  "shop/ruin-1.2-os1.44.elemod": "24d3075d670fcce2f6aebe93ce6556b16efd6146216ae12f139266e53d63291b",
+  "shop/sample-layer-0.1.0-experimental-os1.74.elemod": "e112d4380d8135c98e73641ab9cbc03335fcdcd1c8b4dca3fddde7080e169533",
+  "shop/sample-tools-0.2.2-os1.53.elemod": "dea6b2624b278bb2f469c166c792aa3b4f93cd585d62244bd4dc07c6264ceb73",
+  "shop/sample-tools-0.2.2-os1.54.elemod": "7a8c98d1a839b2f48b58a4464f958465c4f238961abe5ca3aacdb39e7c341d2d",
+  "shop/scenes-0.3.elemod": "c51a0d45fd0a2f79e9440c80e83599456c90f099e28fd90a16d87010909765f8",
+  "shop/sections.json": "107ed1475c09f879514d06fcc1a13e5aa66756ef3068ee7342b0bad5ce824d4a",
+  "shop/sendbus-0.1.elemod": "3f15815882a0336e819e99f6a881844207d481d8545ee69b72cae3e3254415f1",
+  "shop/seq-events-0.1-os1.44.elemod": "0727ece76a560c30ee27e4d19d18536e81340f60d7deaf294fc213d05124cd21",
+  "shop/seq-events-0.1-os1.54.elemod": "f7393b8d8321020148258fbc3b92fd605318994b029052c78eb603b70d675e0e",
+  "shop/seq-events-dt-0.2-os1.53.elemod": "652fe1ccbdef9f52fe6b79a5a2e73102c223893c358b3a46b7a83ff191d568b8",
+  "shop/settings-0.2.elemod": "ef0d24f1bba72cd7fd9132ae81793a89eb8e2c6465afdd3ec282e95589f9a8f3",
+  "shop/silent-pad-trig-0.9.0-experimental-os1.74.elemod": "5096026874ef49d258913384bdc307d838a07422ff834cf42f560db4529bb785",
+  "shop/slice-loop-1.0-os1.74.elemod": "b1b8f51bd12c8077817ff870d8fd0e20df92b641ea0413b6846141011ff01cf9",
+  "shop/solo-0.2-os1.44.elemod": "84db1c437e06ba13fcf42bda6913dc727b6006bb1d5965ee092282888333046a",
+  "shop/solo-0.2.elemod": "455683fa0d11bb261ef7032eca48169c6fc05199e443f2360e248d2c60d90025",
+  "shop/t9-keyscale-0.14.elemod": "8710e4f87fff921f64ff7b198a380b976d889475ec0df5f976486d084097cb76",
+  "shop/telos-0.4-a4mk2-1.56.elemod": "eb140113fc717ed4011e4b278a92759194e84675da4b38acb46bdb84efbd76c8",
+  "shop/telos-0.4-ar2-1.74.elemod": "19f0517a65848d74d0c4e2fe513bdd67abf97ef3f8c6acb98989117a35257659",
+  "shop/telos-0.4-dn1-1.43.elemod": "23423f2fae4a9df90168e16beebe77c2eb1b44482228b3076b58894bacd7907a",
+  "shop/telos-0.4-dn1-1.44.elemod": "cbdbe274d6f2fdc7c9295d1aad523dfbadd0c0e5c2f579b2ca205773cc5acf12",
+  "shop/telos-0.4-dn2-1.12.elemod": "0e7ace8b21ee9ecc15d09682c7e584b8e92aff1fc32b33512c39cab3b93a3550",
+  "shop/telos-0.4-dt2-1.17.elemod": "8f1f0f29abe9fbec0cd24721ac19f3e2067f75e1831d516d0c16325bab4f8f0a",
+  "shop/telos-0.4-mc-1.13.elemod": "b48d81841e1ec0c3d802f8aa2a3eeb7eb99157036188e0c8a7b35b06268c3089",
+  "shop/telos-0.4-ms-1.13.elemod": "52147b34efac7bc099682f70a38df7c059f7acda9238ddbe32898ababf9fdae2",
+  "shop/telos-0.4-ot-1.40c.elemod": "00ca3f0048ea58d4bbe94f8d3a1db75d4afc8577383d7564be27558978060dbc",
+  "shop/telos-0.4.2-dt1-1.53.elemod": "db51b13434cb651be6b1ec6313046f5a14549e20582006f84a35a1e2a254aac5",
+  "shop/telos-0.4.2-dt1-1.54.elemod": "7539350835f33ff39263dd610b0f6bf5c9c993a292056dc57a794dbc34337415",
+  "shop/temp-save-0.1.0-experimental-os1.74.elemod": "b7ce860c8b2350c6606f633a6a8aeab6ba9cb2822589e73deaa0253ce2367e86",
+  "shop/thumbs/06f3c2af810d214e4622b5ee792d8b1b20a210c37b607c48a4ed6222270d0136.png": "e6e36b18dd865a4bb1d120be3bc47b75bd3962760a420fed519fc09a0c8d1bd9",
+  "shop/thumbs/1ed7b02ab26166997263ada1b071f46d78b06867c2845b4260f02a0652e25cdd.png": "df0c65c432b79161c732bc532d05343621735d8fa6febeb705d19c177c8a8a44",
+  "shop/thumbs/2275535ba5c761816f1cbc9d2e54231b4f3279eea8001304c5bdbd409577ff74.png": "107efc8a0a92f8c46caee448458ebbdef44126a1976d2d6c150185a2a29e398b",
+  "shop/thumbs/263e205d7cedb3114d7fd452e3a504cda57bb9979409bf7a8185200a2dea5967.png": "46b7ee6d3593252e46343691b15332b140d02264c8764e542419e175a41df1b8",
+  "shop/thumbs/2955e0e2305da5034e5da16b9ec353d689e09c58712ae394a6ee35eb1d91522f.png": "a73aa71601482717982d49af8e903b89e9609e58a47d75221129829b91f3eb50",
+  "shop/thumbs/2f8ee697fde32657bea305bc198d765d828714019730fade0aee7d68d0a207db.png": "1ab2fd838a391a4036bc6e41a459e1c82a0ad0fb7bf0daca625ebed55b9b2d81",
+  "shop/thumbs/57a06dcf11062f09d996685057fba4827a50e167e36675221a291490bd952997.png": "32f98f732ff0a3e47e9081c20bb9b264d1cc0c0c073340150cd5061137cc6714",
+  "shop/thumbs/6cb259264c8b609027831d5037dbb9aba739ec597c351bae9db95a5e64195f41.png": "5073a296497e14620025e8dd0454c42aab607b6bdddbc92b61a905e28f5e6e19",
+  "shop/thumbs/8e59aed2e7947b4ca4d5a381eea4933bd3ba2fa8fd667b50cafe26fa16ef9ed3.png": "880f7cc70246422ea4991b5d95f469b947e42f73ef3c9c460bbb432760f0fc41",
+  "shop/thumbs/8f737a917f1879de16e763d7878dc629eb6d4088a8fe07074670afc0f2222fea.png": "754fa88f25ca4a25bb7a73dd2082f6a3a32138ee5d112177721ac3d8a8c5db50",
+  "shop/thumbs/96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a.png": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a",
+  "shop/thumbs/a121ebb05a28e7dd37b64dc663698cb75c8eebba73d6ac494f3b617ac412ae2f.png": "35fc99a868cd0b5c4a9b37242ad8498de0fc13113cf784921fb3df1f45e84f16",
+  "shop/thumbs/c8a2a41538f8e9fe1441e1c912a8e93a745292c3cd0b974ed303dda670330ac9.png": "01873436fb01d0e355387db83900346f95de3cf634bb076a19895a8721ee1aad",
+  "shop/thumbs/cb67221e7bc23a624421d18adf4d85ff18f5447021004045a9ae06043623e5f2.png": "d058d89ba8c66d7ffed9f720f1a0a3964d9248c09f7fe50882498e12b995934f",
+  "shop/thumbs/db614559be2bf21d2131452051e491a53fcb316a416560c2c0fe0eb02b94dba8.png": "ae632412d236e46a26aa9f293f9a43c498c14382f7acc33a640143e186591afa",
+  "shop/tidemoon-dn.elemod": "96ab48ba7921d36e89c8b16841a39a9808a4901762b5741e3964de1d813340b5",
+  "shop/tidemoon-dt.elemod": "d2c3c5c169db72760c2eba9729c71e426ef291fa11bf68169ae96f5730a058d0",
+  "shop/tonefx-3.2a3-os1.54.elemod": "c490c6f22fcdd727184256690bcce9a6d41854f0f27e593aa86f547ac17ceef9",
+  "shop/tonefx-3.2a3.elemod": "c37a8a727594392f03457609d5dcfabbb7fa2816420efc8a146a144fd25b29a5",
+  "shop/tonefx-4.1a-dt-os1.54.elemod": "6a5648158c8814faccd59ef54d2427ac117b6d25d606e9facbce6fb556ea9b5e",
+  "shop/tonefx-4.1a-dt.elemod": "f92afac798bb34ae46125c54238a4ef2962054de3fc24adffab12fe1f7c11318",
+  "shop/tonefx-4.1a.elemod": "feb3b2da58366797fcf5e617fe3b02468976caa88f81fdc7194ee63ab5871b65",
+  "shop/tonefx-4.3b-os1.44.elemod": "770e2a9dd1f92660ec5d31483bb21b3649a2929df5efc01a35c3dc55435acd53",
+  "shop/track-names-0.1.3-experimental-os1.17.elemod": "51053686785d7f5b6a433ea0a43c6261f9e9044a2601c8a1692d926234c2226d",
+  "shop/tracksolo-0.2.elemod": "2fca50ade29f2942e47cb0151484a58995996fd753d489a09011b2fe4ccaada5",
+  "shop/transpose-dt-0.6.3-os1.53.elemod": "c69b4fc125f338a1be492f189226603959c681d0988d36eab44249cf45aa868d",
+  "shop/transpose-dt-0.6.3-os1.54.elemod": "87f550b511211c481867b3cedd97f13ba60fe6f2cb062d74e37b26bc3f78d6e4",
+  "shop/trigmodes-0.5.elemod": "074bbe289634f0df2d755761d77f62f0699af004898b6efbc9ce8b057e5e5e47",
+  "shop/undertone-1.0.elemod": "073a94e8917d9be9315d900df3d267e8c3d2e6faa0e0a6894372869a318a435b",
+  "shop/usercfg-0.6a.elemod": "c905fef2f5321a2362ed41cf9d918f4fc9f3b87d7bf4c9f024346a1ccb361708",
+  "shop/velocity-humanise-1.2-os1.74.elemod": "e711124d1b7b65ca571dab2494657774be84fcde9c3d576e60104967b0840515",
+  "shop/vilnis-0.4.elemod": "68fd0233fbf336b39fa7c5f52e16c4171100c5a99e83f5c13b53950c47032005",
+  "shop/visuals-0.5.3.elemod": "34db477c1afcc925e8a8a44bac7ce71d3b3c51b663dd4de7368bce2c370bc424",
+  "shop/voice-dac-1.7-os1.74.elemod": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
+  "shop/voices-0.1.elemod": "9751cee6086e4505f01782da5e0adfcec95a1292e519950c0689208816ad27aa",
+  "shop/void-1.2-os1.44.elemod": "8b5aa3488f1365e0b4cb6c8ff8ed6e4acb5d0a137de0ceb8cb227928fcbca513",
+  "shop/wavefolder-0.1.0-experimental-os1.74.elemod": "3b5621c0ed3608c0931d2d1bd41998e9832560fbdafaa07dc1c3e0ae4ff90795",
+  "shop/xtal-1.2-os1.44.elemod": "3baf1d5e66fe07dc374737ed93e31b05b566c6efb64e52c8c651c3b46e6c56f1",
+  "shop/zibens-0.7.elemod": "194882d8d9883b6d8fb82e95b2f9088985d4b11484fe036381153475a2c27d78",
+  "splash.js": "3ff9d65a32b26c00a1961514a95104290abeb0c44a0f7dfb47fd62f1a99d3ea2",
+  "style.css": "2b51bde9583342b3f2d63561e00af75ec5ae51a24deeffa975bee5b5ee66b53d",
+  "telos.js": "07ad094c6ceecbc4523de5e895265e2ad6a0c2f4c2ff06ed5c441a0e936fc010",
+  "worker.js": "5e91429c807040e0cbda82ad792869c0b70c11108e778b4d42bd7eba146d1276"
+ }
+}

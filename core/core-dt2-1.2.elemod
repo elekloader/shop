@@ -1,0 +1,2453 @@
+{
+ "elemod": 2,
+ "id": "core",
+ "version": "1.2",
+ "title": "core",
+ "description": "The boot copier and the hook bus for the Digitakt II: every other mod needs it. From 1.1 also each frame's per-track parameter values before the stock modulators (ev_frame_params), the key-LED frame before the stock views (ev_key_leds), the mods' project data and kit data, saved and loaded with the project and its kits and copied with the kits (core_projdata, core_kitdata), and value rows for PERSONALIZE and SETTINGS (core_addvalue). From 1.2 also, for a mod that links more mods on the unit (TELOS), the card and file system ready, the +Drive's files, project saves and loads, crashes, restart, SysEx and the OS's tasks. On its own it changes nothing the unit does.",
+ "category": "Framework",
+ "author": "irpina",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "digitakt-mk2",
+  "product": "Digitakt II",
+  "os": "1.17",
+  "syx_sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5",
+  "section3_sha256": "a1e7b657b705eba1a19d81c33c1e11ba9c409816447ad74005d7bbf36da6d964",
+  "section3_len": 3275616
+ },
+ "sections": {
+  ".boot": {
+   "align": 4,
+   "len": 50,
+   "parts": [
+    [
+     "hex",
+     "41f90000000043f900000000203c0000000022d8538066fa43f900000000203c0000000067064299538066fa4ef9400019b0"
+    ]
+   ]
+  },
+  ".run": {
+   "align": 4,
+   "len": 4492,
+   "parts": [
+    [
+     "hex",
+     "2f0a45f900000000201a670c2f2f000820404e90588f60f0245f"
+    ],
+    [
+     "stock",
+     "0x4011bc60",
+     10
+    ],
+    [
+     "stock",
+     "0x4002dafe",
+     8
+    ],
+    [
+     "hex",
+     "4eb94011bc96508f2f0a45f900000000201a67102f2f00082f2f001020404e90508f60ec245f4e752f0a45f9000000006126245f4a8066064ef940030bd04e752f0a45f900000000610e245f4a8066064ef940030b644e75201a6712"
+    ],
+    [
+     "stock",
+     "0x4004eb62",
+     8
+    ],
+    [
+     "hex",
+     "20404e90508f4a8067ea4e752f0b47f900000000201b670a2f0a20404e90588f60f2265f2052487800024ef9400a5eb24e56ffc0"
+    ],
+    [
+     "stock",
+     "0x40001792",
+     8
+    ],
+    [
+     "stock",
+     "0x4000d566",
+     8
+    ],
+    [
+     "hex",
+     "41eeffc0429042a80004203c4019d8a82140000820132140000c41eeffd0208a42a80004203c4019d8a821400008202b00042140000c41eeffe0429042a80004203c4019d8a821400008202b00082140000c41eefff0208a42a80004203c4019d8a821400008202b000c2140000c"
+    ],
+    [
+     "stock",
+     "0x401504da",
+     8
+    ],
+    [
+     "hex",
+     "ebd0588f2400"
+    ],
+    [
+     "stock",
+     "0x4001d696",
+     8
+    ],
+    [
+     "stock",
+     "0x400f5572",
+     8
+    ],
+    [
+     "hex",
+     "486effd0486effc02f02"
+    ],
+    [
+     "stock",
+     "0x4001e44c",
+     8
+    ],
+    [
+     "stock",
+     "0x400175c6",
+     8
+    ],
+    [
+     "hex",
+     "4011527a508f"
+    ],
+    [
+     "stock",
+     "0x4008cc8c",
+     10
+    ],
+    [
+     "hex",
+     "4ab900000000662a2f0a45f900000000201a67142040225a201a588ae48867f022d8538066fa60e8700123c000000000245f4e7547f900000000201b670a2f0c20404e90588f60f2"
+    ],
+    [
+     "stock",
+     "0x4008196e",
+     8
+    ],
+    [
+     "hex",
+     "00804e752f0a45f900000000201a671848780047222f000c0681000000222f0120404e90508f60e4245f4ef9400d95082f2f00044eb94003098e588f2f0a45f900000000201a670c2f2f000820404e90588f60f0245f205f2f024ed0426532b8000055740000573e000000c244f370a02f0b2f0a4eb900000000508f223cbacef00c4e752f0b2f0a4eb900000000508f223cbacef00c4e7526bcbeefbace"
+    ],
+    [
+     "stock",
+     "0x4000125c",
+     8
+    ],
+    [
+     "hex",
+     "2f0b4eb900000000"
+    ],
+    [
+     "stock",
+     "0x40001276",
+     10
+    ],
+    [
+     "hex",
+     "4e752f0b4eb900000000588f203cbeefbace4e75"
+    ],
+    [
+     "stock",
+     "0x4008910a",
+     8
+    ],
+    [
+     "hex",
+     "55746712"
+    ],
+    [
+     "stock",
+     "0x40040e54",
+     8
+    ],
+    [
+     "hex",
+     "202f000c4ef940136394"
+    ],
+    [
+     "stock",
+     "0x40053bbc",
+     8
+    ],
+    [
+     "hex",
+     "2f2f000c61e04fef000c2f00"
+    ],
+    [
+     "stock",
+     "0x40053bbc",
+     8
+    ],
+    [
+     "hex",
+     "4eb900000000508f201f4e754e56ffc0"
+    ],
+    [
+     "stock",
+     "0x40001792",
+     8
+    ],
+    [
+     "stock",
+     "0x4000d566",
+     8
+    ],
+    [
+     "hex",
+     "41eeffc0740320ae001042a80004203c4019d8a821400008201b2140000c41e8001053826ae0"
+    ],
+    [
+     "stock",
+     "0x401504da",
+     8
+    ],
+    [
+     "hex",
+     "ebd0588f2400"
+    ],
+    [
+     "stock",
+     "0x4001d696",
+     8
+    ],
+    [
+     "stock",
+     "0x400f5572",
+     8
+    ],
+    [
+     "hex",
+     "486effd0486effc02f02"
+    ],
+    [
+     "stock",
+     "0x4001e44c",
+     8
+    ],
+    [
+     "stock",
+     "0x400175c6",
+     8
+    ],
+    [
+     "hex",
+     "4011527a508f"
+    ],
+    [
+     "stock",
+     "0x4008cc8c",
+     12
+    ],
+    [
+     "hex",
+     "fffc2f022408226e000822512251486effff2f11"
+    ],
+    [
+     "stock",
+     "0x4001d292",
+     22
+    ],
+    [
+     "stock",
+     "0x40151f22",
+     8
+    ],
+    [
+     "hex",
+     "4c044a390000000067103039000000004cd74c044fef00184e7545f90000000026524a8b676e72ff"
+    ],
+    [
+     "stock",
+     "0x40043650",
+     8
+    ],
+    [
+     "hex",
+     "43ef0010200b204b58802c491cd8b1c066fa2f6b000400141019e188b3802200ee89e1880281000001fe2041d1fc000000003210b3803200b48966dc266a0004588a4a8b66ba4a4066027001720133c00000000013c1000000004cd74c044fef00184e7570ff720133c00000000013c10000000060e4"
+    ],
+    [
+     "stock",
+     "0x400059aa",
+     8
+    ],
+    [
+     "hex",
+     "283900000000262f0018266f001c4a84670c200b204bd0844218b08866fa16bc004b45faff284e92e0881740"
+    ],
+    [
+     "stock",
+     "0x4030de7c",
+     8
+    ],
+    [
+     "hex",
+     "00002052174000024a88673a240bd88b56822228000420049082b28062284a816718200322424c01080020680008d1c02008d08112d8b08866fa206a0004d481588a4a8866cc"
+    ],
+    [
+     "stock",
+     "0x40005a4c",
+     10
+    ],
+    [
+     "stock",
+     "0x400059aa",
+     8
+    ],
+    [
+     "stock",
+     "0x4015214a",
+     8
+    ],
+    [
+     "hex",
+     "4a8a670000887192240a724b5682b2806700008ed5f900000000428447f90000000020534a8867482228000420014c03080020680008d1c04a84673e200a9082b280623a4a81675020022242d08110d9b3c066fa24002004205b2068000c4a8867c02f002f034e90508f20534a8866b8"
+    ],
+    [
+     "stock",
+     "0x40005a4c",
+     10
+    ],
+    [
+     "hex",
+     "4a81670a2008d0814218b1c066fa428060cc4282428447f900000000608a20022400200460b8382a00014ebafe1271c079c4b8806600ff64d5f9000000007801"
+    ],
+    [
+     "stock",
+     "0x40016cc8",
+     8
+    ],
+    [
+     "hex",
+     "207900000000"
+    ],
+    [
+     "stock",
+     "0x40001796",
+     8
+    ],
+    [
+     "hex",
+     "4a886756"
+    ],
+    [
+     "stock",
+     "0x40014a02",
+     8
+    ],
+    [
+     "hex",
+     "240a224006820000020052894a29ffff667eb3c266f422404219b3c266fa203c454c4b502540001c45ea002047f9000000002228000422412002908a43e9000cb3c06314206b0004588b4a88"
+    ],
+    [
+     "stock",
+     "0x400da842",
+     12
+    ],
+    [
+     "hex",
+     "2008224a588012d8b08866fa254100044a816714205343ea0008206800082008d08112d8b08866fa206b0004588b45f218084a8866a460be223c454c4b50b2aa001c6700ff7a4cd70c04203900000000528023c000000000"
+    ],
+    [
+     "stock",
+     "0x400017da",
+     8
+    ],
+    [
+     "hex",
+     "ffe848d70c3c226f001c2629001c0c83454c4b50671a200906800000020041e9001c52884a28ffff660000b6b08866f247f90000000020534a8867742a092409068500000200068200000020283c000001e0202800044a80670c20680008d0884218b1c066fa24530c83454c4b50662620422004221051804a81671a22680004b3c06212b292673241f09808200572079088b2806dde4280206a000c4a8867062f004e90588f206b0004588b4a8866a2"
+    ],
+    [
+     "stock",
+     "0x40004288",
+     10
+    ],
+    [
+     "hex",
+     "202a0004b3c0640220094a80672a43f0080850882009226a000812d8b1c066fa2453700160b8203900000000528023c0000000006000ff40700160a220390000000057804e7520790000000020504a88670c20280138727fb28065024e7570ff"
+    ],
+    [
+     "stock",
+     "0x40005352",
+     8
+    ],
+    [
+     "hex",
+     "0010223900000000226f000cb282620000d22002908141f9000000004c5000014c5000004a81660000ba727fb280650000b222004ab9000000006730d3f9000000002039000000002049d089b08867224a1867f877912043764bb6886714203900000000528023c000000000241f261f4e7576ffb681663041f900000000428141e800c6b4a8ff3a672e52817608b68166ee4ab90000000067d24219b08967cc4219b08966f460c42f49"
+    ],
+    [
+     "stock",
+     "0x4003e39a",
+     8
+    ],
+    [
+     "hex",
+     "261f6000fbf84ab90000000067acc2fc00c62039000000002041d1fc00000000d08812d8b1c0679212d8b1c066f4608a72ff6000ff4e"
+    ],
+    [
+     "stock",
+     "0x400164e0",
+     8
+    ],
+    [
+     "hex",
+     "242f0018223900000000226f001cb282620001302002908141f9000000004c5000014c5000004a8166000118727fb2806500011022004ab9000000006772d3f9000000002039000000002049d089b088671a4a1867f87991764bb684676c207900000000528823c800000000161178ffb881671e7183744bb480670293c94cd7041c2f49001c2f41"
+    ],
+    [
+     "stock",
+     "0x400d77ba",
+     8
+    ],
+    [
+     "hex",
+     "fbba7383784bb881673641f900000000b490671641e800c6b1fc0000000066f0"
+    ],
+    [
+     "stock",
+     "0x4001656c",
+     10
+    ],
+    [
+     "hex",
+     "429041e800c6b1fc0000000066d860e676ffb68166ae428141f90000000041e800c6b4a8ff3a676652817608b68166ee73b900000000760745f900000000204152882808c88341ef00132f440010283c000000c64c014800c2fc00c613d000000000258248002041d1fc000000004ab900000000678010d9b0896700ff7a10d9b08966f26000ff7072ff6000fef0c2fc00c62041d1fc000000004ab90000000066d46000ff524fefffe8226f001c207900000000"
+    ],
+    [
+     "stock",
+     "0x4003adb8",
+     8
+    ],
+    [
+     "hex",
+     "b1c96200011c2009908845f9000000004c5200014c5200004a8166000104727fb280650000fc2200b1c2620000fa2002908845f9000000004c5200034c5200004a83660000e2767fb680650000da4ab900000000670000b2b489670000ac4879000000002f00"
+    ],
+    [
+     "stock",
+     "0x40120072",
+     8
+    ],
+    [
+     "hex",
+     "4ebaf9d8508f70ff222f001041f900000000226f000cb08167144cd7040c2f4800202f41001c4fef00186000fa3a45f9000000002f4a0014428045f90000000045ea00c6b3eaff3a675a52807208b28066ee71b9000000007407246f001422005281c282243c000000c64c002800c0fc00c62589280013c1000000002240d3fc000000004ab900000000670e203900000000d08812d8b08866fa"
+    ],
+    [
+     "stock",
+     "0x4003adf8",
+     10
+    ],
+    [
+     "hex",
+     "c0fc00c62240d3fc0000000060d272ff6000ff044ab90000000067dab48967d645f90000000042802f4a0014204a41e800c6b4a8ff3a673252807608b68066ee52814a8166b0b3d2671045ea00c6b5fc0000000067a0b3d266f0429245ea00c6b5fc0000000066ee608cc0fc00c6204070ffd1fc00000000b0816700ff184cd7040c2f4800202f41001c4fef00186000f932"
+    ],
+    [
+     "stock",
+     "0x40001894",
+     10
+    ],
+    [
+     "hex",
+     "242f0014245020522068000c4e90d4804a826d3a205220280008b4806d04240053822068000c4e90b082670c2052"
+    ],
+    [
+     "stock",
+     "0x40035934",
+     8
+    ],
+    [
+     "hex",
+     "588f246a0004"
+    ],
+    [
+     "stock",
+     "0x4009c7e2",
+     14
+    ],
+    [
+     "hex",
+     "00000000428260c2"
+    ],
+    [
+     "stock",
+     "0x40017e06",
+     8
+    ],
+    [
+     "hex",
+     "2052"
+    ],
+    [
+     "stock",
+     "0x4002387a",
+     8
+    ],
+    [
+     "hex",
+     "b0a800086504245f4e75206800042f300c00"
+    ],
+    [
+     "stock",
+     "0x400939c4",
+     10
+    ],
+    [
+     "hex",
+     "00285480"
+    ],
+    [
+     "stock",
+     "0x400c2f92",
+     8
+    ],
+    [
+     "hex",
+     "00132f084879000000002f2f002c4eb900000000"
+    ],
+    [
+     "stock",
+     "0x4012433a",
+     8
+    ],
+    [
+     "hex",
+     "487800084eb900000000588f4a80670a206f00084aa8000866024e75222f0004204020af0008214100042f004879000000002f014eb900000000"
+    ],
+    [
+     "stock",
+     "0x40010090",
+     8
+    ],
+    [
+     "hex",
+     "23c042940a484ab90000000067244fefffec48d7070345f900000000221a670a20412f174e90588f60f24cd70703"
+    ],
+    [
+     "stock",
+     "0x4012e598",
+     8
+    ],
+    [
+     "hex",
+     "0000000067284feffff048d7070245f900000000221a670e20412f3944f2bd684e90588f60ee4cd707024fef0010"
+    ],
+    [
+     "stock",
+     "0x400cad5e",
+     8
+    ],
+    [
+     "stock",
+     "0x40005710",
+     8
+    ],
+    [
+     "hex",
+     "070345f900000000201a67162040"
+    ],
+    [
+     "stock",
+     "0x40069944",
+     8
+    ],
+    [
+     "hex",
+     "2f2f"
+    ],
+    [
+     "stock",
+     "0x4001da94",
+     8
+    ],
+    [
+     "hex",
+     "60e64cd707034fef0014"
+    ],
+    [
+     "stock",
+     "0x40053bbc",
+     8
+    ],
+    [
+     "hex",
+     "2f2f000c4eba00444fef000c4ab90000000067344fefffec48d7070345f900000000221a671a20417200122f00032f01"
+    ],
+    [
+     "stock",
+     "0x40069944",
+     8
+    ],
+    [
+     "hex",
+     "4e90"
+    ],
+    [
+     "stock",
+     "0x4005c894",
+     8
+    ],
+    [
+     "hex",
+     "0703"
+    ],
+    [
+     "stock",
+     "0x40005bdc",
+     8
+    ],
+    [
+     "hex",
+     "ffcc48d77c1c4ef940043a38"
+    ],
+    [
+     "stock",
+     "0x40053bbc",
+     8
+    ],
+    [
+     "hex",
+     "2f2f000c4eba00424fef000c4ab90000000067324fefffec48d7070345f900000000221a6718204172004a2f0003660272012f012f2f00204e90508f60e44cd70703"
+    ],
+    [
+     "stock",
+     "0x40005bdc",
+     8
+    ],
+    [
+     "hex",
+     "ffdc48d7043c4ef940046c40202f000423c000000000487a000c"
+    ],
+    [
+     "stock",
+     "0x4011d4a2",
+     10
+    ],
+    [
+     "hex",
+     "2f0a45f900000000201a670c20402f2f00084e90588f60f0245f2079000000004ed04ef94000560846fc270042b9"
+    ],
+    [
+     "stock",
+     "0x40001a7c",
+     58
+    ],
+    [
+     "stock",
+     "0x40005650",
+     8
+    ],
+    [
+     "hex",
+     "60fe"
+    ],
+    [
+     "stock",
+     "0x402d54b0",
+     8
+    ],
+    [
+     "hex",
+     "00010000004842940a5842940aac0000400042944aac42944b00000040004096369c409636f00000100040964dbc40964e10000008004314d558431495580000400047de1e2844e3bc740000400044e0cf7844e0cfcc00008000405a0ef0405ad15c0000400040966ee84096775c0002800043172de443172e380000400043176e3843176e8c0000400044e4afd444e5d4480000800044e4af6044e544480000800044e4aeec44e4b4480000800047db3ed047fe00000002"
+    ],
+    [
+     "stock",
+     "0x4000f7e6",
+     8
+    ],
+    [
+     "hex",
+     "0f0f244f47f900000000201b67162040"
+    ],
+    [
+     "stock",
+     "0x40016d6e",
+     8
+    ],
+    [
+     "hex",
+     "2f2a"
+    ],
+    [
+     "stock",
+     "0x400eeb70",
+     8
+    ],
+    [
+     "hex",
+     "60e64cd70f0f4fef002047f94021e5d24e7500000000102120423063408450a560c670e781089129a14ab16bc18cd1ade1cef1ef123102103273225252b5429472f762d693398318b37ba35ad3bdc39cf3ffe3de246234430420140164e674c744a45485a56ab54b85289509e5eef5cfc5acd58d365326721611063076d766f6569546b4b75ba77a97198738f7dfe7fed79dc7bc48c458e5688678a70840186128023823c9ccd9ede98ef9af89489969a90ab92b5af54ad47ab76a961a710a503a332a12dbfdcbdcfbbfeb9e9b798b58bb3bab1a6ca67c874ce45cc52c223c030c601c41edaefd8fcdecddcdad2abd0b8d689d497e976eb65ed54ef43e132e321e510e70ff9fefbedfddcffcbf1baf3a9f598f78918881a9b1caa1ebd10cc12df14ee16f108000a130c220e3500440257046606783b99398a3fbb3dac33dd31ce37ff35e02b1129022f332d24235521462777256b5eaa5cb95a88589f56ee54fd52cc50d34e224c314a004817466644754244405a7dbb7fa879997b8e75ff77ec71dd73c26d336f2069116b06657767646155634d94cc96df90ee92f99c889e9b98aa9ab584448657806682718c008e1388228a3cb7ddb5ceb3ffb1e8bf99bd8abbbbb9a4a755a546a377a160af11ad02ab33a92fd2eed0fdd6ccd4dbdaaad8b9de88dc97c266c075c644c453ca22c831ce00cc1ef1fff3ecf5ddf7caf9bbfba8fd99ff86e177e364e555e742e933eb20ed11ef000000000000000000000000000000000"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 1812
+  }
+ },
+ "symbols": {
+  "SYSEX_IN_TEXT": [
+   "abs",
+   1
+  ],
+  "TCB_SP": [
+   "abs",
+   72
+  ],
+  "FS_RENAME": [
+   "abs",
+   1075146604
+  ],
+  "FS_MKDIR": [
+   "abs",
+   1075147886
+  ],
+  "FS_UNLINK": [
+   "abs",
+   1075146872
+  ],
+  "FS_CLOSE": [
+   "abs",
+   1075153088
+  ],
+  "FS_WRITE": [
+   "abs",
+   1075152490
+  ],
+  "FS_READ": [
+   "abs",
+   1075152394
+  ],
+  "FS_OPEN": [
+   "abs",
+   1075153154
+  ],
+  "FW_BLIT": [
+   "abs",
+   1074872680
+  ],
+  "FW_FONT5": [
+   "abs",
+   1154672396
+  ],
+  "FW_TEXTF": [
+   "abs",
+   1074871752
+  ],
+  "FW_FILLRECT": [
+   "abs",
+   1074868654
+  ],
+  "SYSEX_SEND": [
+   "abs",
+   1074928938
+  ],
+  "SYSEX_TABLE": [
+   "abs",
+   1075963346
+  ],
+  "PROJ_LOAD": [
+   "abs",
+   1074031672
+  ],
+  "SLOT_SAVE": [
+   "abs",
+   1074018864
+  ],
+  "FW_RESTART": [
+   "abs",
+   1073763848
+  ],
+  "CRASH_SET": [
+   "abs",
+   1073748358
+  ],
+  "BOOTFLAGS": [
+   "abs",
+   1076489968
+  ],
+  "FS_MOUNTED": [
+   "abs",
+   1156758888
+  ],
+  "CARD_STATUS": [
+   "abs",
+   1116998216
+  ],
+  "FRAME_STRIDE": [
+   "abs",
+   71
+  ],
+  "LEDS_CLEAR": [
+   "abs",
+   1073940878
+  ],
+  "MODS_STOCK": [
+   "abs",
+   1074631944
+  ],
+  "PATTERN_OBJ": [
+   "abs",
+   1156804768
+  ],
+  "KIT_ROOM": [
+   "abs",
+   194
+  ],
+  "KIT_PAD": [
+   "abs",
+   22334
+  ],
+  "KIT_SIZE": [
+   "abs",
+   21876
+  ],
+  "FW_KITS": [
+   "abs",
+   1113928376
+  ],
+  "MEMCPY": [
+   "abs",
+   1075012488
+  ],
+  "FW_STR_NEW": [
+   "abs",
+   1075740282
+  ],
+  "FW_LED_SET": [
+   "abs",
+   1073940704
+  ],
+  "FW_INVALIDATE": [
+   "abs",
+   1074901286
+  ],
+  "FW_FONT_MENU": [
+   "abs",
+   1076534240
+  ],
+  "FW_TEXTBOX": [
+   "abs",
+   1074872276
+  ],
+  "VBR_FN": [
+   "abs",
+   1073748400
+  ],
+  "NO_DTIM0": [
+   "abs",
+   1
+  ],
+  "SETTINGS_RET": [
+   "abs",
+   1074421426
+  ],
+  "FN_MGR": [
+   "abs",
+   1075435688
+  ],
+  "MENU_ADD": [
+   "abs",
+   1074877050
+  ],
+  "ITEM_CTOR": [
+   "abs",
+   1074879044
+  ],
+  "OP_NEW": [
+   "abs",
+   1074916304
+  ],
+  "ENCDISP": [
+   "abs",
+   1073941348
+  ],
+  "KEYDISP": [
+   "abs",
+   1073941456
+  ],
+  "DRAWALL": [
+   "abs",
+   1074904214
+  ],
+  "dispatch": [
+   ".run",
+   132
+  ],
+  "fast_done": [
+   ".bss",
+   16
+  ],
+  "layout": [
+   ".run",
+   924
+  ],
+  "layout_known": [
+   ".bss",
+   1804
+  ],
+  "layout_id": [
+   ".bss",
+   1806
+  ],
+  "pack": [
+   ".run",
+   1096
+  ],
+  "unpack": [
+   ".run",
+   1236
+  ],
+  "shadow": [
+   ".bss",
+   220
+  ],
+  "shadow_next": [
+   ".bss",
+   218
+  ],
+  "tmp.0": [
+   ".bss",
+   24
+  ],
+  "select": [
+   ".run",
+   2980
+  ],
+  "change": [
+   ".run",
+   2982
+  ],
+  "draw": [
+   ".run",
+   3072
+  ],
+  "callbacks": [
+   ".run",
+   4476
+  ],
+  "slot_save_stock": [
+   ".run",
+   3464
+  ],
+  "proj_load_stock": [
+   ".run",
+   3558
+  ],
+  "core_crash_stock": [
+   ".bss",
+   1808
+  ],
+  "fw_sysex_send": [
+   "abs",
+   1074928938
+  ],
+  "core_projdata_load": [
+   ".run",
+   1654
+  ],
+  "core_draw": [
+   ".run",
+   36
+  ],
+  "core_zero": [
+   ".bss",
+   0
+  ],
+  "core_memcpy": [
+   ".run",
+   678
+  ],
+  "fw_textf": [
+   "abs",
+   1074871752
+  ],
+  "core_project_load": [
+   ".run",
+   3478
+  ],
+  "core_store_layout": [
+   ".run",
+   566
+  ],
+  "core_key": [
+   ".run",
+   84
+  ],
+  "fw_led_set": [
+   "abs",
+   1073940704
+  ],
+  "core_crash_install": [
+   ".run",
+   3572
+  ],
+  "fw_fs_rename": [
+   "abs",
+   1075146604
+  ],
+  "fw_fs_close": [
+   "abs",
+   1075153088
+  ],
+  "core_kit_on": [
+   ".run",
+   1912
+  ],
+  "fw_invalidate": [
+   "abs",
+   1074901286
+  ],
+  "core_restart_now": [
+   ".run",
+   3636
+  ],
+  "core_value_label": [
+   ".run",
+   878
+  ],
+  "fw_fs_write": [
+   "abs",
+   1075152490
+  ],
+  "core_slot_save": [
+   ".run",
+   3334
+  ],
+  "boot": [
+   ".boot",
+   0
+  ],
+  "fw_fillrect": [
+   "abs",
+   1074868654
+  ],
+  "fw_fs_mkdir": [
+   "abs",
+   1075147886
+  ],
+  "core_kit_load": [
+   ".run",
+   606
+  ],
+  "fw_blit": [
+   "abs",
+   1074872680
+  ],
+  "core_proj_save": [
+   ".run",
+   626
+  ],
+  "core_addrow": [
+   ".run",
+   748
+  ],
+  "core_kit_save": [
+   ".run",
+   586
+  ],
+  "core_crash": [
+   ".run",
+   3596
+  ],
+  "fw_font_menu": [
+   "abs",
+   1076534240
+  ],
+  "core_sysex": [
+   ".run",
+   3904
+  ],
+  "core_store_conflicts": [
+   ".bss",
+   20
+  ],
+  "fw_op_new": [
+   "abs",
+   1074916304
+  ],
+  "fw_textbox": [
+   "abs",
+   1074872276
+  ],
+  "core_fastcopy": [
+   ".run",
+   394
+  ],
+  "fw_fs_open": [
+   "abs",
+   1075153154
+  ],
+  "core_tick": [
+   ".run",
+   0
+  ],
+  "core_frame": [
+   ".run",
+   478
+  ],
+  "fw_fs_unlink": [
+   "abs",
+   1075146872
+  ],
+  "core_enc": [
+   ".run",
+   108
+  ],
+  "core_projdata_save": [
+   ".run",
+   1442
+  ],
+  "core_addvalue": [
+   ".run",
+   3158
+  ],
+  "core_settings": [
+   ".run",
+   156
+  ],
+  "core_kit_copied": [
+   ".run",
+   2538
+  ],
+  "core_key_leds": [
+   ".run",
+   522
+  ],
+  "core_kitdata_room": [
+   ".run",
+   1902
+  ],
+  "core_kitdata_load": [
+   ".run",
+   2178
+  ],
+  "core_proj_load": [
+   ".run",
+   660
+  ],
+  "core_restart": [
+   ".run",
+   3630
+  ],
+  "core_personalize": [
+   ".run",
+   446
+  ],
+  "core_tasks": [
+   ".run",
+   3712
+  ],
+  "core_kitdata_save": [
+   ".run",
+   1940
+  ],
+  "fw_fs_read": [
+   "abs",
+   1075152394
+  ],
+  "core_fs_ready": [
+   ".run",
+   3276
+  ],
+  "core_card_ready": [
+   ".run",
+   3224
+  ],
+  "core_additem": [
+   ".run",
+   192
+  ],
+  "fw_font5": [
+   "abs",
+   1154672396
+  ]
+ },
+ "exports": [
+  "boot",
+  "core_additem",
+  "core_addrow",
+  "core_addvalue",
+  "core_card_ready",
+  "core_crash",
+  "core_crash_install",
+  "core_draw",
+  "core_enc",
+  "core_fastcopy",
+  "core_frame",
+  "core_fs_ready",
+  "core_key",
+  "core_key_leds",
+  "core_kit_copied",
+  "core_kit_load",
+  "core_kit_on",
+  "core_kit_save",
+  "core_kitdata_load",
+  "core_kitdata_room",
+  "core_kitdata_save",
+  "core_memcpy",
+  "core_personalize",
+  "core_proj_load",
+  "core_proj_save",
+  "core_projdata_load",
+  "core_projdata_save",
+  "core_project_load",
+  "core_restart",
+  "core_restart_now",
+  "core_settings",
+  "core_slot_save",
+  "core_store_conflicts",
+  "core_store_layout",
+  "core_sysex",
+  "core_tasks",
+  "core_tick",
+  "core_value_label",
+  "core_zero",
+  "fw_blit",
+  "fw_fillrect",
+  "fw_font5",
+  "fw_font_menu",
+  "fw_fs_close",
+  "fw_fs_mkdir",
+  "fw_fs_open",
+  "fw_fs_read",
+  "fw_fs_rename",
+  "fw_fs_unlink",
+  "fw_fs_write",
+  "fw_invalidate",
+  "fw_led_set",
+  "fw_op_new",
+  "fw_sysex_send",
+  "fw_textbox",
+  "fw_textf"
+ ],
+ "imports": [
+  "__bss_start",
+  "__bss_words",
+  "__run_load",
+  "__run_start",
+  "__run_words",
+  "core_fast",
+  "core_kitdata",
+  "core_projdata",
+  "ev_card_ready",
+  "ev_crash",
+  "ev_draw",
+  "ev_enc",
+  "ev_frame_params",
+  "ev_fs_ready",
+  "ev_key",
+  "ev_key_leds",
+  "ev_personalize",
+  "ev_project_loaded",
+  "ev_project_saved",
+  "ev_project_slot_write",
+  "ev_settings",
+  "ev_sysex",
+  "ev_tick"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".boot",
+   2,
+   "abs32",
+   "sym:__run_load",
+   0
+  ],
+  [
+   ".boot",
+   8,
+   "abs32",
+   "sym:__run_start",
+   0
+  ],
+  [
+   ".boot",
+   14,
+   "abs32",
+   "sym:__run_words",
+   0
+  ],
+  [
+   ".boot",
+   26,
+   "abs32",
+   "sym:__bss_start",
+   0
+  ],
+  [
+   ".boot",
+   32,
+   "abs32",
+   "sym:__bss_words",
+   0
+  ],
+  [
+   ".run",
+   4,
+   "abs32",
+   "sym:ev_tick",
+   0
+  ],
+  [
+   ".run",
+   56,
+   "abs32",
+   "sym:ev_draw",
+   0
+  ],
+  [
+   ".run",
+   88,
+   "abs32",
+   "sym:ev_key",
+   0
+  ],
+  [
+   ".run",
+   112,
+   "abs32",
+   "sym:ev_enc",
+   0
+  ],
+  [
+   ".run",
+   160,
+   "abs32",
+   "sym:ev_settings",
+   0
+  ],
+  [
+   ".run",
+   396,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   406,
+   "abs32",
+   "sym:core_fast",
+   0
+  ],
+  [
+   ".run",
+   438,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   448,
+   "abs32",
+   "sym:ev_personalize",
+   0
+  ],
+  [
+   ".run",
+   482,
+   "abs32",
+   "sym:ev_frame_params",
+   0
+  ],
+  [
+   ".run",
+   538,
+   "abs32",
+   "sym:ev_key_leds",
+   0
+  ],
+  [
+   ".run",
+   592,
+   "abs32",
+   "sec:.run",
+   1940
+  ],
+  [
+   ".run",
+   612,
+   "abs32",
+   "sec:.run",
+   2178
+  ],
+  [
+   ".run",
+   644,
+   "abs32",
+   "sec:.run",
+   1442
+  ],
+  [
+   ".run",
+   664,
+   "abs32",
+   "sec:.run",
+   1654
+  ],
+  [
+   ".run",
+   738,
+   "abs32",
+   "sec:.run",
+   2538
+  ],
+  [
+   ".run",
+   934,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   942,
+   "abs32",
+   "sec:.bss",
+   1806
+  ],
+  [
+   ".run",
+   958,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   1024,
+   "abs32",
+   "sec:.run",
+   3964
+  ],
+  [
+   ".run",
+   1058,
+   "abs32",
+   "sec:.bss",
+   1806
+  ],
+  [
+   ".run",
+   1064,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   1084,
+   "abs32",
+   "sec:.bss",
+   1806
+  ],
+  [
+   ".run",
+   1090,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   1106,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   1154,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   1274,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   1282,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   1398,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   1432,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   1448,
+   "abs32",
+   "sym:core_projdata",
+   0
+  ],
+  [
+   ".run",
+   1518,
+   "abs32",
+   "sym:core_projdata",
+   0
+  ],
+  [
+   ".run",
+   1636,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   1644,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   1706,
+   "abs32",
+   "sym:core_projdata",
+   0
+  ],
+  [
+   ".run",
+   1882,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   1890,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   1904,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   1914,
+   "abs32",
+   "sec:.run",
+   582
+  ],
+  [
+   ".run",
+   1950,
+   "abs32",
+   "sec:.run",
+   566
+  ],
+  [
+   ".run",
+   1970,
+   "abs32",
+   "sec:.run",
+   570
+  ],
+  [
+   ".run",
+   2000,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   2008,
+   "abs32",
+   "sec:.run",
+   574
+  ],
+  [
+   ".run",
+   2014,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2042,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2050,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2068,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2094,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2132,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2144,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2152,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   2192,
+   "abs32",
+   "sec:.run",
+   566
+  ],
+  [
+   ".run",
+   2212,
+   "abs32",
+   "sec:.run",
+   570
+  ],
+  [
+   ".run",
+   2242,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   2250,
+   "abs32",
+   "sec:.run",
+   574
+  ],
+  [
+   ".run",
+   2256,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2282,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2290,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2342,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2356,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   2380,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   2398,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2422,
+   "abs32",
+   "sec:.bss",
+   218
+  ],
+  [
+   ".run",
+   2430,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2466,
+   "abs32",
+   "sec:.bss",
+   218
+  ],
+  [
+   ".run",
+   2478,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   2484,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2522,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   2528,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2548,
+   "abs32",
+   "sec:.run",
+   566
+  ],
+  [
+   ".run",
+   2572,
+   "abs32",
+   "sec:.run",
+   570
+  ],
+  [
+   ".run",
+   2612,
+   "abs32",
+   "sec:.run",
+   570
+  ],
+  [
+   ".run",
+   2640,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   2656,
+   "abs32",
+   "sec:.bss",
+   24
+  ],
+  [
+   ".run",
+   2684,
+   "abs32",
+   "sec:.bss",
+   24
+  ],
+  [
+   ".run",
+   2718,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2730,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2754,
+   "abs32",
+   "sec:.bss",
+   218
+  ],
+  [
+   ".run",
+   2790,
+   "abs32",
+   "sec:.bss",
+   218
+  ],
+  [
+   ".run",
+   2798,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   2804,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2812,
+   "abs32",
+   "sec:.run",
+   578
+  ],
+  [
+   ".run",
+   2842,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   2856,
+   "abs32",
+   "sym:core_kitdata",
+   0
+  ],
+  [
+   ".run",
+   2868,
+   "abs32",
+   "sec:.bss",
+   220
+  ],
+  [
+   ".run",
+   2914,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   2932,
+   "abs32",
+   "sec:.bss",
+   1804
+  ],
+  [
+   ".run",
+   2950,
+   "abs32",
+   "sec:.bss",
+   224
+  ],
+  [
+   ".run",
+   3064,
+   "abs32",
+   "abs",
+   1074901286
+  ],
+  [
+   ".run",
+   3136,
+   "abs32",
+   "abs",
+   1076534240
+  ],
+  [
+   ".run",
+   3146,
+   "abs32",
+   "abs",
+   1074872276
+  ],
+  [
+   ".run",
+   3164,
+   "abs32",
+   "abs",
+   1074916304
+  ],
+  [
+   ".run",
+   3204,
+   "abs32",
+   "sec:.run",
+   4476
+  ],
+  [
+   ".run",
+   3212,
+   "abs32",
+   "sec:.run",
+   748
+  ],
+  [
+   ".run",
+   3232,
+   "abs32",
+   "sym:ev_card_ready",
+   0
+  ],
+  [
+   ".run",
+   3248,
+   "abs32",
+   "sym:ev_card_ready",
+   0
+  ],
+  [
+   ".run",
+   3278,
+   "abs32",
+   "sym:ev_fs_ready",
+   0
+  ],
+  [
+   ".run",
+   3294,
+   "abs32",
+   "sym:ev_fs_ready",
+   0
+  ],
+  [
+   ".run",
+   3344,
+   "abs32",
+   "sym:ev_project_slot_write",
+   0
+  ],
+  [
+   ".run",
+   3404,
+   "abs32",
+   "sym:ev_project_saved",
+   0
+  ],
+  [
+   ".run",
+   3420,
+   "abs32",
+   "sym:ev_project_saved",
+   0
+  ],
+  [
+   ".run",
+   3500,
+   "abs32",
+   "sym:ev_project_loaded",
+   0
+  ],
+  [
+   ".run",
+   3516,
+   "abs32",
+   "sym:ev_project_loaded",
+   0
+  ],
+  [
+   ".run",
+   3578,
+   "abs32",
+   "sec:.bss",
+   1808
+  ],
+  [
+   ".run",
+   3600,
+   "abs32",
+   "sym:ev_crash",
+   0
+  ],
+  [
+   ".run",
+   3624,
+   "abs32",
+   "sec:.bss",
+   1808
+  ],
+  [
+   ".run",
+   3916,
+   "abs32",
+   "sym:ev_sysex",
+   0
+  ],
+  [
+   ".run",
+   4476,
+   "abs32",
+   "sec:.run",
+   878
+  ],
+  [
+   ".run",
+   4480,
+   "abs32",
+   "sec:.run",
+   2980
+  ],
+  [
+   ".run",
+   4484,
+   "abs32",
+   "sec:.run",
+   3072
+  ],
+  [
+   ".run",
+   4488,
+   "abs32",
+   "sec:.run",
+   2982
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x40000538",
+   "len": 6,
+   "stock_sha256": "f0c5fc0afd892b3ec3f8803e1d875a2a22c6bb4e2cb987adc582cf8dea48c28a",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:boot",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40032ad4",
+   "len": 6,
+   "stock_sha256": "d62de2d39cdfa81a43ed98c5b31f513bd9f4d05b70e171edb68bc88acf8606b6",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_tick",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40032b3a",
+   "len": 6,
+   "stock_sha256": "1d00d27ba0545706eb28444bb5b833e9277619dc5820403a9c1885b904ec176a",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_draw",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40033d94",
+   "len": 6,
+   "stock_sha256": "4789a0947398bdcd29628e6e4e0ef59344153f141a5dc6ece8f9a88d8fc6f4d4",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_key",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40033dde",
+   "len": 6,
+   "stock_sha256": "2227d337ce7d76bad9903a1afa0febe7754f64165c1c940b94302105aa5c831b",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_enc",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400a5eac",
+   "len": 6,
+   "stock_sha256": "c7589861366d298dd3e07f1f5ebce25db0435f9cad638eae321d68e7542f6c74",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_settings",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4009e2a2",
+   "len": 6,
+   "stock_sha256": "10552f30e94896a18c635b43b0f16452187a5e3db5b661ba3255c1ecb054fd50",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_personalize",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4002e90c",
+   "len": 6,
+   "stock_sha256": "6aaa49c08344ed1f4b9376627d69ea1d9e6e172d8480922c384edd9ac46ea302",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_frame",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400311a2",
+   "len": 6,
+   "stock_sha256": "cea65d5607761da9df8c0c7d7017d3552f7d8fa860ee8a93172c993bb01290d2",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_key_leds",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400dbee4",
+   "len": 6,
+   "stock_sha256": "1a4f590b6150643d45e52f347f5e32771feeeb47a764c2337fc4d6faefdfeb8f",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_kit_save",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400db8be",
+   "len": 6,
+   "stock_sha256": "1a4f590b6150643d45e52f347f5e32771feeeb47a764c2337fc4d6faefdfeb8f",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_kit_load",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400df932",
+   "len": 6,
+   "stock_sha256": "be28bf581aa32f87a3306f04738f1dbdb4b28489865cd0d88145466f2740333c",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_proj_save",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400df99c",
+   "len": 6,
+   "stock_sha256": "39d8feaa0cf09fbdc868baea4e44be238666cbfcbf350883559c99085034a789",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_proj_load",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40136388",
+   "len": 12,
+   "stock_sha256": "a48eab821488cf202e892b5cad063488c972824e57c3d851ab402463dc0f5657",
+   "new": "4ef9000000004e714e714e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_memcpy",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400cccbe",
+   "len": 6,
+   "stock_sha256": "7601d184d74976d98912ba31e2ec22b65e712011465cb0cd822e7e787a0707ee",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_card_ready",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400ccd6c",
+   "len": 8,
+   "stock_sha256": "6a2f85552323b15fe42d330e23b613100fbe069ba34695852295be08eeb561a3",
+   "new": "4eb9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_fs_ready",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40043a30",
+   "len": 8,
+   "stock_sha256": "2823502671e7bbff2c6affd8ca735fa23ecd1eba60aeda5913a571206fc35462",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_slot_save",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40046c38",
+   "len": 8,
+   "stock_sha256": "757fbde3cb1eb7e84e6e8585255783de8dc9f5b00b7c66a8e337c1b8709417a9",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_project_load",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4011d4a2",
+   "len": 6,
+   "stock_sha256": "d745bf0d2d7cc89e6efedc9c7f26923da53484d3bbf4ef0a12986f1e95b102d0",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_crash_install",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40120006",
+   "len": 6,
+   "stock_sha256": "95b3c22a63466192adcc9f707d7200e3f702dc72faf5a9334605545dbdfc1109",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_sysex",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {
+  "ev_tick": {
+   "entry": 4
+  },
+  "ev_draw": {
+   "entry": 4
+  },
+  "ev_key": {
+   "entry": 4
+  },
+  "ev_enc": {
+   "entry": 4
+  },
+  "ev_settings": {
+   "entry": 4
+  },
+  "ev_personalize": {
+   "entry": 4
+  },
+  "core_fast": {
+   "entry": 16
+  },
+  "ev_frame_params": {
+   "entry": 4
+  },
+  "ev_key_leds": {
+   "entry": 4
+  },
+  "core_projdata": {
+   "entry": 4
+  },
+  "core_kitdata": {
+   "entry": 4
+  },
+  "ev_card_ready": {
+   "entry": 4
+  },
+  "ev_fs_ready": {
+   "entry": 4
+  },
+  "ev_project_slot_write": {
+   "entry": 4
+  },
+  "ev_project_saved": {
+   "entry": 4
+  },
+  "ev_project_loaded": {
+   "entry": 4
+  },
+  "ev_crash": {
+   "entry": 4
+  },
+  "ev_sysex": {
+   "entry": 4
+  }
+ },
+ "contribute": [
+  {
+   "to": "ev_tick",
+   "order": 0,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:core_fastcopy",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {},
+ "requires": [],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "core.s": "f7dbca6f33caf16ad83bd283b397a2c3cde5e963ff0f8372da02ead4433c5710",
+   "settings.s": "817521a61c1b6a584248ab9c21515b293928e37c9b0098b898f6da6477935e44",
+   "fast.s": "33e4e70b7a95ea0be744e493f9929371ac9770db47a23947fda2836e042174c1",
+   "personalize.s": "56b3f578ff3aa908103910f13889706ba79529a0c3b89ff676abfe16754a232e",
+   "fw.s": "2668b5e7590339513d3d4d0c9fe1a8a62989e2a2c5686ae0fbd9711f2e639d9c",
+   "frame.s": "a070739da62d70309e260fc74d0b15d575a6560cd456162b5d815215194d16f4",
+   "leds.s": "7139f846aa424af57453fee6b3aba3b5461458f2839dab87655f9503f9d2cd0a",
+   "store.s": "e5e668fcc591edda1cac3d7e3a8d483e4e2e0ce155348eaf028dc9ed0a3e1d12",
+   "store.c": "2a6c759fa412cc5d8c57e478374c6d787858f392285d12a5f26887015ddfb0ac",
+   "rows.s": "26da52331691b086449e0343bc20579d1948a5cadd50b32b222bf33f1c6e1576",
+   "rows.c": "a0176736739786b84837027fa5ec3fbe9030c843bfa2c0e59244feadfcff2740",
+   "system.s": "bf32652d445bda07e61230b7918a5297365dc15b96114da1df11b1324f65a11f",
+   "tasks.s": "e281693321be21f11a67ef5cddbc08e0b6779a8d0b1dfcf536a47e2030ddec41",
+   "sysex.s": "610c6dfda7979127d2ecbde988b075918dfe23f41399acde0b14e5b28514977f"
+  }
+ },
+ "signature": null
+}

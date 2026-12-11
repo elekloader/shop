@@ -1,0 +1,646 @@
+{
+ "elemod": 2,
+ "id": "octabam-track-solo",
+ "version": "e202fa6",
+ "title": "TRACK SOLO",
+ "description": "Hold a track for 0.5 seconds, tap other tracks to join, release to restore. (octabam module track-solo, converted from e202fa6)",
+ "category": "Fixes",
+ "author": "twwwy",
+ "license": "MIT",
+ "target": {
+  "device": "octatrack",
+  "product": "Octatrack",
+  "os": "1.40C",
+  "syx_sha256": "0a8d2d2b35c2cc78fa338576adc1af0cbc094cef973255103165c73edd87f2b6",
+  "section3_sha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "section3_len": 1112560
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 1529,
+   "parts": [
+    [
+     "hex",
+     "2039460d175c4ab980000012662a22000681ba0000000c8100ffffff630470014e750800000066f62040720120280020ea88c081b38060e8428060e442807202b280660270032040d1fc46100b184a10660c52807208b280"
+    ],
+    [
+     "stock",
+     "0x40000ed4",
+     8
+    ],
+    [
+     "hex",
+     "60fa"
+    ],
+    [
+     "stock",
+     "0x40013810",
+     8
+    ],
+    [
+     "hex",
+     "247a03e8263a03e0202a0008b68067624a80661c227cbff468d0207c400b973cd3ca139088005288b1fc400b974c66f225430008428247f9000000004a83673c2002e2880103673a700f2f0020425282486800284e93"
+    ],
+    [
+     "stock",
+     "0x40057c3e",
+     8
+    ],
+    [
+     "hex",
+     "48780005247c40013634"
+    ],
+    [
+     "stock",
+     "0x40062d12",
+     10
+    ],
+    [
+     "stock",
+     "0x40013872",
+     10
+    ],
+    [
+     "hex",
+     "71b2280c60c8700360c47008207a036042501140000370011140000742b9000000004e752f027007222f0008b08165202041d1fc46100b18719055814a81660c207a032c73a800064681c081241f4e75428060f8703fb0af0004651c202f0004e6882f004ebaffbe7207c2af0008588fe2a87201c0814e75428060fa2f02202f000c4aba02e6673e222f000874015b81b48165327203c2804a8166028082720cc2804a816604720480817230c2804a8166047410808222000281000000c04a81660472408081"
+    ],
+    [
+     "stock",
+     "0x40031d6c",
+     8
+    ],
+    [
+     "hex",
+     "000c4aba02986728222f0008740f0681ffffffd8b4816518207a02861180180ce2897001e3a8c0ba02744a806706700f241f4e75700360f8202f0004207a02624aaf00086710102800027201b380114000026000fee84a8067f85ec0448060ee207a023e4a2800026708203c000000004e75203c0000000060f64fefffec222f001848d7043c202f001c743f247a0212b481650000982a0174070685fffffff0b485650000d4162a00057401ebaa122a00067983c8824a806636102a00044682c682c082c481154300051540000471aa000315420006b08566044ebafe604a84"
+    ],
+    [
+     "stock",
+     "0x40032086",
+     8
+    ],
+    [
+     "stock",
+     "0x40005e40",
+     8
+    ],
+    [
+     "hex",
+     "c2824a016654102a00042202c2804a0167084a8456c4710460da22024681c283808215410005154000044a2a00026708"
+    ],
+    [
+     "stock",
+     "0x40097404",
+     8
+    ],
+    [
+     "hex",
+     "4ebafe12428060b64aba016a67184ebafd504a8066eeb5b900000000848315420005700160984ebafcfc4a8067d24ebafd304a8066ca4a2a000766c473aa000351814a8166ba1545000342526000ff704a806700ff6a701cb08167a47435b481679e4aba0110669c60964aaf0008670a4aba010266044ebafd9c4280"
+    ],
+    [
+     "stock",
+     "0x40001786",
+     8
+    ],
+    [
+     "hex",
+     "0c3c247a00f0163946100b1a102a0004182a00067583c083c88315400004154400064a03660c4ebafcb44a8066041540000771aa000347fafcca7208b280670a4a2a000266264ebafd48e18a4e9371aa0002206f001c4840424084ba009480824cd70c3c20804fef0018"
+    ],
+    [
+     "stock",
+     "0x40033f6e",
+     8
+    ],
+    [
+     "hex",
+     "66d27a01e1ad2002c0854a8067c64aba006e66c44ebafc184a8067b84ebafc4c4a8066b0ba8266ac3012721d5280348071c0b28064a2102a0005888323c200000000808315440006154000054e9342a771aa00032040486800104eb940031734508f6000ff74223a0016202f00044a8167080280ffff00008081"
+    ],
+    [
+     "stock",
+     "0x40003198",
+     8
+    ],
+    [
+     "hex",
+     "00000000000001080000000000000000000000000000000000000000000000004ab9000000006700002a2f0020398000000823c0000000000280ffff000080b90000000023c00000000023c080000008201f283946104cf04ef94000aee64aba0094670000242f00203980000008b0ba00846600000c203a008023c08000000842b900000000201f2039800048004ef94000d9944ab9000000006700002a2f0020398000000823c0000000000280ffff000080b90000000023c00000000023c080000008201f4e754aba002a670000242f00203980000008b0ba001a6600000c203a001623c08000000842b900000000201f"
+    ],
+    [
+     "stock",
+     "0x40003198",
+     8
+    ],
+    [
+     "hex",
+     "00004ef90000"
+    ],
+    [
+     "stock",
+     "0x400a73b0",
+     20
+    ],
+    [
+     "hex",
+     "545241434b20534f4c4f"
+    ],
+    [
+     "stock",
+     "0x40003a8e",
+     8
+    ],
+    [
+     "hex",
+     "040c4ef9400135b8"
+    ],
+    [
+     "stock",
+     "0x40027586",
+     8
+    ],
+    [
+     "hex",
+     "4eb900000000508f2f002f2f00086100ffda508f"
+    ],
+    [
+     "stock",
+     "0x40001d4a",
+     8
+    ],
+    [
+     "hex",
+     "03032f032f024eb900000000508f2600"
+    ],
+    [
+     "stock",
+     "0x40000d9a",
+     8
+    ],
+    [
+     "hex",
+     "4eb940010db04ef94001365a"
+    ],
+    [
+     "stock",
+     "0x40000d7e",
+     8
+    ],
+    [
+     "hex",
+     "4eb900000000"
+    ],
+    [
+     "stock",
+     "0x40000d9a",
+     8
+    ],
+    [
+     "stock",
+     "0x400866c4",
+     8
+    ],
+    [
+     "hex",
+     "4ef9400866cc00004f464600484f4c4400"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "can_arm": [
+   ".run",
+   0
+  ],
+  "others": [
+   ".run",
+   60
+  ],
+  "led_update": [
+   ".run",
+   98
+  ],
+  "ts_at": [
+   ".run",
+   1108
+  ],
+  "ts": [
+   ".run",
+   1112
+  ],
+  "ts_enc": [
+   ".run",
+   838
+  ],
+  "ts_panel_row": [
+   ".run",
+   1440
+  ],
+  "ts_key": [
+   ".run",
+   558
+  ],
+  "ts_scope_begin": [
+   ".run",
+   1256
+  ],
+  "ts_stock_row": [
+   ".run",
+   266
+  ],
+  "ts_led_row": [
+   ".run",
+   354
+  ],
+  "ts_project_load": [
+   ".run",
+   1482
+  ],
+  "ts_frame_leave": [
+   ".run",
+   1202
+  ],
+  "ts_native_led_level": [
+   ".run",
+   1396
+  ],
+  "ts_set": [
+   ".run",
+   492
+  ],
+  "ts_stock_key": [
+   ".run",
+   314
+  ],
+  "ts_cancel": [
+   ".run",
+   240
+  ],
+  "ts_frame_saved": [
+   ".run",
+   1356
+  ],
+  "ts_tick": [
+   ".run",
+   858
+  ],
+  "ts_frame_active": [
+   ".run",
+   1352
+  ],
+  "ts_led_value": [
+   ".run",
+   432
+  ],
+  "ts_led_level": [
+   ".run",
+   1410
+  ],
+  "ts_overlay": [
+   ".run",
+   1104
+  ],
+  "ts_frame_enter": [
+   ".run",
+   1140
+  ],
+  "ts_scope_end": [
+   ".run",
+   1308
+  ],
+  "ts_label": [
+   ".run",
+   532
+  ],
+  "ts_get": [
+   ".run",
+   1360
+  ],
+  "ts_effective_word": [
+   ".run",
+   1080
+  ],
+  "ts_rows": [
+   ".run",
+   1368
+  ]
+ },
+ "exports": [
+  "ts_cancel",
+  "ts_effective_word",
+  "ts_enc",
+  "ts_frame_active",
+  "ts_frame_enter",
+  "ts_frame_leave",
+  "ts_frame_saved",
+  "ts_get",
+  "ts_key",
+  "ts_label",
+  "ts_led_level",
+  "ts_led_row",
+  "ts_led_value",
+  "ts_native_led_level",
+  "ts_overlay",
+  "ts_panel_row",
+  "ts_project_load",
+  "ts_rows",
+  "ts_scope_begin",
+  "ts_scope_end",
+  "ts_set",
+  "ts_stock_key",
+  "ts_stock_row",
+  "ts_tick"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   162,
+   "abs32",
+   "sec:.run",
+   1396
+  ],
+  [
+   ".run",
+   260,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   544,
+   "abs32",
+   "sec:.run",
+   1524
+  ],
+  [
+   ".run",
+   552,
+   "abs32",
+   "sec:.run",
+   1520
+  ],
+  [
+   ".run",
+   756,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1040,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1108,
+   "abs32",
+   "sec:.run",
+   1112
+  ],
+  [
+   ".run",
+   1142,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1160,
+   "abs32",
+   "sec:.run",
+   1356
+  ],
+  [
+   ".run",
+   1172,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1178,
+   "abs32",
+   "sec:.run",
+   1352
+  ],
+  [
+   ".run",
+   1238,
+   "abs32",
+   "sec:.run",
+   1352
+  ],
+  [
+   ".run",
+   1258,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1276,
+   "abs32",
+   "sec:.run",
+   1356
+  ],
+  [
+   ".run",
+   1288,
+   "abs32",
+   "sec:.run",
+   1104
+  ],
+  [
+   ".run",
+   1294,
+   "abs32",
+   "sec:.run",
+   1352
+  ],
+  [
+   ".run",
+   1344,
+   "abs32",
+   "sec:.run",
+   1352
+  ],
+  [
+   ".run",
+   1362,
+   "abs32",
+   "sec:.run",
+   532
+  ],
+  [
+   ".run",
+   1372,
+   "abs32",
+   "sec:.run",
+   1384
+  ],
+  [
+   ".run",
+   1376,
+   "abs32",
+   "sec:.run",
+   1360
+  ],
+  [
+   ".run",
+   1380,
+   "abs32",
+   "sec:.run",
+   492
+  ],
+  [
+   ".run",
+   1420,
+   "abs32",
+   "sec:.run",
+   432
+  ],
+  [
+   ".run",
+   1454,
+   "abs32",
+   "sec:.run",
+   354
+  ],
+  [
+   ".run",
+   1492,
+   "abs32",
+   "sec:.run",
+   240
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x4000aee0",
+   "len": 6,
+   "stock_sha256": "a9cf923563c63eb3f84f7d7e7cfdf94cc7ce0dcc4b79e52cee79945983be391e",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_frame_enter",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4000d98e",
+   "len": 6,
+   "stock_sha256": "fc50dbf7d937c5b78b3d03b9524f10648b41ef48df239d9afe1d12ca81cbbb17",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_frame_leave",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4009220c",
+   "len": 6,
+   "stock_sha256": "d6c9f1f60272197a17511f496fc19dd21ddd7df5f1f1ec0cab7a16cad60b0609",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_stock_key",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40092230",
+   "len": 6,
+   "stock_sha256": "bd4b326758c0f4f943f4248ce0cf5a835d3e17ba5618afddbc500c3d3a6a3de6",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_stock_row",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400135b0",
+   "len": 8,
+   "stock_sha256": "d43e64e0210fdd98e9dd8476d7cea57c93492ec611d50eddcbf6fd90ea80cef7",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_led_level",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40013654",
+   "len": 6,
+   "stock_sha256": "7d924323d90a22f75825e09900096b9563f43d2e0a02939a8c4ba78f832f58c1",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_panel_row",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400866c4",
+   "len": 8,
+   "stock_sha256": "2701c9f06c655d1a5b7aab9961c0a3d23848764c2e559d362850d8d7831e7702",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_project_load",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "core.s": "bb764f3326d762045f8f976a4dcbe40496ca44c421ac5b3fc8c33b9396047005",
+   "gate.s": "b6672b5d512a55f1cca3e1debc0ac2af84753342488b1cb59f99758e9e9e5aef",
+   "input.s": "6dbaa342e99c2fcf992cadc5bfc23b1a128edd5e05ae594a6ce3553ac7fdf4b0"
+  }
+ },
+ "signature": null
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "key": "digitakt-mk1",
+  "name": "Digitakt mk1",
+  "releases": [
+   "1.53",
+   "1.54"
+  ],
+  "converters": [
+   {
+    "key": "taktone",
+    "name": "Taktone",
+    "oses": [
+     "1.53",
+     "1.54"
+    ],
+    "convert": "convert the .syx with Taktone (it also needs the stock Digitakt OS of the same version and the Digitone OS 1.43); send its -recovery.syx to a Digitone on stock, its other .syx to one already on Taktone",
+    "recovery": "hold FUNC while powering on the Digitone, press TRIG 4 (OS UPGRADE) and send the stock Digitone OS .syx over DIN MIDI",
+    "url": "https://water-feature.github.io/taktone/",
+    "notes": "Digitakt OS on an original Digitone"
+   }
+  ]
+ },
+ {
+  "key": "digitakt-mk2",
+  "name": "Digitakt II",
+  "releases": [
+   "1.17"
+  ],
+  "converters": []
+ },
+ {
+  "key": "digitone-mk1",
+  "name": "Digitone mk1",
+  "releases": [
+   "1.43",
+   "1.44"
+  ],
+  "converters": []
+ },
+ {
+  "key": "octatrack",
+  "name": "Octatrack",
+  "releases": [
+   "1.40C"
+  ],
+  "converters": []
+ },
+ {
+  "key": "model-cycles",
+  "name": "Model:Cycles",
+  "releases": [
+   "1.13"
+  ],
+  "converters": []
+ },
+ {
+  "key": "model-samples",
+  "name": "Model:Samples",
+  "releases": [
+   "1.13"
+  ],
+  "converters": []
+ },
+ {
+  "key": "analog-rytm-mk2",
+  "name": "Analog Rytm MKII",
+  "releases": [
+   "1.73",
+   "1.74"
+  ],
+  "converters": []
+ },
+ {
+  "key": "analog-four-mk2",
+  "name": "Analog Four MKII",
+  "releases": [
+   "1.56"
+  ],
+  "converters": []
+ },
+ {
+  "key": "digitone-mk2",
+  "name": "Digitone II",
+  "releases": [
+   "1.12"
+  ],
+  "converters": []
+ },
+ {
+  "key": "analog-rytm-mk1",
+  "name": "Analog Rytm MKI",
+  "releases": [
+   "1.74"
+  ],
+  "converters": []
+ }
+]

@@ -1,0 +1,102 @@
+{
+ "elemod": 2,
+ "id": "amp-record",
+ "version": "0.1",
+ "title": "Amp record",
+ "description": "The amp envelope's record as an event on the Analog Rytm MKII, with Modwerk's Rytm base's name, so Modwerk's improved-amp and mono-synth link on core-ar2. Each audio block stock works out every voice's amp record, a rate word and a level word, and stores it for the amp; this mod takes those four stores and calls each entry of ev_amp_record (modwerk/amp.h) once a voice first, lowest order first, so mods that rewrite or follow the record combine. With no entry a voice costs one table read and one test more than stock.",
+ "category": "Framework",
+ "author": "npp1993, repeat98, irpina",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "analog-rytm-mk2",
+  "product": "Analog Rytm MKII",
+  "os": "1.74",
+  "syx_sha256": "cb0f99d620edde994fb860c0e79cc2464e427d06882828cfdfb00fc53700e123",
+  "section3_sha256": "34cd0c4da8e4b810d1b25284475a99ea53821e2ab7d30a978bf15dc578251f3b",
+  "section3_len": 3005432
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 48,
+   "parts": [
+    [
+     "hex",
+     "41f9000000004a90670e2f09224820594e904a9166f8225f"
+    ],
+    [
+     "stock",
+     "0x40109c24",
+     18
+    ],
+    [
+     "hex",
+     "4ef940109c36"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "STORES_DONE": [
+   "abs",
+   1074830390
+  ],
+  "mw_amp_record": [
+   ".run",
+   0
+  ]
+ },
+ "exports": [
+  "mw_amp_record"
+ ],
+ "imports": [
+  "ev_amp_record"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   2,
+   "abs32",
+   "sym:ev_amp_record",
+   0
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x40109c24",
+   "len": 18,
+   "stock_sha256": "e09bfacff6d86befa58348d345369597ddb8ce5b5060d26a8ae973684d1a62fe",
+   "new": "4ef9000000004e714e714e714e714e714e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:mw_amp_record",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {
+  "ev_amp_record": {
+   "entry": 4
+  }
+ },
+ "contribute": [],
+ "copied": [],
+ "resources": {
+  "core": "0.13"
+ },
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "amp.s": "60a8aa0f1ba3607ec26fd1e27a252ae76bcf25bf6e8f5567df7276c97bbcf62e"
+  }
+ },
+ "signature": null
+}
