@@ -2158,6 +2158,20 @@
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
     },
     {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "c696e7411dfa95baa43174afddc0b2505328a7232e0ce9957ea0296150452ece",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "503f44a544b0062c752426301a5839c573bad127b455741b2fd6a69d917e044c",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
