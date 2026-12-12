@@ -2158,6 +2158,13 @@
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
     },
     {
+      "repo": "JohanStache/amp-dt", "tag": "v0.2", "file": "amp-dt-0.2-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "99863ed8a8c48413af3d0732102bf9d80c7fdb4b60a650b3a5ea5dbf929433ad",
+      "summary": "Five AMP envelope curves (STK, LIN, EXP, LOG, PNCH) and a tempo-synced hold, set per track on the AMP page with FUNC + A/B. Tracks left on STK with a free hold run the stock code unchanged.",
+      "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
