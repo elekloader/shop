@@ -2151,6 +2151,14 @@
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
     },
     {
+      "repo": "ClaidArremer/digitakt-glide", "commit": "b572e90eacef7d379b7d5a90ecc3bbeabfaf1b7d",
+      "path": "elemods/glide-dt-0.4-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "e8467c479e82f3db0f3f3112b738adec5e0263b24ec3ac2b17b07d8574a739e6",
+      "summary": "Digitone-style portamento (PORT) and legato (LEG) on every audio track, on the TRIG page's two blank knobs, p-lockable.",
+      "on_unit": "On a Digitakt mk1, OS 1.54, including SLICE tracks."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
