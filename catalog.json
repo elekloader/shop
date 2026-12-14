@@ -1939,6 +1939,14 @@
       "thumb": null
     },
     {
+      "repo": "ClaidArremer/digitone-pump", "commit": "f1dcaca08c78f20bd3276ca0246211b6758a5623",
+      "path": "elemods/pump-2.12-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "4.0",
+      "sha256": "26f20c282e3528dae0093e8c8d5f2cf8e32f92d1c7d1ca1cabfa7eb42e6a620a",
+      "summary": "An SP-303 Vinyl Sim-style levelling compressor on everything the Digitone plays, on its own master page.",
+      "on_unit": "On a Digitone mk1, OS 1.44."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
