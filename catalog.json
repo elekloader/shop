@@ -2151,6 +2151,22 @@
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
     },
     {
+      "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
+      "path": "elemods/digiseq-dt-0.13-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "7fc25d97ce0727571208eba7e409f882fd9c2753d29292ac1ef78c415b28a517",
+      "summary": "Sequencer types per track (SNAKE, 185, ARP, EUCLID, TURING, GRIDS, SHADE) that play in place of the track's own trigs, on audio and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitakt mk1, OS 1.54."
+    },
+    {
+      "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
+      "path": "elemods/seq-events-dt-0.2-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "7ca58495ad49636980f1d150ca668f9e50d710ddc3bf0c0b193c02863804f3f4",
+      "summary": "Sequencer types per track (SNAKE, 185, ARP, EUCLID, TURING, GRIDS, SHADE) that play in place of the track's own trigs, on audio and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitakt mk1, OS 1.54."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
