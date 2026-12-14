@@ -1939,6 +1939,22 @@
       "thumb": null
     },
     {
+      "repo": "ClaidArremer/digitone-digiseq", "commit": "bb929600199dbac9a1aeb8786d4d7fe7b26829bf",
+      "path": "elemods/digiseq-0.2-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "3.3",
+      "sha256": "c01c88a08f2e17657856a2eeb18ce150890267560fd703f5d8a1cd6ffe05e263",
+      "summary": "Sequencer types per track (SNAKE, 185) that play in place of the track's own trigs, on the synth and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitone mk1, OS 1.44."
+    },
+    {
+      "repo": "ClaidArremer/digitone-digiseq", "commit": "bb929600199dbac9a1aeb8786d4d7fe7b26829bf",
+      "path": "elemods/seq-events-0.2-os1.44.elemod",
+      "device": "digitone-mk1",
+      "sha256": "9e027749524e3e68e67662c66d46a77082c7822db80c9994bd01c58d84c192dc",
+      "summary": "Sequencer types per track (SNAKE, 185) that play in place of the track's own trigs, on the synth and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitone mk1, OS 1.44."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
