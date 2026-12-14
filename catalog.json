@@ -2151,6 +2151,14 @@
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
     },
     {
+      "repo": "JohanStache/verbplus-dt", "commit": "f567f0a7e73ad7d48bbd0e4688c391adc053c807",
+      "path": "elemods/verbplus-dt-0.9.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.3",
+      "sha256": "aed4ec2147c1e6fc34b7bd4749df02e3e7ef56e155f7d8486c1f6b1e69cfcb63",
+      "summary": "The Digitakt's own reverb opened up: a second page with SIZE, DIFF, TAIL, WIDTH, tempo-locked PUMP and LOFI, 19 presets (AMBIENT to INF) that also set page 1, FREEZE, and tempo-synced pre-delay. At its defaults it is the stock reverb.",
+      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54) up to this version, 0.9: the second page, the PRE sync switch, PUMP and the 19 presets (loading when H rests). The CPU figures in the README are digiemu emulator estimates."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
