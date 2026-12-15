@@ -1939,6 +1939,14 @@
       "thumb": null
     },
     {
+      "repo": "ClaidArremer/digitone-pump", "commit": "f1dcaca08c78f20bd3276ca0246211b6758a5623",
+      "path": "elemods/pump-2.12-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "4.0",
+      "sha256": "26f20c282e3528dae0093e8c8d5f2cf8e32f92d1c7d1ca1cabfa7eb42e6a620a",
+      "summary": "An SP-303 Vinyl Sim-style levelling compressor on everything the Digitone plays, on its own master page.",
+      "on_unit": "On a Digitone mk1, OS 1.44."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
@@ -2149,6 +2157,27 @@
       "sha256": "a35863b46e07b3cc28107bacf61efef0a597a76741d72f85e1b30ffdafae9bbf",
       "summary": "Lightweight sample manipulation engine with 30 creative playback modes for Digitakt MK1.",
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
+    },
+    {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "c696e7411dfa95baa43174afddc0b2505328a7232e0ce9957ea0296150452ece",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "503f44a544b0062c752426301a5839c573bad127b455741b2fd6a69d917e044c",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
+      "repo": "JohanStache/amp-dt", "tag": "v0.2", "file": "amp-dt-0.2-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "99863ed8a8c48413af3d0732102bf9d80c7fdb4b60a650b3a5ea5dbf929433ad",
+      "summary": "Five AMP envelope curves (STK, LIN, EXP, LOG, PNCH) and a tempo-synced hold, set per track on the AMP page with FUNC + A/B. Tracks left on STK with a free hold run the stock code unchanged.",
+      "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
     },
     {
       "repo": "JohanStache/verbplus-dt", "commit": "f567f0a7e73ad7d48bbd0e4688c391adc053c807",
