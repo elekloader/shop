@@ -2244,6 +2244,14 @@
       "on_unit": "On a Digitakt mk1, OS 1.54, including SLICE tracks."
     },
     {
+      "repo": "ClaidArremer/digitakt-pump", "commit": "d413873ba34b77edbaf82998dd5c7b272448aac3",
+      "path": "elemods/pump-dt-1.4-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "ea512b145897219a9509e147c961ac5e1b779c1f1c61d0f0b05a6a0fcab07d42",
+      "summary": "An SP-303 Vinyl Sim-style levelling compressor on everything the Digitakt plays, in place of the stock compressor. GESTALT includes it, with RADS in front.",
+      "on_unit": "On a Digitakt mk1, OS 1.54."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
