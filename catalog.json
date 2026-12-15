@@ -1963,6 +1963,14 @@
       "on_unit": "Runs on Robbie's Digitone mk1, OS 1.44."
     },
     {
+      "repo": "ClaidArremer/digitone-directjump", "commit": "04c9d9938f0c89c252336e31703171d47f81cc23",
+      "path": "elemods/directjump-1.5-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "3.3",
+      "sha256": "d58e9c33d9a52d28b8e8cc17b1aad7d91da45e63513da007e2e164d3b01c230e",
+      "summary": "Pick a pattern while playing and it takes over on the next step (legato), or starts on the next bar; tap the playing pattern to relaunch it on the beat.",
+      "on_unit": "On a Digitone mk1, OS 1.44: jumps, bar starts and relaunches all stay in time."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
@@ -2242,6 +2250,14 @@
       "sha256": "e8467c479e82f3db0f3f3112b738adec5e0263b24ec3ac2b17b07d8574a739e6",
       "summary": "Digitone-style portamento (PORT) and legato (LEG) on every audio track, on the TRIG page's two blank knobs, p-lockable.",
       "on_unit": "On a Digitakt mk1, OS 1.54, including SLICE tracks."
+    },
+    {
+      "repo": "ClaidArremer/digitakt-mashup", "commit": "9aa9ce8bb2e8a417b58c59407fcb891750205ff4",
+      "path": "elemods/mashup-dt-0.8-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "da12279fc722b264464345271a08f2ce3fcaebed5f6c71dcfa8839adec4b2cfb",
+      "summary": "Performance repeats from an always-on buffer of the master mix: repeats, scrambles, half time, pitch steps, rolls and spin-backs, all in time, with the pattern carrying on underneath.",
+      "on_unit": "Runs on Robbie's Digitakt mk1, OS 1.54."
     },
     {
       "repo": "ClaidArremer/digitakt-pump", "commit": "d413873ba34b77edbaf82998dd5c7b272448aac3",
