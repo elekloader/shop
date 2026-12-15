@@ -1939,6 +1939,14 @@
       "thumb": null
     },
     {
+      "repo": "ClaidArremer/digitone-pump", "commit": "f1dcaca08c78f20bd3276ca0246211b6758a5623",
+      "path": "elemods/pump-2.12-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "4.0",
+      "sha256": "26f20c282e3528dae0093e8c8d5f2cf8e32f92d1c7d1ca1cabfa7eb42e6a620a",
+      "summary": "An SP-303 Vinyl Sim-style levelling compressor on everything the Digitone plays, on its own master page.",
+      "on_unit": "On a Digitone mk1, OS 1.44."
+    },
+    {
       "repo": "ClaidArremer/digitone-digiseq", "commit": "bb929600199dbac9a1aeb8786d4d7fe7b26829bf",
       "path": "elemods/digiseq-0.2-os1.44.elemod",
       "device": "digitone-mk1", "needs_core": "3.3",
@@ -2165,6 +2173,59 @@
       "sha256": "a35863b46e07b3cc28107bacf61efef0a597a76741d72f85e1b30ffdafae9bbf",
       "summary": "Lightweight sample manipulation engine with 30 creative playback modes for Digitakt MK1.",
       "on_unit": "Host regression tests, sanitizer tests, ColdFire compilation and Elekloader static lint passed. Physical hardware and TELOS runtime validation are not yet confirmed."
+    },
+    {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "c696e7411dfa95baa43174afddc0b2505328a7232e0ce9957ea0296150452ece",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
+      "repo": "JohanStache/lyra-dt", "tag": "v0.5", "file": "lyra-dt-0.5.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "503f44a544b0062c752426301a5839c573bad127b455741b2fd6a69d917e044c",
+      "summary": "A drone machine after SOMA's LYRA-4/8: four cross-modulated oscillators in two pairs, a HYPER LFO (two LFOs by logic, sample & hold or a chaotic map) and its own delay network that feeds back into the oscillators. Needs machine-pages.",
+      "on_unit": "0.4 ran on a Digitakt mk1 with OS 1.54 and sounds right. 0.5 gives the same output as 0.4, checked bit for bit, but hasn't been on a unit yet. On OS 1.53 it has only run in the digiemu emulator, not on a unit."
+    },
+    {
+      "repo": "JohanStache/amp-dt", "tag": "v0.2", "file": "amp-dt-0.2-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.1",
+      "sha256": "99863ed8a8c48413af3d0732102bf9d80c7fdb4b60a650b3a5ea5dbf929433ad",
+      "summary": "Five AMP envelope curves (STK, LIN, EXP, LOG, PNCH) and a tempo-synced hold, set per track on the AMP page with FUNC + A/B. Tracks left on STK with a free hold run the stock code unchanged.",
+      "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
+    },
+    {
+      "repo": "JohanStache/verbplus-dt", "commit": "f567f0a7e73ad7d48bbd0e4688c391adc053c807",
+      "path": "elemods/verbplus-dt-0.9.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.3",
+      "sha256": "aed4ec2147c1e6fc34b7bd4749df02e3e7ef56e155f7d8486c1f6b1e69cfcb63",
+      "summary": "The Digitakt's own reverb opened up: a second page with SIZE, DIFF, TAIL, WIDTH, tempo-locked PUMP and LOFI, 19 presets (AMBIENT to INF) that also set page 1, FREEZE, and tempo-synced pre-delay. At its defaults it is the stock reverb.",
+      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54) up to this version, 0.9: the second page, the PRE sync switch, PUMP and the 19 presets (loading when H rests). The CPU figures in the README are digiemu emulator estimates."
+    },
+    {
+      "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
+      "path": "elemods/digiseq-dt-0.13-os1.54.elemod",
+      "device": "digitakt-mk1", "needs_core": "3.0",
+      "sha256": "7fc25d97ce0727571208eba7e409f882fd9c2753d29292ac1ef78c415b28a517",
+      "summary": "Sequencer types per track (SNAKE, 185, ARP, EUCLID, TURING, GRIDS, SHADE) that play in place of the track's own trigs, on audio and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitakt mk1, OS 1.54."
+    },
+    {
+      "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
+      "path": "elemods/seq-events-dt-0.2-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "7ca58495ad49636980f1d150ca668f9e50d710ddc3bf0c0b193c02863804f3f4",
+      "summary": "Sequencer types per track (SNAKE, 185, ARP, EUCLID, TURING, GRIDS, SHADE) that play in place of the track's own trigs, on audio and MIDI tracks.",
+      "on_unit": "Runs on Robbie's Digitakt mk1, OS 1.54."
+    },
+    {
+      "repo": "ClaidArremer/digitakt-directjump", "commit": "84f37944221efd8763e20b6b4a72315c77bcf218",
+      "path": "elemods/directjump-dt-1.0-os1.54.elemod",
+      "device": "digitakt-mk1",
+      "sha256": "ecef1495df70283705995827b3c0418bc4db5b99524be89385d344a7783a8372",
+      "summary": "Pick a pattern while playing and it takes over on the next step (legato), or starts on the next bar; tap the playing pattern to relaunch it on the beat.",
+      "on_unit": "On a Digitakt mk1, OS 1.54: jumps, bar starts and relaunches all stay in time."
     },
     {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
