@@ -1963,6 +1963,14 @@
       "on_unit": "Runs on Robbie's Digitone mk1, OS 1.44."
     },
     {
+      "repo": "ClaidArremer/digitone-directjump", "commit": "04c9d9938f0c89c252336e31703171d47f81cc23",
+      "path": "elemods/directjump-1.5-os1.44.elemod",
+      "device": "digitone-mk1", "needs_core": "3.3",
+      "sha256": "d58e9c33d9a52d28b8e8cc17b1aad7d91da45e63513da007e2e164d3b01c230e",
+      "summary": "Pick a pattern while playing and it takes over on the next step (legato), or starts on the next bar; tap the playing pattern to relaunch it on the beat.",
+      "on_unit": "On a Digitone mk1, OS 1.44: jumps, bar starts and relaunches all stay in time."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/light-taps/light-taps-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
