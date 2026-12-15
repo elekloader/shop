@@ -63,3 +63,27 @@ and `elekloader/elekloader#N` in the older messages are that repository's pull r
 
 The list is part of elekloader and under the same licence, GPL-2.0-or-later. The mods it lists are their authors',
 under their own licences.
+
+## Taktone Core updates
+
+The Taktone maintainer supplies versioned snapshots by pull request. There
+is no scheduled update or deployment dependency on the Taktone repository.
+The Shop and standalone builder both use the files under `site/taktone/`.
+
+1. From a clean Taktone checkout, run
+   `python3 tools/build_website.py --snapshot --out /path/to/shop/site/taktone`.
+2. Review the source diff between the old and new commits in `snapshot.json`.
+   Rebuild locally at the proposed revision to confirm the SHA-256 of
+   `core.zip`. The ZIP contains source code, patch data and upstream notices.
+   The container and codec code comes from Elekloader and Digikit, and
+   the instruction decoder from DigiEmu. See the
+   [Taktone credits](https://github.com/water-feature/taktone#acknowledgements).
+3. Run `python3 /path/to/elekloader/packaging/taktone.py site` and
+   `node --test tests/taktone.mjs` from the Shop checkout with Node 24.
+   If memory requirements change, review the matching engine profiles first.
+4. Submit both files together. Describe hardware testing and any limitations.
+   Revert both files together to roll back.
+
+For initial rollout, publish the Taktone snapshot source, merge the supporting
+Elekloader changes and set `elekloader.ref` to the merged engine commit before
+merging the Shop PR. Older engines retain the standalone converter link.

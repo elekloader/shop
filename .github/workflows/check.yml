@@ -37,3 +37,31 @@ jobs:
         run: python el/tests/test_units.py
       - name: The platforms (platforms.json), and this list's items against them
         run: python .github/platforms_check.py platforms.json catalog.json
+  taktone:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the reviewed engine revision
+        run: |
+          ref=$(cat elekloader.ref)
+          [[ "$ref" =~ ^[a-zA-Z0-9._/-]+$ ]]
+          echo "EL_REF=$ref" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          repository: elekloader/elekloader
+          ref: ${{ env.EL_REF }}
+          path: el
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: python el/packaging/taktone.py site
+      - run: node --check site/app.js && node --test tests/taktone.mjs

@@ -521,6 +521,7 @@ td.empty { color: var(--muted); padding: 18px 8px; cursor: default; }
 .pill.ok { background: rgba(69, 183, 135, 0.14); color: var(--ok); }
 .pill.bad, .pill.err { background: rgba(255, 92, 92, 0.15); color: var(--bad); }
 .pill.warn { background: rgba(255, 140, 50, 0.15); color: var(--warn); }
+.pill.badge { margin-left: 6px; font-weight: 600; }
 td.state { white-space: nowrap; }
 button.add-need { margin-left: 6px; width: 20px; height: 20px; padding: 0; border-radius: 999px; vertical-align: middle;
   border: 1px solid var(--warn); background: none; color: var(--warn); font-size: 14px; font-weight: 700; line-height: 1;
@@ -901,3 +902,11 @@ html[data-page="builder"] .shop-only { display: none !important; }
   .brand-text { display: none; }
   .nav-link { padding: 0 7px; font-size: 13.5px; }
 }
+
+.tt-input { border-top: 1px solid var(--line-2); margin-top: 12px; padding-top: 12px; }
+.tt-input input { max-width: 100%; margin: 8px 0; }
+.tt-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 12px 0; }
+.tt-tabs .btn { flex: 1; white-space: normal; }
+.tt-tabs [aria-pressed=true] { background: var(--raised); color: var(--accent); }
+.tt-steps > p, .tt-steps .recovery { margin-bottom: 12px; }
+.downloads a[hidden] { display: none; }
