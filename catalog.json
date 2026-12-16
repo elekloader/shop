@@ -2267,6 +2267,13 @@
       "on_unit": "On a Digitakt mk1, OS 1.54."
     },
     {
+      "repo": "JohanStache/delayplus-dt", "tag": "v0.23", "file": "delayplus-dt-0.23.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.3",
+      "sha256": "f666574c820404ade7fdd60c32f8565724796c25208a9ef0f08c3cb08ad54085",
+      "summary": "The Digitakt's own delay opened up: RESO, LOOP, PUMP, DIFF, LOFI, AGE, a LIM ceiling, presets, FREEZE, tape-motor TIME with a note grid, and track 15 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock delay.",
+      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/silent-pad-trig/silent-pad-trig-0.9.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
