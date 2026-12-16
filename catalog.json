@@ -2204,12 +2204,11 @@
       "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
     },
     {
-      "repo": "JohanStache/verbplus-dt", "commit": "f567f0a7e73ad7d48bbd0e4688c391adc053c807",
-      "path": "elemods/verbplus-dt-0.9.elemod",
+      "repo": "JohanStache/verbplus-dt", "tag": "v0.26", "file": "verbplus-dt-0.26.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "aed4ec2147c1e6fc34b7bd4749df02e3e7ef56e155f7d8486c1f6b1e69cfcb63",
-      "summary": "The Digitakt's own reverb opened up: a second page with SIZE, DIFF, TAIL, WIDTH, tempo-locked PUMP and LOFI, 19 presets (AMBIENT to INF) that also set page 1, FREEZE, and tempo-synced pre-delay. At its defaults it is the stock reverb.",
-      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54) up to this version, 0.9: the second page, the PRE sync switch, PUMP and the 19 presets (loading when H rests). The CPU figures in the README are digiemu emulator estimates."
+      "sha256": "3c8bc9f27b5951bfac4cbcb01212102f2ab7c328cb7d848b4881d3c0385b52d2",
+      "summary": "The Digitakt's own reverb opened up: a second page (SIZE, DIFF, TAIL, WIDTH, PUMP, LOFI, presets), FREEZE, synced PRE, and track 16 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock reverb.",
+      "on_unit": "Earlier versions flashed and played on a Digitakt MK1 (OS 1.54). The new parts of this version (track 16's MIDI pages, THROW, the LFO) are tested in the digiemu emulator so far."
     },
     {
       "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
