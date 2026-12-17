@@ -2169,7 +2169,7 @@
       "thumb": null
     },
     {
-      "repo": "sumuglitch/digitakt_mk1_mods", "tag": "v1.5.0", "file": "digitakt-qol-1.5.0.elemod",
+      "repo": "sumuglitch/digitakt-mk1-qol", "tag": "v1.5.0", "file": "digitakt-qol-1.5.0.elemod",
       "device": "digitakt-mk1", "needs_core": "4.5",
       "sha256": "bc84b9a7d9be292eb6d36bffd7b99f2555e000470c68c4dcb0ddeec6f3cc0245",
       "summary": "Native trig LED feedback for Digitakt MK1 with stock red ordinary trigs and distinct colors for P-locks, microtiming, and conditions/probability.",
