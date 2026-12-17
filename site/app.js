@@ -1654,6 +1654,8 @@ function card(en) {
         !en.available && en.shop ? el('p', { class: 'note' }, unpublished(en.shop[0])) : ''),
       el('div', { class: 'card-foot' },
         el('span', {}, en.available && sites != null ? `${sites} patch sites` : ''),
+        (b => b ? el('span', { class: 'pill badge' }, b) : '')(pick.badge || en.badge
+          || (pick.converter ? ((converters().find(x => x.key === pick.converter) || {}).name || pick.converter) + ' only' : '')),
         (p => p ? el('span', { class: 'pill ' + p.cls, title: p.title }, p.text) : '')(en.shop ? telosPill(en) : null),
         el('span', { class: 'links' },
           el('button', { type: 'button', class: 'linkish', onclick: open }, 'Details'),
