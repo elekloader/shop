@@ -2169,7 +2169,7 @@
       "thumb": null
     },
     {
-      "repo": "sumuglitch/digitakt_mk1_mods", "tag": "v1.5.0", "file": "digitakt-qol-1.5.0.elemod",
+      "repo": "sumuglitch/digitakt-mk1-qol", "tag": "v1.5.0", "file": "digitakt-qol-1.5.0.elemod",
       "device": "digitakt-mk1", "needs_core": "4.5",
       "sha256": "bc84b9a7d9be292eb6d36bffd7b99f2555e000470c68c4dcb0ddeec6f3cc0245",
       "summary": "Native trig LED feedback for Digitakt MK1 with stock red ordinary trigs and distinct colors for P-locks, microtiming, and conditions/probability.",
@@ -2204,12 +2204,11 @@
       "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
     },
     {
-      "repo": "JohanStache/verbplus-dt", "commit": "f567f0a7e73ad7d48bbd0e4688c391adc053c807",
-      "path": "elemods/verbplus-dt-0.9.elemod",
+      "repo": "JohanStache/verbplus-dt", "tag": "v0.26", "file": "verbplus-dt-0.26.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "aed4ec2147c1e6fc34b7bd4749df02e3e7ef56e155f7d8486c1f6b1e69cfcb63",
-      "summary": "The Digitakt's own reverb opened up: a second page with SIZE, DIFF, TAIL, WIDTH, tempo-locked PUMP and LOFI, 19 presets (AMBIENT to INF) that also set page 1, FREEZE, and tempo-synced pre-delay. At its defaults it is the stock reverb.",
-      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54) up to this version, 0.9: the second page, the PRE sync switch, PUMP and the 19 presets (loading when H rests). The CPU figures in the README are digiemu emulator estimates."
+      "sha256": "3c8bc9f27b5951bfac4cbcb01212102f2ab7c328cb7d848b4881d3c0385b52d2",
+      "summary": "The Digitakt's own reverb opened up: a second page (SIZE, DIFF, TAIL, WIDTH, PUMP, LOFI, presets), FREEZE, synced PRE, and track 16 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock reverb.",
+      "on_unit": "Earlier versions flashed and played on a Digitakt MK1 (OS 1.54). The new parts of this version (track 16's MIDI pages, THROW, the LFO) are tested in the digiemu emulator so far."
     },
     {
       "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
@@ -2266,6 +2265,20 @@
       "sha256": "ea512b145897219a9509e147c961ac5e1b779c1f1c61d0f0b05a6a0fcab07d42",
       "summary": "An SP-303 Vinyl Sim-style levelling compressor on everything the Digitakt plays, in place of the stock compressor. GESTALT includes it, with RADS in front.",
       "on_unit": "On a Digitakt mk1, OS 1.54."
+    },
+    {
+      "repo": "JohanStache/delayplus-dt", "tag": "v0.23", "file": "delayplus-dt-0.23.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.3",
+      "sha256": "f666574c820404ade7fdd60c32f8565724796c25208a9ef0f08c3cb08ad54085",
+      "summary": "The Digitakt's own delay opened up: RESO, LOOP, PUMP, DIFF, LOFI, AGE, a LIM ceiling, presets, FREEZE, tape-motor TIME with a note grid, and track 15 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock delay.",
+      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
+    },
+    {
+      "repo": "JohanStache/muteplus-dt", "tag": "v0.4", "file": "muteplus-dt-0.4.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.3",
+      "sha256": "ed1409cddd6fe5dff954aed9dac14bebff55c277a46bf102be325b99aab051df",
+      "summary": "How each track rings out when muted, on a second TRIG page: FADE or CUT for tracks 1-8, and RING, SHORT, LAST or KILL plus THROW (input only on trigs) for DELAY+ and VERB+'s FX tracks 15 and 16. The muting itself stays the stock one.",
+      "on_unit": "Tested in the digiemu emulator: the page, its stored settings, FADE and CUT, each FX ring-out type and THROW with DELAY+ and VERB+. Not yet on a unit."
     },
     {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",

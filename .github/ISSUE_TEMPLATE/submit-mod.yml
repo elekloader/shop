@@ -60,7 +60,7 @@ body:
     id: updates
     attributes:
       label: Updates
-      description: By default the shop takes your newer releases of these mods by itself, once a day, with the same checks. You can also put `Shop auto-update: off` in a release's notes.
+      description: "By default the shop takes your newer releases of these mods by itself, once a day, with the same checks. You can also put `Shop auto-update: off` in a release's notes."
       options:
         - label: Don't update these mods automatically; I'll send each new release through this form.
   - type: checkboxes
