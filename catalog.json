@@ -2359,6 +2359,13 @@
       "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
+      "repo": "Iced-Cream/rytm2-temposlice", "tag": "v1.0", "file": "temposlice-1.0.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.34",
+      "sha256": "adb625bf0ded790ad25066289b69c721d33e871d975c35389946542bfca85856",
+      "summary": "TempoSlice for the Analog Rytm MKII (OS 1.74): TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. Hand-tested on the unit across several runs (not logged, so no dates or core versions to quote). Needs core-ar2 0.34 or later and smpl-machines 0.6 or later."
+    },
+    {
       "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-a4mk2-1.56.elemod",
       "device": "analog-four-mk2", "needs_core": "0.12",
       "sha256": "eb140113fc717ed4011e4b278a92759194e84675da4b38acb46bdb84efbd76c8",
