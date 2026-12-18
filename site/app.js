@@ -195,7 +195,7 @@ function footprint(x) {
   const f = x.footprint || (shopItem(x) || {}).footprint;
   if (f) return { id: x.id, ...f };
   return { id: x.id, format: x.format, conflicts: x.conflicts || [], names: x.names || [], exports: [],
-    tables: x.tables || [], spans: (x.sites || []).map(s => [s[0], s[0] + s[1]]),
+    tables: x.tables || [], literals: x.literals, spans: (x.sites || []).map(s => [s[0], s[0] + s[1]]),
     regions: (x.regions || []).map(g => [g[1], g[2]]) };
 }
 
@@ -208,7 +208,8 @@ function clash(a, b) {
   const both = (p, q) => p.find(x => q.includes(x));
   if (a.format !== b.format) return 'a whole build combines with no separate mod';
   if (a.conflicts.includes(b.id) || b.conflicts.includes(a.id)) return 'one names the other as incompatible';
-  if (meets(a.spans, b.spans)) return 'both patch the same place in the firmware';
+  if (a.spans.some(([lo, hi]) => b.spans.some(([l, h]) => lo < h && l < hi
+    && !(lo === l && hi === h && a.literals?.[lo] && a.literals[lo] === b.literals?.[l])))) return 'both patch the same place in the firmware';
   let x;
   if ((x = both(a.names, b.names))) return `both claim ${x}`;
   if ((x = both(a.exports, b.exports))) return `both export ${x}`;
@@ -539,7 +540,7 @@ const deviceName = key => (pickable().find(d => d.key === key) || {}).name || ke
 
 // A device's converters (the engine's Device.converters: Taktone, which puts a Digitakt mk1 build on an original
 // Digitone). A build for one is its device's own, from the same stock file and mods, linked clear of what the
-// converter changes and of the RAM it takes; the user converts the result with it. The profile says which
+// converter changes and of the RAM it takes; a bundled converter can finish the build here. The profile says which
 // (its `converter`): that unit is another one. An engine that knows no converters lists none, and the page offers none.
 function converters() {
   const list = st.info ? st.info.devices : shop.devices;
@@ -555,13 +556,14 @@ const convKey = () => (conv() || {}).key || null;
 // what the check was made for: the ticked mods, and the converter
 const checkKey = () => [...st.enabled].sort().join('\n') + (convKey() ? '\n> ' + convKey() : '');
 
-function setConverter(key) {
+async function setConverter(key) {
   const p = cur();
   if (!p || (p.converter || null) === (key || null)) return;
   if (key) p.converter = key; else delete p.converter;
   saveSettings();
   $('step-result').hidden = true;      // the last build was for the other unit
   renderStock();
+  if (st.ready) await refresh();
   renderLibrary();
   renderProfiles();
   renderTelosGuide();
@@ -1653,6 +1655,8 @@ function card(en) {
         !en.available && en.shop ? el('p', { class: 'note' }, unpublished(en.shop[0])) : ''),
       el('div', { class: 'card-foot' },
         el('span', {}, en.available && sites != null ? `${sites} patch sites` : ''),
+        (b => b ? el('span', { class: 'pill badge' }, b) : '')(pick.badge || en.badge
+          || (pick.converter ? ((converters().find(x => x.key === pick.converter) || {}).name || pick.converter) + ' only' : '')),
         (p => p ? el('span', { class: 'pill ' + p.cls, title: p.title }, p.text) : '')(en.shop ? telosPill(en) : null),
         el('span', { class: 'links' },
           el('button', { type: 'button', class: 'linkish', onclick: open }, 'Details'),
@@ -2037,7 +2041,7 @@ function renderTelosGuide() {
     } else if (inBuild) {
       done = true;
       text.push(el('strong', {}, `✓ ${telosName(item)} is in your build`), ` for OS ${item.os}${forTk}, with its core. `,
-        tk ? `Build it, download the .syx, convert it with ${tk.name}, then flash that (step 2).`
+        tk?.key === 'taktone' && corePin() ? 'Add stock Digitone OS 1.43 in Build firmware, then follow the Taktone instructions.' : tk ? `Build it, download the .syx, convert it with ${tk.name}, then flash that (step 2).`
           : 'Build it, download the .syx, then flash it (step 2).');
       act.push(el('a', { class: 'btn primary', href: '#build' }, 'Build your firmware →'));
     } else {
@@ -2071,6 +2075,9 @@ function renderTelosGuide() {
     ` The .syx you built is not for the unit yet: ${tk.convert || 'convert it with ' + tk.name}. `,
     tk.url ? el('a', { href: tk.url, rel: 'noreferrer', target: '_blank' }, `${tk.name}'s converter`) : '',
     tk.url ? ' runs in your browser and says whether it takes the build.' : ''] : []));
+  if (tk?.key === 'taktone' && corePin()) {
+    $('tg-conv').textContent = 'Taktone converts locally. Use -install.syx from stock Digitone or the startup menu, and -update.syx from running Taktone. Follow the first-boot steps in Build firmware.';
+  }
   $('tg-stock-back').hidden = !!tk;
   $('tg-conv-back').hidden = !tk;
   $('tg-conv-back').textContent = tk ? `Back to stock on ${tk.name} is not the stock ${tk.baseName} file`
@@ -2355,7 +2362,7 @@ async function freshTicks(withMods) {
   let on = core ? [core.path] : [];
   if (withMods) {
     for (const d of fits.filter(x => !x.builtin && x.format === 2 && x.id !== 'core' && !olderVersion(x))) {
-      on = await engine.call('tick', { enabled: on, path: d.path });
+      on = await engine.call('tick', { enabled: on, path: d.path, converter: convKey() });
     }
   }
   return new Set(on);
@@ -2509,7 +2516,7 @@ async function addMod(name, data, tickIt = true, sha256 = null) {
   st.modFiles.set(r.mod.file, data);
   if (S.remember) Files.put('mod:' + r.mod.file, { name: r.mod.file, data }).catch(() => {});
   if (tickIt && dev() && r.mod.fits) {
-    st.enabled = new Set(await engine.call('tick', { enabled: [...st.enabled], path: r.mod.path }));
+    st.enabled = new Set(await engine.call('tick', { enabled: [...st.enabled], path: r.mod.path, converter: convKey() }));
   } else if (tickIt) {
     st.wanted.add(r.mod.file);                    // for the stock file it fits, when that comes
   }
@@ -2556,7 +2563,7 @@ async function tickWithCore(p) {
   // the engine's tick swaps the core too (with_core): for a file whose own resources.core asks for a newer one, for
   // mods whose RAM is more than the core's area holds (core-dn1 4.0 has 1.25 MB, 3.2 128 KB), and for a mod that
   // patches a place the core does
-  st.enabled = new Set(await engine.call('tick', { enabled: [...st.enabled], path: p }));
+  st.enabled = new Set(await engine.call('tick', { enabled: [...st.enabled], path: p, converter: convKey() }));
   settleRequired();
   settleCore();
 }
@@ -2608,7 +2615,7 @@ async function toggle(p) {
 
 async function refresh() {
   if (!st.ready) return;
-  st.mods = await engine.call('mods');
+  st.mods = await engine.call('mods', { converter: convKey() });
   const have = new Set(st.mods.map(d => d.path));
   st.enabled = new Set([...st.enabled].filter(p => have.has(p)));
   renderMods();
@@ -2653,7 +2660,148 @@ async function versionChanged() {
   renderBuildButton();
 }
 
+// Taktone Core runs in its own disposable worker. Only the verified pair reaches the download list.
+const corePin = () => st.build?.taktone;
+const integrated = () => convKey() === 'taktone' && !!corePin();
+let digitone = null, inputRevision = 0, digitoneMessage = '';
+async function ttHash(data) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)),
+    b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function digitonePicker() {
+  const dn = corePin().digitone;
+  return el('div', { class: 'tt-input' },
+    el('strong', {}, 'Choose factory Digitone OS ' + dn.version),
+    el('p', { class: 'muted' }, 'Your Digitakt file is ready. Add the original Digitone .syx from Elektron. Both files stay in this tab. Taktone reserves memory, so fewer mods may fit.'),
+    el('input', { id: 'tt-stock', type: 'file', accept: '.syx', disabled: st.busy,
+      'aria-label': 'Factory Digitone OS ' + dn.version, onchange: async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const current = ++inputRevision;
+        digitone = null;
+        $('step-result').hidden = true;
+        digitoneMessage = 'Checking Digitone OS…';
+        $('tt-state').textContent = digitoneMessage;
+        renderBuildButton();
+        try {
+          const data = await file.arrayBuffer();
+          if (await ttHash(data) !== dn.sha256) throw new Error('Choose the unmodified Digitone OS ' + dn.version + ' .syx file.');
+          if (current !== inputRevision) return;
+          digitone = data;
+          digitoneMessage = '✓ Digitone OS ' + dn.version + ' verified · ' + file.name;
+        } catch (err) {
+          if (current !== inputRevision) return;
+          digitoneMessage = err.message;
+        }
+        renderStock();
+        renderBuildButton();
+      } }),
+    el('p', { id: 'tt-state', role: 'status', class: digitone ? 'ok' : 'muted' }, digitoneMessage));
+}
+
+async function convertTaktone(r, dn, pin, progress) {
+  const inputs = r.files.filter(f => /\.syx$/i.test(f.name));
+  if (r.converter?.key !== 'taktone' || inputs.length !== 1 || !dn || !r.reference ||
+      await ttHash(r.reference) !== pin.digitakt[r.os] || await ttHash(dn) !== pin.digitone.sha256 ||
+      await ttHash(inputs[0].data) !== r.sha256) throw new Error('Taktone input verification failed.');
+  const worker = new Worker(site('./worker.js'), { type: 'module' });
+  let result;
+  try {
+    result = await new Promise((resolve, reject) => {
+      worker.onerror = () => reject(new Error('Could not load Taktone Core. Reload and try again.'));
+      worker.onmessageerror = () => reject(new Error('Cannot read the Taktone result.'));
+      worker.onmessage = ({ data }) => {
+        if (data.progress !== undefined) progress(data.progress);
+        else if (data.error) reject(new Error(data.error));
+        else resolve(data);
+      };
+      worker.postMessage({ cmd: 'taktone', sha256: pin.sha256, input: inputs[0].data, name: inputs[0].name, reference: r.reference, digitone: dn });
+    });
+  } finally { worker.terminate(); }
+  const files = result.outputs;
+  if (files?.length !== 2 || !['install', 'update'].every(role =>
+    files.some(f => f.name.endsWith('-' + role + '.syx') && f.name === result.report?.output_files?.[role]))) {
+    throw new Error('Missing verified Taktone install or update file.');
+  }
+  for (const f of files) {
+    const size = result.report.container_checks?.[f.name]?.container_len;
+    if (!Number.isSafeInteger(size) || size <= 0 || size + 8 > pin.updateMax) {
+      throw new Error('Final Taktone update size is missing or exceeds 2 MiB. Remove mods and rebuild.');
+    }
+    if (!f.bytes || f.data.byteLength !== f.bytes || await ttHash(f.data) !== f.sha256) {
+      throw new Error('Taktone output verification failed.');
+    }
+  }
+  const data = new TextEncoder().encode(JSON.stringify({ revision: pin.revision, intermediate: r.sha256,
+    conversion: result.report }, null, 2));
+  r.files = [...files, ...r.files.filter(f => f.name.endsWith('.json')),
+    { name: 'taktone-report.json', data, bytes: data.byteLength, sha256: await ttHash(data) }];
+  r.taktone = pin;
+  delete r.reference;
+}
+
+function usbRestore() {
+  const status = el('p', { role: 'status' });
+  const backup = el('input', { type: 'checkbox' });
+  const button = el('button', { type: 'button', class: 'btn', disabled: true }, 'Build USB restore file');
+  backup.addEventListener('change', () => { button.disabled = !backup.checked; });
+  button.addEventListener('click', async () => {
+    backup.disabled = button.disabled = true;
+    status.textContent = 'Building the stock Digitone USB restore file…';
+    try {
+      const { files: [file] } = await engine.call('takt_restore', {}, digitone);
+      if (file.data.byteLength !== file.bytes || await ttHash(file.data) !== file.sha256) {
+        throw new Error('Restore file verification failed');
+      }
+      const url = URL.createObjectURL(new Blob([file.data], { type: 'application/octet-stream' }));
+      st.urls.push(url);
+      status.replaceChildren(el('a', { href: url, download: file.name }, 'Download USB restore file'));
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      backup.disabled = false;
+      button.disabled = !backup.checked;
+    }
+  });
+  return [
+    el('h3', {}, 'Return to stock over USB'),
+    el('p', {}, 'Use this on an original Digitone while Taktone is running. Send the generated file with Elektron Transfer over USB and let the instrument restart. Never send it to a Digitakt.'),
+    el('label', { class: 'ack' }, backup, 'I’ve backed up my data and confirmed this is a Digitone running Taktone'),
+    button, status,
+    el('h3', {}, 'Recover through the startup menu'),
+  ];
+}
+
+function taktGuide(ack, links) {
+  const tabs = el('div', { class: 'tt-tabs', role: 'group', 'aria-label': 'Installation method' });
+  const steps = el('div', { class: 'tt-steps' });
+  const modes = ['First installation', 'Update Taktone', 'Recovery'];
+  const format = () => el('div', { class: 'recovery' },
+    el('h3', {}, 'First Taktone installation · Format the +Drive'),
+    el('p', { class: 'warn' }, 'Formatting erases projects, sounds and samples. Back up before flashing.'),
+    el('p', {}, 'On first boot after a fresh Taktone installation, open SETTINGS → SYSTEM → FORMAT +DRIVE. Select both PROJECTS+SOUNDS and SAMPLES, choose ERASE SELECTED DATA, and wait for formatting to finish.'),
+    el('p', {}, 'If this +Drive was already used with Taktone and you’re reinstalling, check that your samples still play and that you can save a test recording before formatting.'));
+  function choose(i) {
+    [...tabs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    for (const a of links.querySelectorAll('a.main')) a.hidden = !a.download.endsWith(i === 1 ? '-update.syx' : '-install.syx');
+    ack.checked = false;
+    ack.dispatchEvent(new Event('change'));
+    if (i === 0) steps.replaceChildren(el('p', {}, 'Start normally on stock Digitone OS 1.30 or later. Connect over USB and send the -install.syx file with Elektron Transfer. Follow the prompts and let the instrument restart.'), format());
+    if (i === 1) steps.replaceChildren(el('p', {}, 'With Taktone running, use Elektron Transfer over USB to send -update.syx. Let the instrument restart. No +Drive format is needed.'));
+    if (i === 2) steps.replaceChildren(...usbRestore(), el('p', {}, 'Hold FUNC at power-on and press TRIG 4 for OS UPGRADE. Connect your interface’s MIDI OUT to Digitone MIDI IN. USB on the instrument cannot receive startup updates.'),
+      el('p', {}, 'In Transfer, open SYSEX TRANSFER → OS upgrade via device startup menu. Select your interface. Through this startup receiver, send -install.syx to install Taktone or the original Digitone OS to restore stock. For USB restore from running Taktone, use the generated USB restore file above. Wait for the upgrade to finish.'));
+  }
+  modes.forEach((label, i) => tabs.append(el('button', { type: 'button', class: 'btn', onclick: () => choose(i) }, label)));
+  choose(0);
+  return el('div', {}, tabs, steps,
+    el('label', { class: 'ack' }, ack, ' I’ve backed up my data and reviewed the Recovery tab.'));
+}
+
 async function build() {
+  const pin = integrated() ? corePin() : null;
+  if (pin && !digitone) return;
+  const dn = digitone;
   const paths = [...st.enabled].sort();
   st.busy = true;
   for (const u of st.urls) URL.revokeObjectURL(u);
@@ -2696,6 +2844,12 @@ async function build() {
     const r = await engine.call('build', {
       enabled: paths, version: $('version').value, name: $('out-name').value, converter: convKey(),
     }, null, onlog);
+    if (pin && r.ok) {
+      stage = 'Converting and verifying Taktone Core';
+      frac = 0.98;
+      show();
+      await convertTaktone(r, dn, pin, line => onlog(line, performance.now() - t0));
+    }
     clearInterval(timer);
     frac = 1;
     over = true;
@@ -2753,7 +2907,7 @@ function renderStock() {
     box.replaceChildren(
       el('p', { class: 'big' }, `✓ ${s.device} · OS ${s.os}`),
       el('p', { class: 'muted' }, `${s.file} · sha256 ${s.sha256}`),
-      el('p', { class: 'muted' }, s.dev.card_file
+      integrated() ? '' : el('p', { class: 'muted' }, s.dev.card_file
         ? 'You get a .syx and the card file (.bin) for this device.'
         : 'You get a .syx for this device.'),
       // a device with converters (Taktone): the unit this profile's build is for
@@ -2763,7 +2917,7 @@ function renderStock() {
         el('option', { value: '' }, `a ${s.dev.name}`),
         ...cs.map(x => el('option', { value: x.key, selected: !!c && c.key === x.key, disabled: !x.oses.includes(s.os) },
           `${x.name}${x.notes ? ': ' + x.notes : ''}${x.oses.includes(s.os) ? '' : ` (OS ${x.oses.join(' or ')})`}`)))) : '',
-      c ? el('p', { class: 'muted' }, `A build for ${c.name} keeps clear of what ${c.name} changes and of the RAM it takes, `
+      integrated() ? digitonePicker() : c ? el('p', { class: 'muted' }, `A build for ${c.name} keeps clear of what ${c.name} changes and of the RAM it takes, `
         + 'so it has less room for mods. The .syx is not for the unit yet: you convert it with ',
       c.url ? el('a', { href: c.url, rel: 'noreferrer', target: '_blank' }, c.name) : c.name, ' afterwards.') : '',
     );
@@ -2777,10 +2931,19 @@ function renderStock() {
   }
 }
 
+function modForLabel(d) {
+  if (d.converter && d.converter !== convKey() && dev()
+    && d.for_device === dev().key && d.for_label === `${dev().name} ${st.stock.os}`) {
+    const c = (dev().converters || []).find(x => x.key === d.converter);
+    return c ? c.name : d.converter;
+  }
+  return d.for_label || '?';
+}
+
 function rowStatus(d) {
   const on = st.enabled.has(d.path);
   if (d.error) return ['err', 'Invalid file'];
-  if (!d.fits && dev()) return ['off', 'For ' + (d.for_label || '?')];
+  if (!d.fits && dev()) return ['off', 'For ' + modForLabel(d)];
   if (!on) return ['off', dev() ? 'Disabled' : 'Choose your stock file'];
   const s = st.check && st.check.status && st.check.status[d.path];
   return s || ['off', 'Checking…'];
@@ -2860,7 +3023,8 @@ function renderMods() {
       },
     },
     el('td', { class: 'on' }, box),
-    el('td', {}, el('span', { class: 'title' }, d.title || d.file),
+    el('td', {}, el('span', { class: 'title' }, d.title || d.file,
+      d.badge ? el('span', { class: 'pill badge' }, d.badge) : ''),
       el('span', { class: 'file' }, d.builtin ? `${d.file} · built in`
         : shopItem(d) ? `${d.file} · from the shop` : d.file)),
     el('td', {}, d.version || ''),
@@ -2901,6 +3065,7 @@ function detailParts(d) {
     el('h3', {}, d.title || d.file),
     el('p', { class: 'muted' }, [d.id, d.version && 'version ' + d.version, d.category, d.file].filter(Boolean).join(' · ')),
     el('span', { class: 'pill ' + cls }, text.toUpperCase()),
+    d.badge ? el('span', { class: 'pill badge' }, d.badge) : '',
   ];
   if (d.error) {
     parts.push(el('p', { class: 'bad' }, d.error));
@@ -2910,7 +3075,9 @@ function detailParts(d) {
       parts.push(...sec('Whole build', el('p', { class: 'muted' },
         'This file is one complete CFW build. It cannot be combined with separate mods.')));
     }
-    parts.push(...sec('For', el('p', { class: d.fits ? '' : 'warn' }, d.for_label || '?')));
+    const convLabel = d.converter ? ((converters().find(x => x.key === d.converter) || {}).name || d.converter) : '';
+    parts.push(...sec('For', el('p', { class: d.fits ? '' : 'warn' },
+      convLabel ? `${d.for_label || '?'} (${convLabel} only)` : (d.for_label || '?'))));
     const ids = new Set([...st.enabled].map(p => (desc(p) || {}).id));
     parts.push(...sec('Requires', d.requires.length
       ? el('ul', {}, d.requires.map(r => el('li', { class: ids.has(r) ? 'ok' : 'bad' },
@@ -2979,8 +3146,9 @@ function renderBuildButton() {
   $('version-rule').textContent = d
     ? (d.exact_len ? `exactly ${d.version_len} characters` : `1 to ${d.version_len} characters`) : '';
   $('build').disabled = !(st.ready && d && st.check && st.check.ok && st.versionOk && !st.busy
-    && st.checkedFor === checkKey());
-  $('build').textContent = st.busy ? 'Building…' : 'Build firmware';
+    && (!integrated() || digitone) && st.checkedFor === checkKey());
+  $('build').textContent = st.busy ? 'Building…' : integrated() ? 'Build Taktone firmware' : 'Build firmware';
+  if ($('tt-stock')) $('tt-stock').disabled = st.busy;
   for (const id of ['version', 'out-name']) $(id).disabled = st.busy || !d;
   for (const id of ['add-mods', 'save-profile', 'profile']) $(id).disabled = st.busy;
   if ($('build-for')) $('build-for').disabled = st.busy;
@@ -3008,7 +3176,16 @@ function renderResult(r, ms) {
     return;
   }
   const d = dev();
-  const facts = [
+  const facts = r.taktone ? [
+    ['Device', 'Original Digitone · Taktone Core'],
+    ['Stock OS', 'Digitakt ' + r.os + ' · Digitone ' + r.taktone.digitone.version],
+    ['Converter', el('a', { href: 'https://github.com/water-feature/taktone/commit/' + r.taktone.revision,
+      rel: 'noreferrer', target: '_blank' }, 'Taktone Core · ' + r.taktone.revision.slice(0, 10) + ' ↗')],
+    ['Credits', el('a', { href: 'https://github.com/water-feature/taktone/blob/' + r.taktone.revision + '/README.md#acknowledgements',
+      rel: 'noreferrer', target: '_blank' }, 'Elekloader, Digikit and DigiEmu ↗')],
+    ['Mods', r.mods.join(', ')],
+    ['Built in', secs(ms) + ', in this browser'],
+  ] : [
     ['Device', `${r.device}, OS ${r.os}${r.converter ? `, for ${r.converter.name}` : ''}`],
     ['Mods', r.mods.join(', ')],
     ['OS version shown', r.version],
@@ -3040,16 +3217,16 @@ function renderResult(r, ms) {
   links.addEventListener('click', e => { if (!ack.checked) e.preventDefault(); });
   ack.addEventListener('change', gate);
   box.replaceChildren(
-    el('p', { class: 'head ok' }, '✓ Firmware built and verified'),
+    el('p', { class: 'head ok' }, r.taktone ? '✓ Taktone built and verified' : '✓ Firmware built and verified'),
     el('table', { class: 'facts' }, facts.map(([k, v]) => el('tr', {}, el('th', {}, k),
       el('td', { class: k.startsWith('sha') ? 'mono' : '' }, v)))),
     // a converter's build (Taktone): the .syx goes through the converter first, and the unit's recovery is its own
-    r.converter ? el('div', { class: 'recovery' },
+    r.taktone ? taktGuide(ack, links) : r.converter ? el('div', { class: 'recovery' },
       el('h3', {}, `Next: convert it with ${r.converter.name}`),
       el('p', {}, `This .syx is not for the unit yet: ${r.converter.convert}. `,
         el('a', { href: r.converter.url, rel: 'noreferrer', target: '_blank' }, `${r.converter.name}'s converter`),
         ' checks the build again and says whether it takes it. It runs in your browser too.')) : '',
-    el('div', { class: 'recovery' },
+    r.taktone ? '' : el('div', { class: 'recovery' },
       el('h3', {}, 'Before you flash: how to get back to stock'),
       el('p', {}, (r.converter ? '' : 'Only the main OS changes and the bootloader is never touched, so your stock OS '
         + 'file always recovers the unit. ') + 'If the custom OS does not start: '

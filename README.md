@@ -1,9 +1,9 @@
 # The Elekloader Shop's list
 
 This repository holds the list of mods the [Elekloader Shop](https://elekloader.github.io/shop/) carries, and
-the forms that change it. The site, the loader and the scripts that check every file live in
-[elekloader/elekloader](https://github.com/elekloader/elekloader). This repository is only the data, so the shop's
-daily updates don't crowd the code's history.
+the submission forms, the Shop interface and the reviewed Taktone snapshot.
+[elekloader/elekloader](https://github.com/elekloader/elekloader) supplies the loader,
+worker and packaging scripts.
 
 | | |
 |---|---|
@@ -63,3 +63,49 @@ and `elekloader/elekloader#N` in the older messages are that repository's pull r
 
 The list is part of elekloader and under the same licence, GPL-2.0-or-later. The mods it lists are their authors',
 under their own licences.
+
+## Taktone Core updates
+
+The Taktone maintainer supplies versioned snapshots by pull request. There
+is no scheduled update or deployment dependency on the Taktone repository.
+The Shop and standalone builder both use the files under `site/taktone/`.
+
+1. From a clean Taktone checkout, run
+   `python3 tools/build_website.py --snapshot --out /path/to/shop/site/taktone`.
+2. Review the source diff between the old and new commits in `snapshot.json`.
+   Rebuild locally at the proposed revision to confirm the SHA-256 of
+   `core.zip`. The ZIP contains source code, patch data and upstream notices.
+   The container and codec code comes from Elekloader and Digikit, and
+   the instruction decoder from DigiEmu. See the
+   [Taktone credits](https://github.com/water-feature/taktone#acknowledgements).
+3. Run `python3 /path/to/elekloader/packaging/taktone.py site` and
+   `node --test tests/taktone.mjs` from the Shop checkout with Node 24.
+   If memory requirements change, review the matching engine profiles first.
+4. Submit both files together. Describe hardware testing and any limitations.
+   Revert both files together to roll back.
+
+For initial rollout, publish the Taktone snapshot source, merge the supporting
+Elekloader changes and set `elekloader.ref` to the merged engine commit before
+merging the Shop PR. Older engines retain the standalone converter link.
+
+### Converter restrictions and shared patches
+
+The submission tool reads `converter` and derives the CPU 2 badge from a
+Taktone package that claims `cpu2` in `resources.names`. The generated
+`shop/index.json` supplies the browse card. The loader also checks the
+package itself when building. A badge alone cannot restrict a build.
+
+Use a matching engine and catalog build. The Shop compares replacement
+digests for identical literal data spans so a shared heap patch can pass
+the card check. Missing digests, differing bytes and partial overlaps
+still clash. Test the pair for each base OS with the converter selected.
+
+### Local CPU 2 worker test
+
+With Node 24 and a staged Shop, run the optional test once per Digitakt base OS. Use the same inputs for the CLI and worker. The linked input must be named `combined.syx` and contain the MNM Voices TKDN6 placeholder.
+
+```sh
+node tests/cpu2-worker.mjs "$SITE" "$DT" "$DN" "$BUILD/combined.syx" "$BUILD/out"
+```
+
+The test loads the staged worker conversion function and Pyodide from disk. It compares both receivers byte for byte with the CLI and checks the secondary length. Keep firmware and generated packages outside the repository.
