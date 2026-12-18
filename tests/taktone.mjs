@@ -56,3 +56,13 @@ for (const [name, corrupt] of Object.entries({
   await assert.rejects(x.run());
   assert.equal(x.r.taktone, undefined);
 });
+
+test('shared heap patches work in the catalog and local library', () => {
+  const functions = source.slice(source.indexOf('function footprint('), source.indexOf('const siteCores'))
+  const [footprint, clash] = Function('shopItem', functions + '\nreturn [footprint, clash]')(() => null)
+  const a = footprint({id: 'scenes', format: 2, sites: [[42, 8]], literals: {42: 'digest'}})
+  const b = footprint({id: 'voices', footprint: {...a, id: 'voices'}})
+  assert.equal(clash(a, b), '')
+  for (const change of [{literals: undefined}, {literals: {42: 'different'}}, {spans: [[42, 49]]},
+    {spans: [[43, 51]]}, {conflicts: ['scenes']}]) assert.ok(clash(a, {...b, ...change}))
+})

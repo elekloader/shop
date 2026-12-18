@@ -195,7 +195,7 @@ function footprint(x) {
   const f = x.footprint || (shopItem(x) || {}).footprint;
   if (f) return { id: x.id, ...f };
   return { id: x.id, format: x.format, conflicts: x.conflicts || [], names: x.names || [], exports: [],
-    tables: x.tables || [], spans: (x.sites || []).map(s => [s[0], s[0] + s[1]]),
+    tables: x.tables || [], literals: x.literals, spans: (x.sites || []).map(s => [s[0], s[0] + s[1]]),
     regions: (x.regions || []).map(g => [g[1], g[2]]) };
 }
 
@@ -208,7 +208,8 @@ function clash(a, b) {
   const both = (p, q) => p.find(x => q.includes(x));
   if (a.format !== b.format) return 'a whole build combines with no separate mod';
   if (a.conflicts.includes(b.id) || b.conflicts.includes(a.id)) return 'one names the other as incompatible';
-  if (meets(a.spans, b.spans)) return 'both patch the same place in the firmware';
+  if (a.spans.some(([lo, hi]) => b.spans.some(([l, h]) => lo < h && l < hi
+    && !(lo === l && hi === h && a.literals?.[lo] && a.literals[lo] === b.literals?.[l])))) return 'both patch the same place in the firmware';
   let x;
   if ((x = both(a.names, b.names))) return `both claim ${x}`;
   if ((x = both(a.exports, b.exports))) return `both export ${x}`;
