@@ -515,6 +515,7 @@ async function loadShop() {
   shop.devices = devices;
   renderMods();
   renderLibrary();                     // the sections' cards leave the shelves; their links and pages
+  if (telosView) telosView.then(m => m.shopList(shop.all, telosFileUrl), () => {});   // the view opened before the list came
 }
 
 // the devices to pick from: the engine's, or (before it loads) the site's devices.json, the same list;
@@ -1954,9 +1955,13 @@ function route() {
 // ---- TELOS mods: TELOS's store on a unit over Web MIDI (telos.js, loaded the first time the view opens) ----
 
 let telosView = null;
+// the shop's files, for the view's updates (telos.js shopList): every item, the opt-in groups' too, since a mod on the
+// unit is yours whichever groups are ticked here
+const telosFileUrl = f => site('shop/' + f).href;
 function openTelos() {
   if (!telosView) telosView = import(site('./telos.js').href);
   telosView.then(m => {
+    m.shopList(shop.all, telosFileUrl);
     m.open();
     const k = (converters().find(c => c.key === tgDevice) || {}).base || tgDevice || (dev() || {}).key;   // a converter's unit answers as its device
     if (k) m.prefer(k);
