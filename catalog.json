@@ -2287,11 +2287,11 @@
       "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
     },
     {
-      "repo": "JohanStache/muteplus-dt", "tag": "v0.4", "file": "muteplus-dt-0.4.elemod",
+      "repo": "JohanStache/muteplus-dt", "tag": "v0.4.1", "file": "muteplus-dt-0.4.1.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "ed1409cddd6fe5dff954aed9dac14bebff55c277a46bf102be325b99aab051df",
+      "sha256": "1f405c73614c0e63fef1be2850ce8404e3a693dfa9364992ce21cdde0743962d",
       "summary": "How each track rings out when muted, on a second TRIG page: FADE or CUT for tracks 1-8, and RING, SHORT, LAST or KILL plus THROW (input only on trigs) for DELAY+ and VERB+'s FX tracks 15 and 16. The muting itself stays the stock one.",
-      "on_unit": "Tested in the digiemu emulator: the page, its stored settings, FADE and CUT, each FX ring-out type and THROW with DELAY+ and VERB+. Not yet on a unit."
+      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
     },
     {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
