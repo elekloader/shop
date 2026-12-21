@@ -319,8 +319,9 @@ function renderUpdates() {
   box.hidden = !S.shop.length || !S.entries.length;
   if (box.hidden) return;
   box.replaceChildren(
-    ok.length ? `${ok.length === 1 ? 'An update' : `${ok.length} updates`} from the Mod Shop: ${ok.map(label).join(', ')}. ` : 'The shop has no newer versions of these mods. ',
-    ok.length > 1 ? el('button', { type: 'button', class: 'dm-mini', id: 'tm-update-all', onclick: () => runUpdates(ok) }, `Update all (${ok.length})`) : '',
+    ok.length ? `${ok.length === 1 ? 'An update' : `${ok.length} updates`} from the Mod Shop: ` : 'The shop has no newer versions of these mods. ',
+    ok.length ? el('button', { type: 'button', class: 'dm-mini', id: 'tm-update-all', title: ok.map(label).join(', '), onclick: () => runUpdates(ok) },
+      ok.length > 1 ? `Update all (${ok.length})` : 'Update') : '',
     off.length ? el('span', {}, ` ${off.length === 1 ? 'An older copy' : `${off.length} older copies`} left by an update (${off.map(s => s.entry.name).join(', ')}): `,
       el('button', { type: 'button', class: 'dm-mini', id: 'tm-remove-old', onclick: () => removeStale(off) }, 'Remove old copies')) : '');
 }
