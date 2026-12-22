@@ -2217,11 +2217,11 @@
       "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
     },
     {
-      "repo": "JohanStache/verbplus-dt", "tag": "v0.26.1", "file": "verbplus-dt-0.26.1.elemod",
+      "repo": "JohanStache/verbplus-dt", "tag": "v0.30", "file": "verbplus-dt-0.30.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "b04e72e3d3e55e52356b03e439240e39c498fd84db6857e240c8603ccc8bb0c1",
+      "sha256": "f28ee82f7ef072cc4535c9995ce39299349560e74fd041933a7553f82074f8df",
       "summary": "The Digitakt's own reverb opened up: a second page (SIZE, DIFF, TAIL, WIDTH, PUMP, LOFI, presets), FREEZE, synced PRE, and track 16 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock reverb.",
-      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
+      "on_unit": "emulator only for 0.27–0.30 (0.26 was tested on a unit)."
     },
     {
       "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
