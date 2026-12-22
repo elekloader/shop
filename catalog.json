@@ -2280,11 +2280,11 @@
       "on_unit": "On a Digitakt mk1, OS 1.54."
     },
     {
-      "repo": "JohanStache/delayplus-dt", "tag": "v0.23", "file": "delayplus-dt-0.23.elemod",
+      "repo": "JohanStache/delayplus-dt", "tag": "v0.31", "file": "delayplus-dt-0.31.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "f666574c820404ade7fdd60c32f8565724796c25208a9ef0f08c3cb08ad54085",
+      "sha256": "e9e0ffff197179bb5e259261f2bcdf45eb1fcd57ce7bee96e5262c008346fa1f",
       "summary": "The Digitakt's own delay opened up: RESO, LOOP, PUMP, DIFF, LOFI, AGE, a LIM ceiling, presets, FREEZE, tape-motor TIME with a note grid, and track 15 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock delay.",
-      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
+      "on_unit": "emulator only for 0.24–0.31 (0.23 was tested on a unit)."
     },
     {
       "repo": "JohanStache/muteplus-dt", "tag": "v0.4.1", "file": "muteplus-dt-0.4.1.elemod",
