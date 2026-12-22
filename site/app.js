@@ -96,6 +96,31 @@ function saveSettings() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage off: fine */ }
 }
 
+// A profile's lockfiles (the engine's `store`): where its last build put each mod's saved fields. The next build is
+// given it and keeps them there, so projects saved before still load them. One for each unit the profile builds for:
+// its device, or a converter's (as the desktop app's stores). Not in S: a page left open in another tab writes the
+// whole of S as it knows it, and would put an older lockfile back.
+const LOCKS = 'elekloader.store.';
+const Locks = {
+  key: (p, converter) => LOCKS + p.id + '.' + (converter || p.device),
+  get(p, converter) {
+    try { return JSON.parse(localStorage.getItem(this.key(p, converter))); } catch { return null; }
+  },
+  put(p, converter, store) {
+    try { localStorage.setItem(this.key(p, converter), JSON.stringify(store)); } catch { /* storage off: fine */ }
+  },
+  keys(p) {
+    try { return Object.keys(localStorage).filter(k => k.startsWith(LOCKS + p.id + '.')); } catch { return []; }   // storage off: none
+  },
+  del(p) { for (const k of this.keys(p)) localStorage.removeItem(k); },
+  // a new profile for another OS version of the device: it goes on from the older one's
+  copy(from, to) {
+    try {
+      for (const k of this.keys(from)) localStorage.setItem(LOCKS + to.id + k.slice((LOCKS + from.id).length), localStorage.getItem(k));
+    } catch { /* storage off: fine */ }
+  },
+};
+
 // The stock file and the mods, only when the user ticks "Keep my stock file
 // and mods in this browser". IndexedDB keeps them on this computer.
 const Files = {
@@ -2324,6 +2349,13 @@ function makeProfile(name, stock = null) {
   return p;
 }
 
+// the profile a new one for this device goes on from (its lockfiles), when nobody chose: the one in use, else the
+// device's only one that has any; null when there is none, or more than one to guess from
+function olderProfile(had, device) {
+  const olds = S.profiles.filter(x => x.device === device && Locks.keys(x).length);
+  return olds.includes(had) ? had : olds.length === 1 ? olds[0] : null;
+}
+
 // the window's _remember: the ticked mods are the current profile's
 function remember() {
   const p = cur();
@@ -2463,6 +2495,9 @@ async function setStock(name, data) {
     let fresh = false;
     if (p && !p.sha && (!p.device || p.device === k)) {
       Object.assign(p, { device: k, os: r.os, sha: r.sha256, file: r.file });
+      const from = S.profiles.find(x => x.id === p.from && x.device === k);   // chosen in New profile
+      if (from) Locks.copy(from, p);
+      delete p.from;
       fresh = !p.mods.length;
       if (fresh) st.enabled = await freshTicks(!p.empty); else tickProfile(p, false);
       delete p.empty;
@@ -2470,15 +2505,18 @@ async function setStock(name, data) {
       tickProfile(p, false);
     } else {
       const had = p;
+      let kept = '';
       p = S.profiles.find(x => x.sha === r.sha256);
       if (p) {
         tickProfile(p, false);
       } else {
+        const from = olderProfile(had, k);
         p = makeProfile(uniqueName(had ? `${r.dev.name} ${r.os}` : 'Default'), r);
+        if (from) { Locks.copy(from, p); kept = ` Saved mod settings stay where "${from.name}" has them.`; }
         st.enabled = await freshTicks(true);
         fresh = true;
       }
-      if (had) toast(`Profile "${p.name}": ${osLabel(p)}. Each profile keeps its own stock OS.`);
+      if (had) toast(`Profile "${p.name}": ${osLabel(p)}. Each profile keeps its own stock OS.${kept}`);
     }
     S.current = p.id;
     // a converter's unit chosen on the TELOS page before this file was here (pickTelosDevice): this profile is for it
@@ -2655,6 +2693,7 @@ async function versionChanged() {
 
 async function build() {
   const paths = [...st.enabled].sort();
+  const p = cur(), converter = convKey();
   st.busy = true;
   for (const u of st.urls) URL.revokeObjectURL(u);
   st.urls = [];
@@ -2694,8 +2733,10 @@ async function build() {
   };
   try {
     const r = await engine.call('build', {
-      enabled: paths, version: $('version').value, name: $('out-name').value, converter: convKey(),
+      enabled: paths, version: $('version').value, name: $('out-name').value, converter,
+      store: Locks.get(p, converter),
     }, null, onlog);
+    if (r.ok && r.store) Locks.put(p, converter, r.store);   // (none from a core without mod storage: the last one stays)
     clearInterval(timer);
     frac = 1;
     over = true;
@@ -3075,12 +3116,16 @@ function openNewProfile() {
   $('ps-same-label').textContent = sd ? `${sd.name} · OS ${st.stock.os}` : '';
   $(sd ? 'ps-same' : 'ps-other').checked = true;
   $('ps-error').hidden = true;
+  const olds = S.profiles.filter(p => Locks.keys(p).length);
+  $('ps-from').replaceChildren(el('option', { value: '' }, 'None: start fresh'),
+    ...olds.map(p => el('option', { value: p.id, selected: p === cur() }, `${p.name} (${osLabel(p)})`)));
   renderNewProfile();
   $('profile-sheet').showModal();
   $('ps-name').select();
 }
 
 function renderNewProfile() {
+  $('ps-from-row').hidden = !$('ps-other').checked || $('ps-from').options.length < 2;
   $('ps-copy-row').hidden = !(dev() && $('ps-same').checked);
 }
 
@@ -3104,6 +3149,7 @@ async function createProfile() {
   } else {
     const p = makeProfile(name);
     p.empty = true;                    // its stock file ticks the core only
+    p.from = $('ps-from').value || null;   // the profile whose lockfiles it goes on from, if its file is for that device
     await switchProfile(p.id);
     location.hash = '#build';
     toast(`Profile "${name}" made. Now drop in its stock OS file.`);
@@ -3200,6 +3246,7 @@ function wire() {
     const p = cur();
     if (!p || !confirm(`Delete the profile "${p.name}"? (Its mods stay added.)`)) return;
     S.profiles = S.profiles.filter(x => x !== p);
+    Locks.del(p);
     if (p.sha && !S.profiles.some(x => x.sha === p.sha)) Files.del('stock:' + p.sha).catch(() => {});
     const next = S.profiles.find(inUse) || S.profiles[0];
     if (next) {

@@ -866,6 +866,9 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
         <span>Another stock OS file: you drop it in next</span></label>
     </fieldset>
     <label class="remember" id="ps-copy-row"><input type="checkbox" id="ps-copy"> Start with the mods ticked now</label>
+    <label class="field" id="ps-from-row" hidden>Keep saved mod settings from <select id="ps-from"></select>
+      <span class="muted small">For another OS version of the same device: projects saved with that profile's
+        build still load their mod settings.</span></label>
     <p class="bad small" id="ps-error" hidden></p>
     <div class="sheet-acts end">
       <button type="button" class="btn outline" id="ps-cancel">Cancel</button>
