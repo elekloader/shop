@@ -2333,6 +2333,20 @@
       "thumb": null
     },
     {
+      "repo": "tnecul/dt2-advanced-sequencer", "tag": "v0.2.5-experimental", "file": "advanced-sequencer-0.2.5-experimental.elemod",
+      "device": "digitakt-mk2", "needs_core": "1.2",
+      "sha256": "7dba37a38ad1cc1b1089e940f9a8b3eff5dec11300bdfd21b826326a7ad0c786",
+      "summary": "Playhead sequencer for the Digitakt II: per-track direction, timing and swing with per-step PLAY/PARAM/DIVIDE locks. Requires the advanced-sequencer-base companion and official core-dt2 1.2.",
+      "on_unit": "0.2.5-experimental (base 0.1.2) ran on a Digitakt II OS 1.17 on 2026-12-24: the stock-boundary RESET=FREE / PTN CHG grid display fix was tested and reported working. The 0.2.4-experimental (base 0.1.2) test on 2026-12-23 confirmed grid start and playback tracking without LED lag or stutter; TELOS store loading and the boot-link check were verified in the emulator."
+    },
+    {
+      "repo": "tnecul/dt2-advanced-sequencer", "tag": "v0.2.5-experimental", "file": "advanced-sequencer-base-0.1.2.elemod",
+      "device": "digitakt-mk2", "needs_core": "1.2",
+      "sha256": "1017f8618acacd609d9479af84b79d5766ca2aa72f7e23088a34cb97be8bc663",
+      "summary": "Shared per-pattern block registry, loader staging and project directory for Advanced Sequencer modules.",
+      "on_unit": "0.2.5-experimental (base 0.1.2) ran on a Digitakt II OS 1.17 on 2026-12-24: the stock-boundary RESET=FREE / PTN CHG grid display fix was tested and reported working. The 0.2.4-experimental (base 0.1.2) test on 2026-12-23 confirmed grid start and playback tracking without LED lag or stutter; TELOS store loading and the boot-link check were verified in the emulator."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/wavefolder/wavefolder-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
