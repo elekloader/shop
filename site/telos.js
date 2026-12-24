@@ -59,6 +59,8 @@ const S = {
   info: null, entries: [],
   build: null,            // drive.Build from the user's .syx, for the check before a send
   pending: null,          // {files, device, title}: a shop card's files, sent once a unit is connected (sendShop)
+  shop: [], fileUrl: null, // the shop's files (app.js shopList), for the updates; none on the builder's page
+  updates: [], stale: [],  // findUpdates()
   busy: false,
   wanted: (() => { try { return localStorage.getItem(WANTED) || ''; } catch { return ''; } })(),
 };
@@ -176,6 +178,9 @@ function stateText(e) {
 
 function render() {
   const i = S.info, onDrive = S.unit.dev.drive;
+  ({ updates: S.updates, stale: S.stale } = findUpdates());
+  const upd = new Map(S.updates.map(u => [u.entry.name, u]));
+  const known = new Map(S.entries.map(e => [e.name, shopFileOf(e)]));
   $('tm-store').hidden = false;
   $('tm-store-title').textContent = onDrive ? 'The mods in /mods' : 'The store';
   $('tm-info').replaceChildren(
@@ -190,15 +195,17 @@ function render() {
   const rows = S.entries.map(e => el('tr', { 'data-name': e.name },
     el('td', { title: e.title }, el('code', {}, e.name)),
     el('td', {}, e.title),
+    el('td', {}, shopCell(known.get(e.name), upd.get(e.name))),
     el('td', { class: 'dm-num' }, kb(e.size)),
     el('td', { class: e.code ? 'bad' : e.state === 1 ? 'ok' : 'muted' }, stateText(e)),
     el('td', {},
       el('button', { type: 'button', class: 'dm-mini', 'aria-label': `Switch ${e.name} ${e.on ? 'off' : 'on'}`, onclick: () => toggle(e) }, e.on ? 'ON' : 'off'), ' ',
       el('button', { type: 'button', class: 'dm-mini dm-danger', 'aria-label': `Remove ${e.name}`, onclick: () => remove(e) }, 'Remove'))));
-  if (!rows.length) rows.push(el('tr', {}, el('td', { colspan: 5, class: 'muted' }, onDrive ? 'No mods in /mods yet.' : 'No mods in the store yet.')));
+  if (!rows.length) rows.push(el('tr', {}, el('td', { colspan: 6, class: 'muted' }, onDrive ? 'No mods in /mods yet.' : 'No mods in the store yet.')));
   $('tm-list').replaceChildren(
-    el('tr', {}, el('th', {}, 'File'), el('th', {}, 'Title'), el('th', { class: 'dm-num' }, 'Size'), el('th', {}, 'Last boot'), el('th', {}, 'Next boot')),
+    el('tr', {}, el('th', {}, 'File'), el('th', {}, 'Title'), el('th', {}, 'Shop'), el('th', { class: 'dm-num' }, 'Size'), el('th', {}, 'Last boot'), el('th', {}, 'Next boot')),
     ...rows);
+  renderUpdates();
 }
 
 async function toggle(e) {
@@ -240,6 +247,154 @@ async function format() {
     try { await S.unit.format(); } catch (x) { say('tm-msg', x.message, 'bad'); return; }
     await refresh();
     say('tm-msg', onDrive ? 'Removed everything under /mods: it is empty.' : 'Formatted the store: it is empty.', 'ok');
+  });
+}
+
+// ---- updates from the shop ------------------------------------------------------------------------------------
+// The unit lists each file's name, size and CRC-32, not its mod's id or version, so a file is known as the shop's by
+// its bytes: the index (build_web.py) gives each shop file's size and crc32. A newer version of the same mod (id and
+// repository) for the same device and OS is offered when the shop's TELOS check (elekloader.telos_ready) says the store
+// takes it: one that is refused or needs a new flash is named with why, with no button.
+
+const cmpVer = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
+
+/** The shop's files (app.js, from shop/index.json: every item, the opt-in groups' too) and each one's address. */
+export function shopList(items, fileUrl) {
+  S.shop = Array.isArray(items) ? items : [];
+  S.fileUrl = fileUrl;
+  if (S.unit && S.info && !S.busy) render();
+}
+
+/** The shop file a store entry is, or null: the unit's device, the same size, and the same CRC-32 when the unit gives
+ * one (a TELOS store always; the Drive Loaders for a file in /mods/active, 0 for the rest), else the same store name. */
+function shopFileOf(e) {
+  const dk = S.unit.dev.key;
+  return S.shop.find(x => x.available && x.device === dk && typeof x.size === 'number' && x.size === e.size &&
+    (e.crc ? x.crc32 === e.crc : telos.storeName(x.file) === e.name)) || null;
+}
+
+const sameMod = (a, b) => a.id === b.id && a.repo === b.repo && a.device === b.device && a.os === b.os;
+
+/** The shop's newest file of x's mod, device and OS, if it is newer than x. */
+function newerOf(x) {
+  return S.shop.filter(y => y.available && sameMod(y, x) && cmpVer(y.version, x.version) > 0)
+    .sort((a, b) => cmpVer(a.version, b.version)).pop() || null;
+}
+
+/** Why the store can't take the shop file y (its 'telos'), or ''. */
+function cannot(y) {
+  const t = y.telos;
+  if (!t) return 'the shop has not checked it against TELOS';
+  if (t.state === 'refused') return `TELOS refuses it${t.why ? ` (${t.why})` : ''}`;
+  if (t.state === 'needs-flashed') return `it needs a new flash${t.flash && t.flash.length ? ` with ${t.flash.join(', ')}` : ''}`;
+  return '';
+}
+
+/** -> {updates: [{entry, from, to, why}], stale: [{entry, from}]}: a stale entry is an older copy of a mod whose newer
+ * version is on the unit too (an update leaves it, off, where the unit keeps a file that ran until a restart). */
+function findUpdates() {
+  const have = S.entries.map(e => [e, shopFileOf(e)]).filter(([, x]) => x);
+  const updates = [], stale = [];
+  for (const [e, x] of have) {
+    if (have.some(([e2, x2]) => e2 !== e && sameMod(x2, x) && cmpVer(x2.version, x.version) > 0)) { stale.push({ entry: e, from: x }); continue; }
+    const y = newerOf(x);
+    if (y) updates.push({ entry: e, from: x, to: y, why: cannot(y) });
+  }
+  return { updates, stale };
+}
+
+const label = u => `${u.from.title || u.entry.title || u.entry.name} ${u.from.version} to ${u.to.version}`;
+
+/** A row's Shop cell: the version it is, and its update (a button, or why there is none). */
+function shopCell(x, u) {
+  if (!x) return el('span', { class: 'muted' }, '');
+  if (!u) return el('span', { class: 'muted', title: 'The newest the shop has' }, 'v' + x.version);
+  if (u.why) return el('span', { class: 'muted', title: `v${u.to.version} is in the shop, but ${u.why}` }, `v${x.version} (v${u.to.version}: ${u.why})`);
+  return el('span', {}, 'v' + x.version, ' ', el('button', { type: 'button', class: 'dm-mini', 'aria-label': `Update ${u.entry.name} to ${u.to.version}`,
+    onclick: () => runUpdates([u]) }, `Update to v${u.to.version}`));
+}
+
+function renderUpdates() {
+  const box = $('tm-updates'), ok = S.updates.filter(u => !u.why), off = S.stale.filter(s => !s.entry.on);
+  box.hidden = !S.shop.length || !S.entries.length;
+  if (box.hidden) return;
+  box.replaceChildren(
+    ok.length ? `${ok.length === 1 ? 'An update' : `${ok.length} updates`} from the Mod Shop: ` : 'The shop has no newer versions of these mods. ',
+    ok.length ? el('button', { type: 'button', class: 'dm-mini', id: 'tm-update-all', title: ok.map(label).join(', '), onclick: () => runUpdates(ok) },
+      ok.length > 1 ? `Update all (${ok.length})` : 'Update') : '',
+    off.length ? el('span', {}, ` ${off.length === 1 ? 'An older copy' : `${off.length} older copies`} left by an update (${off.map(s => s.entry.name).join(', ')}): `,
+      el('button', { type: 'button', class: 'dm-mini', id: 'tm-remove-old', onclick: () => removeStale(off) }, 'Remove old copies')) : '');
+}
+
+async function fetchShop(y) {
+  const r = await fetch(S.fileUrl(y.file));
+  if (!r.ok) throw new Error(`${y.file} could not be read from the site (${r.status} ${r.statusText})`);
+  const raw = new Uint8Array(await r.arrayBuffer());
+  const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', raw))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (sum !== y.sha256) throw new Error(`${y.file} from the site is not the file the shop lists`);
+  return raw;
+}
+
+const failText = e => e instanceof telos.NoRoom
+  ? `no free run on the unit holds its ${e.kb} KB; remove a mod you no longer need, then update again` : e.message;
+
+/** One update: the shop's newer file for the old, on or off as the old one was. The old goes off first (two copies on
+ * would not load together), then the new is sent, then the old is removed. A send that fails or is left off puts the
+ * old one back on. A file that ran this boot stays until a restart on the Drive Loaders (S_IN_USE): it is kept, off,
+ * for Remove old copies. -> {ok, text, kept} */
+async function updateOne(u) {
+  const e = u.entry, y = u.to;
+  const ne = telos.modEntry(y.file, await fetchShop(y), S.unit.dev.key, e.on);
+  const swap = ne.name !== e.name, back = async () => { if (e.on && swap) try { await S.unit.set(e.name, true); } catch { /* said below */ } };
+  if (e.on && swap) await S.unit.set(e.name, false);
+  const progress = (_, d, n) => say('tm-msg', `Updating ${label(u)}: ${Math.round(100 * d / n)}%`);
+  let left = [];
+  try {
+    if (S.unit.dev.drive) left = await telos.sendDrive(S.unit, [ne], progress);
+    else await telos.send(S.unit, [ne], progress);
+  } catch (x) {
+    await back();
+    return { ok: false, text: `${label(u)} not done: ${failText(x)}${e.on && swap ? `; ${e.name} is on again` : ''}` };
+  }
+  if (left.length) {
+    await back();
+    return { ok: false, text: `${label(u)}: ${ne.name} was sent but left off, the build would not load with it (${left[0].why})${e.on && swap ? `; ${e.name} is on again` : ''}` };
+  }
+  if (!swap) return { ok: true, text: label(u) };
+  try {
+    await S.unit.remove(e.name);
+  } catch (x) {
+    if (x instanceof telos.UnitRefused && x.status === telos.S_IN_USE) return { ok: true, text: label(u), kept: e.name };
+    return { ok: true, text: `${label(u)} (${e.name} could not be removed: ${x.message})` };
+  }
+  return { ok: true, text: label(u) };
+}
+
+/** Update, and Update all: one at a time, then the list again and one message. */
+async function runUpdates(list) {
+  if (!S.unit || !S.fileUrl) return;
+  await busy(async () => {
+    const done = [];
+    for (const u of list) {
+      try { done.push(await updateOne(u)); } catch (x) { done.push({ ok: false, text: `${label(u)} not done: ${failText(x)}` }); }
+    }
+    try { await refresh(); } catch { /* the message says what happened */ }
+    const ok = done.filter(d => d.ok), bad = done.filter(d => !d.ok), kept = ok.filter(d => d.kept).map(d => d.kept);
+    say('tm-msg', [
+      ok.length ? `Updated ${ok.map(d => d.text).join(', ')}. Restart the unit to use the new version${ok.length === 1 ? '' : 's'}.` : '',
+      kept.length ? `The unit keeps ${kept.join(', ')} (off) until it restarts: after a restart, connect again and press Remove old copies.` : '',
+      ...bad.map(d => d.text + '.')].filter(Boolean).join(' '), bad.length ? 'bad' : 'ok');
+  });
+}
+
+async function removeStale(list) {
+  await busy(async () => {
+    const gone = [], not = [];
+    for (const s of list) {
+      try { await S.unit.remove(s.entry.name); gone.push(s.entry.name); } catch (x) { not.push(`${s.entry.name}: ${x.message}`); }
+    }
+    try { await refresh(); } catch { /* said below */ }
+    say('tm-msg', [gone.length ? `Removed ${gone.join(', ')}.` : '', not.length ? `Not removed: ${not.join('; ')}.` : ''].filter(Boolean).join(' '), not.length ? 'bad' : 'ok');
   });
 }
 
