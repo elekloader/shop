@@ -1,0 +1,101 @@
+{
+ "elemod": 2,
+ "id": "octabam-previewvol",
+ "version": "e202fa6",
+ "title": "PREVIEW VOL",
+ "description": "Sample previews (FUNC+YES, CUE+YES) play at the default AMP VOL, not the active track's. (octabam module previewvol, converted from e202fa6)",
+ "category": "",
+ "author": "",
+ "license": "MIT",
+ "target": {
+  "device": "octatrack",
+  "product": "Octatrack",
+  "os": "1.40C",
+  "syx_sha256": "0a8d2d2b35c2cc78fa338576adc1af0cbc094cef973255103165c73edd87f2b6",
+  "section3_sha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "section3_len": 1112560
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 36,
+   "parts": [
+    [
+     "hex",
+     "70201140000e117c0040000f4ef94009429c72201141000e117c0040000f4ef940096eb8"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "AMP_VOL": [
+   "abs",
+   15
+  ],
+  "VOL_DEFAULT": [
+   "abs",
+   64
+  ],
+  "vol_flex": [
+   ".run",
+   18
+  ],
+  "vol_static": [
+   ".run",
+   0
+  ]
+ },
+ "exports": [
+  "vol_flex",
+  "vol_static"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [],
+ "sites": [
+  {
+   "addr": "0x40094296",
+   "len": 6,
+   "stock_sha256": "32a2ab9a39220b58512d746ec9f16c2999a366598f69ad7fb627de42302e051f",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:vol_static",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40096eb2",
+   "len": 6,
+   "stock_sha256": "9145514de4d11863ed2260549f385eb8c4b9016d0bf64f68dfbfe29de3c1bf21",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:vol_flex",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "previewvol.s": "541c2b3ee3a889f182480e21d465f0833cc1076147a600bb2d4b4327868ecd5f"
+  }
+ },
+ "signature": null
+}

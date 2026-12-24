@@ -1,0 +1,883 @@
+{
+ "elemod": 2,
+ "id": "directjump",
+ "version": "1.5",
+ "title": "directjump",
+ "description": "Direct Jump and Start on Bar for the Digitone mk1. SETTINGS > DIRECT JUMP, ticked: a pattern picked while the sequencer plays takes over on the next step, legato, from the same place in the bar (per-track scale mode included). SETTINGS > START ON BAR, ticked: with DIRECT JUMP unticked a pick starts its pattern from the first step on the next bar line of the Digitone's song position, so it never loses a beat; and pressing the playing pattern's key relaunches it from its first step on the next beat, as a Perkons does. DIGISNAKE 1.1 relaunches its paths with a start. Unticked, the stock behaviour. Chains play on as stock and song mode is left alone. Saved with the project; on OS 1.44 the settings survive a power cycle. For OS 1.44; needs core-dn1 3.3 or later (4.1.1 recommended with several SETTINGS rows).",
+ "category": "Sequencer",
+ "author": "Robbie",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "digitone-mk1",
+  "product": "Digitone mk1",
+  "os": "1.44",
+  "syx_sha256": "d4f200d04484333d82822db7744e6484d0def8f2db8ddf55ee2b780cc13c9659",
+  "section3_sha256": "fce648a97c6c5d93b961732e8f8db6b02e0820c6d344c7e2131fa05a4b3168e4",
+  "section3_len": 2736304
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 1872,
+   "parts": [
+    [
+     "hex",
+     "73794138f2d8"
+    ],
+    [
+     "stock",
+     "0x400016a0",
+     8
+    ],
+    [
+     "hex",
+     "486f00702f032f004eb9000000004fef000c4a80"
+    ],
+    [
+     "stock",
+     "0x400016bc",
+     8
+    ],
+    [
+     "hex",
+     "67062ebc40096464"
+    ],
+    [
+     "stock",
+     "0x400004b0",
+     8
+    ],
+    [
+     "hex",
+     "03032f044eb900000000588f2800"
+    ],
+    [
+     "stock",
+     "0x400016bc",
+     8
+    ],
+    [
+     "hex",
+     "33c44138f2764e75487a01862f2f00084eb900000000508f487a01862f2f00084eb900000000"
+    ],
+    [
+     "stock",
+     "0x4016006e",
+     8
+    ],
+    [
+     "hex",
+     "2f02486effff487a017a"
+    ],
+    [
+     "stock",
+     "0x4003925e",
+     24
+    ],
+    [
+     "hex",
+     "206f0004205070004a390000000057c002800000000113c000000000"
+    ],
+    [
+     "stock",
+     "0x4005567c",
+     20
+    ],
+    [
+     "hex",
+     "202f000c671c5ec002800000000113c000000000"
+    ],
+    [
+     "stock",
+     "0x4005567c",
+     14
+    ],
+    [
+     "hex",
+     "4e7570004a39000000006702701cd0b9419ee988222f000c2f4100042f400008"
+    ],
+    [
+     "stock",
+     "0x40088532",
+     12
+    ],
+    [
+     "stock",
+     "0x40088540",
+     8
+    ],
+    [
+     "stock",
+     "0x40077cfc",
+     8
+    ],
+    [
+     "stock",
+     "0x40039250",
+     8
+    ],
+    [
+     "hex",
+     "487a00d4"
+    ],
+    [
+     "stock",
+     "0x4003925e",
+     24
+    ],
+    [
+     "hex",
+     "206f0004205070004a390000000057c002800000000113c000000000"
+    ],
+    [
+     "stock",
+     "0x4005567c",
+     20
+    ],
+    [
+     "hex",
+     "202f000c671c5ec002800000000113c000000000"
+    ],
+    [
+     "stock",
+     "0x4005567c",
+     14
+    ],
+    [
+     "hex",
+     "4e7570004a39000000006702701cd0b9419ee988222f000c2f4100042f400008"
+    ],
+    [
+     "stock",
+     "0x40088532",
+     12
+    ],
+    [
+     "stock",
+     "0x40088540",
+     8
+    ],
+    [
+     "hex",
+     "4ef9400de4c000000000000000000000000000000000000000000000000000000000000000000000444952454354204a554d50005354415254204f4e20424152000000002f024aaf00086622103900000000241f41f90000000013d0"
+    ],
+    [
+     "stock",
+     "0x402626d8",
+     8
+    ],
+    [
+     "hex",
+     "000013c0000000004e751239000000001039000000007401c282c082241f13c10000000013c1"
+    ],
+    [
+     "stock",
+     "0x402626d8",
+     8
+    ],
+    [
+     "hex",
+     "000013c000000000"
+    ],
+    [
+     "stock",
+     "0x40003590",
+     8
+    ],
+    [
+     "hex",
+     "041c22394138f2144aaf00346600019e4aaf003067000196b2af0030670a103900000000660001921039000000006700017c700220794138f2e4b1fc402333ec6600016a20794138f2e8b1fc402333ec6600015a2079413831bc4a886c00014e22794138f2d04a8966000142246f003875aa001420427401b488670001307602b680670000c430794138f1c838394138f2d875c877443f44001c780120425288b8836c00011a73ef001c26084c4130042044222f003006810001610c24417401321273c1b481640826084c41300420447202b28067022248206f003876ff78013228000c2468000423ca4138f224242f003033c14138f2d63228000a33c14138f2da23c24138f2182228001023c14138f2e023c94138f23823c34138f23c2f022f4000164eb94009371c588f23c44138f2d0202f001213c000000000"
+    ],
+    [
+     "stock",
+     "0x400437a6",
+     8
+    ],
+    [
+     "hex",
+     "002c4e7518394138f24c206f0030d1fc000161111f500020207c401a9214750477af002020702c0053832f48001c4a836770206f0030d1fc0001611216103043b2af0030670000ce74602f4200204aaf001c6f147708207c401a921420703c002f4800244a886e52"
+    ],
+    [
+     "stock",
+     "0x40043c56",
+     8
+    ],
+    [
+     "hex",
+     "002c4e7570016000fe7806810001610c244174013f52001c736f001cb4816c00fede73ef001c26084c41300420446000feceb2af003067764aaf001c6fba74067660"
+    ],
+    [
+     "stock",
+     "0x4002143a",
+     8
+    ],
+    [
+     "hex",
+     "20794138f244760624084c03280024794138f24841f228ff242f0020d1ef001cd1ef0020d1ef002428084c424003b6af001c6400ff0c30794138f1c838394138f2d875c877443f44001c780120425288b8836d00fe546000ff6878182f4400206000ff324aaf001c6f00ff44741876062f420020780620794138f24424084c03280024794138f2482f44002441f228ff242f0020d1ef001cd1ef0020d1ef002428084c424003b6af001c658a6000fe9210390000"
+    ],
+    [
+     "stock",
+     "0x4013db4a",
+     10
+    ],
+    [
+     "hex",
+     "4a00670000d0103900000000718055804a8067000126420513c50000000020794138f2144a88670000ac20080680000161112c402a7c000161121e1638394138f276287c0001610cdbc8d9c893c941e803c7247c4138f256267c401a92147f8779c47001b0876700008e101522394138f2383614710020330c004a806f0000fa4c0018002c402c0077c34df618ff240e4c4028024c0268002a0292866b464a8367044c432805348574012009e1aa354100104a816f0000aa88825289548a41e803d07008b089669a"
+    ],
+    [
+     "stock",
+     "0x400ffe7e",
+     12
+    ],
+    [
+     "hex",
+     "282f0030"
+    ],
+    [
+     "stock",
+     "0x400ffe7e",
+     12
+    ],
+    [
+     "hex",
+     "d28060b65289548a41e803d07008b08967d2101022394138f2381628fffe1428ffff710020330c004a806fd87a064c05180077832c402c007582e18b4df618ff8682240e4c4028024c0268002a0292866a00ff6860aa4205203900000000528023c00000000013c50000000020794138f2144a886600fed06000ff764682c8825289548a41e803d07008b0896600fef06000ff525289548a41e803d07208b2896600fee4"
+    ],
+    [
+     "stock",
+     "0x400ffe7e",
+     12
+    ],
+    [
+     "hex",
+     "32390000000071b90000000020402001e0887180b0886710702c33c10000000033c0000000004e7571b90000000020407181b08866e230390000000067e8538033c00000000066de2079000000004a8867d4202800204a8067cc1228002466c6225042a72f00"
+    ],
+    [
+     "stock",
+     "0x400cd8b2",
+     8
+    ],
+    [
+     "stock",
+     "0x40015a8c",
+     8
+    ],
+    [
+     "hex",
+     "444a4d50"
+    ],
+    [
+     "stock",
+     "0x4018d980",
+     10
+    ],
+    [
+     "hex",
+     "0000"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 14
+  }
+ },
+ "symbols": {
+  "CHECKBOXES": [
+   "abs",
+   1100933512
+  ],
+  "BLIT": [
+   "abs",
+   1074652352
+  ],
+  "INVALIDATE": [
+   "abs",
+   1074680734
+  ],
+  "STR_CTOR": [
+   "abs",
+   1075359688
+  ],
+  "DJ_ARMED_RET": [
+   "abs",
+   1074357348
+  ],
+  "DJ_SEQ": [
+   "abs",
+   1094250496
+  ],
+  "SQ_LEN_OVR": [
+   "abs",
+   1094251224
+  ],
+  "SQ_PENDING": [
+   "abs",
+   1094251126
+  ],
+  "dj_row": [
+   ".run",
+   480
+  ],
+  "dj_row2": [
+   ".run",
+   496
+  ],
+  "dj_label": [
+   ".run",
+   122
+  ],
+  "dj_str": [
+   ".run",
+   512
+  ],
+  "dj_select": [
+   ".run",
+   160
+  ],
+  "dj_change": [
+   ".run",
+   202
+  ],
+  "dj_draw": [
+   ".run",
+   244
+  ],
+  "dj2_label": [
+   ".run",
+   300
+  ],
+  "dj_str2": [
+   ".run",
+   524
+  ],
+  "dj2_select": [
+   ".run",
+   338
+  ],
+  "dj2_change": [
+   ".run",
+   380
+  ],
+  "dj2_draw": [
+   ".run",
+   422
+  ],
+  "dj_loaded": [
+   ".run",
+   540
+  ],
+  "dj_keep": [
+   ".bss",
+   12
+  ],
+  "dj_jumped": [
+   ".bss",
+   10
+  ],
+  "dj_save_wait": [
+   ".bss",
+   8
+  ],
+  "dj_settings": [
+   ".run",
+   88
+  ],
+  "dj_site_switch": [
+   ".run",
+   52
+  ],
+  "dj_peek": [
+   ".run",
+   628
+  ],
+  "dj_data": [
+   ".bss",
+   4
+  ],
+  "dj_projdata": [
+   ".run",
+   1856
+  ],
+  "dj_starts": [
+   ".bss",
+   0
+  ],
+  "dj_site_peek": [
+   ".run",
+   0
+  ],
+  "dj_switched": [
+   ".run",
+   1320
+  ],
+  "dj_tick": [
+   ".run",
+   1738
+  ]
+ },
+ "exports": [
+  "dj_data",
+  "dj_peek",
+  "dj_projdata",
+  "dj_settings",
+  "dj_site_peek",
+  "dj_site_switch",
+  "dj_starts",
+  "dj_switched",
+  "dj_tick"
+ ],
+ "imports": [
+  "core_additem",
+  "fw_project"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   24,
+   "abs32",
+   "sec:.run",
+   628
+  ],
+  [
+   ".run",
+   64,
+   "abs32",
+   "sec:.run",
+   1320
+  ],
+  [
+   ".run",
+   98,
+   "abs32",
+   "sym:core_additem",
+   0
+  ],
+  [
+   ".run",
+   114,
+   "abs32",
+   "sym:core_additem",
+   0
+  ],
+  [
+   ".run",
+   170,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   184,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   224,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   248,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   348,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   362,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   402,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   426,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   480,
+   "abs32",
+   "sec:.run",
+   122
+  ],
+  [
+   ".run",
+   484,
+   "abs32",
+   "sec:.run",
+   160
+  ],
+  [
+   ".run",
+   488,
+   "abs32",
+   "sec:.run",
+   244
+  ],
+  [
+   ".run",
+   492,
+   "abs32",
+   "sec:.run",
+   202
+  ],
+  [
+   ".run",
+   496,
+   "abs32",
+   "sec:.run",
+   300
+  ],
+  [
+   ".run",
+   500,
+   "abs32",
+   "sec:.run",
+   338
+  ],
+  [
+   ".run",
+   504,
+   "abs32",
+   "sec:.run",
+   422
+  ],
+  [
+   ".run",
+   508,
+   "abs32",
+   "sec:.run",
+   380
+  ],
+  [
+   ".run",
+   550,
+   "abs32",
+   "sec:.bss",
+   13
+  ],
+  [
+   ".run",
+   558,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   564,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   570,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   576,
+   "abs32",
+   "sec:.bss",
+   13
+  ],
+  [
+   ".run",
+   584,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   590,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   604,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   610,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   616,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   622,
+   "abs32",
+   "sec:.bss",
+   13
+  ],
+  [
+   ".run",
+   666,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   676,
+   "abs32",
+   "sec:.bss",
+   5
+  ],
+  [
+   ".run",
+   946,
+   "abs32",
+   "sec:.bss",
+   10
+  ],
+  [
+   ".run",
+   1322,
+   "abs32",
+   "sec:.bss",
+   10
+  ],
+  [
+   ".run",
+   1342,
+   "abs32",
+   "sec:.bss",
+   10
+  ],
+  [
+   ".run",
+   1360,
+   "abs32",
+   "sec:.bss",
+   10
+  ],
+  [
+   ".run",
+   1652,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   1660,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   1666,
+   "abs32",
+   "sec:.bss",
+   10
+  ],
+  [
+   ".run",
+   1740,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   1746,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   1766,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   1772,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   1780,
+   "abs32",
+   "sec:.bss",
+   13
+  ],
+  [
+   ".run",
+   1794,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   1804,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   1812,
+   "abs32",
+   "sym:fw_project",
+   0
+  ],
+  [
+   ".run",
+   1864,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   1868,
+   "abs32",
+   "sec:.run",
+   540
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x40095fdc",
+   "len": 6,
+   "stock_sha256": "f693be2eab50314dd9ce287c47508148b0e2c7d3edd7e9e1cd09251538144de4",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:dj_site_peek",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4009643a",
+   "len": 6,
+   "stock_sha256": "79f4cfa5d322464f93cdcfb5390e4a779b5dca4a0fdf64295d2502aa5840eb12",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:dj_site_switch",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [
+  {
+   "to": "ev_settings",
+   "order": 60,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:dj_settings",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_tick",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:dj_tick",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "core_projdata",
+   "order": 60,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:dj_projdata",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {
+  "names": [
+   "settings:DIRECT JUMP",
+   "settings:START ON BAR",
+   "projdata:DJMP"
+  ],
+  "core": "3.3"
+ },
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "djsites.s": "1692a5b2bf1fd0befc3ada301881d1cf577a837bf165d5b9e72fd78d9df3997f",
+   "directjump.c": "fae11e5354f1058186c8e6cd7863cf7e7eee6dfc34a1e245572565dc4ef2062e"
+  }
+ },
+ "signature": null
+}

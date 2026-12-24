@@ -1,0 +1,1301 @@
+{
+ "elemod": 2,
+ "id": "voices",
+ "version": "0.2",
+ "title": "Digital voices",
+ "description": "Digital voices for the Analog Rytm MKII, with Modwerk's Rytm base's names, so Modwerk's voice machines (analog-bd, mono-synth, rave-stab) link on core-ar2. A machine in a hidden slot (core_machines) that makes its sound in software declares a record in mw_voices (modwerk/voice.h) and calls mw_voice_run from its engine; this mod does the rest on every physical voice: the trig, the knobs, the stream into the voice's own filter, amp and overdrive, the end of a hit, up to eight types stepped by a tap of one encoder, the SYNTH page's dials and a CPU meter. It also gives ev_sound_applied (each sound applied to a track) and mw_machine_sections (the section a hidden slot's machine sorts under in the machine list, SY machines after stock's), a table it hands to core-ar2's core_machine_sections (0.2; core 0.40 holds the list's sites). On its own it changes nothing the unit does.",
+ "category": "Framework",
+ "author": "repeat98, npp1993, irpina",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "analog-rytm-mk2",
+  "product": "Analog Rytm MKII",
+  "os": "1.74",
+  "syx_sha256": "cb0f99d620edde994fb860c0e79cc2464e427d06882828cfdfb00fc53700e123",
+  "section3_sha256": "34cd0c4da8e4b810d1b25284475a99ea53821e2ab7d30a978bf15dc578251f3b",
+  "section3_len": 3005432
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 4132,
+   "parts": [
+    [
+     "hex",
+     "598f"
+    ],
+    [
+     "stock",
+     "0x400345c8",
+     8
+    ],
+    [
+     "hex",
+     "00102f48"
+    ],
+    [
+     "stock",
+     "0x40059934",
+     8
+    ],
+    [
+     "hex",
+     "2f2f00042040486801604eb9400a67ca508f4a8a670224804a806712204022502f40000c245f22690028588f4ed1"
+    ],
+    [
+     "stock",
+     "0x4004b546",
+     8
+    ],
+    [
+     "hex",
+     "7201226f000871a90003b2806422246900084a8a671a71a90002207c401c3fa0b090671041e80034b1fc401c4ea866f0245f4e7573a90005b2a8000466e6202f000ce78843f2080045f208042151003021520028245f4e7543f9000000004fefffe8205148d7401c2c6f001c4a886738202e00047234242e0008760123c3000000004c010800222e000c2f4200102c40ddfc401bfbc8241671d0588953804a80671220514a8866f04cd7401c"
+    ],
+    [
+     "stock",
+     "0x40025898",
+     8
+    ],
+    [
+     "hex",
+     "71a80002b08266e67009b0ae000467e4202f001020415288e0802f4800104aae001467640680ffffffc04a806f5a2041240f10bc002b06820000001442812242760a52894c4308044c4308005281204441e8003036081343ffff4a8067067803b88166dc226f00102042d1c112e0b1c266fa4200206f00101180180070014cd7401c4fef00184e754a806c162041"
+    ],
+    [
+     "stock",
+     "0x4002b066",
+     8
+    ],
+    [
+     "hex",
+     "10bc002d448042812242609e2f41"
+    ],
+    [
+     "stock",
+     "0x40037b32",
+     8
+    ],
+    [
+     "hex",
+     "001442812242608c2f032f02243c40081c284878008020424e90"
+    ],
+    [
+     "stock",
+     "0x4003dbc2",
+     8
+    ],
+    [
+     "hex",
+     "4878004522424e91588f4a8066000084"
+    ],
+    [
+     "stock",
+     "0x40044ecc",
+     12
+    ],
+    [
+     "hex",
+     "6370588f26004a80666c42822f02"
+    ],
+    [
+     "stock",
+     "0x400365c2",
+     10
+    ],
+    [
+     "hex",
+     "665452827010b08266ea206f000c202800202240206900180680000000144a886732b1c0672e2268000822110c81401e2ee867340c81401e2a54672c0c81401e305c67240c81401e26c4671c206800044a8866ce7601"
+    ],
+    [
+     "stock",
+     "0x401631fc",
+     8
+    ],
+    [
+     "hex",
+     "241f42832003261f4e75243c000000902f02"
+    ],
+    [
+     "stock",
+     "0x400365c2",
+     10
+    ],
+    [
+     "hex",
+     "66da52820c820000009c66e8760160cc"
+    ],
+    [
+     "stock",
+     "0x4002d196",
+     8
+    ],
+    [
+     "hex",
+     "fa0a20404868"
+    ],
+    [
+     "stock",
+     "0x400af0ec",
+     8
+    ],
+    [
+     "hex",
+     "206f0010588f720b2080b280654043f90000000006808000ea002051244012124a886712738171d0588953804a80670e20514a8866f0241f2008245f4e7571a80002b08167f020514a8866da60e8241f91c82008"
+    ],
+    [
+     "stock",
+     "0x400db1dc",
+     8
+    ],
+    [
+     "hex",
+     "700748d74cfcb0af007865124aaf0074670c206f007471d053804a80670a4cd74cfc4fef00704e75206f0078d1fc402911381210760b75812f420034b68265de282f0078202f0078ef8ceb882f440038"
+    ],
+    [
+     "stock",
+     "0x401152ec",
+     8
+    ],
+    [
+     "hex",
+     "a985a93c00000000a186ab87a382a583a784af80a93c00000020a13c00000000a33c00000000a53c00000000a73c00000000ab3c00000000af3c00000000206f00802f4000582f4400542f4300502f42004c2f4700482f4600442f45004045ef00604de800107158e0804a406d0000e014c0bdc866f0242f0078263c00000092282f00844df9000000004c0328001f41006a2042d1ce2f420030b8a8000a6600031e2028000e4a806700031442062f40006c1f46006b4a916600009a7e0fbea900046c000090202f0078246f0030d5cee788"
+    ],
+    [
+     "stock",
+     "0x401132b4",
+     10
+    ],
+    [
+     "hex",
+     "068080007000204042904a2a0004670e266f0074222f0030b7f618006776226f0038d3fc80006bf8222f0038068180006c784299b3c166fa2e2f0040222f0044242f0048262f004c282f00502a2f00542c2f0058a93c00000000a101ab02a303a504a705af06a9074cd74cfc4fef00704e7542406000ff1e4a91660a70e1b0a900046f0002864a916600ff60700122806000ff5871aa0005266f0074227cfc07000c7409e188206b0014102a00063f4000682451487900000000486f00642f2f00802f4900304e90102b0002226f00304fef000c2251204041e8ffde32087381b481653a718093ca780c41f90000000024400680ffffffdf45eaffde260a2a094c0438004c0408002443d5c852aa0004dbaa0008b3f008006304218908002c3c0002081871af0060c1c04c0068002f46002ca13c00000000a33c00000000ab3c000000002e2f003045f9000000007fb678072007e5882f47005c95c04a87672470209087e588226f0030d3fc000000002040203c00000000d1fc0000000020d9b1c066fa206f003891ca224a247c80006bf8d5c847e90080d1fc80006bfc2f4a00382f4b003442af00282f48003c201122290004282f002ca8000800a8810800a1c2a3c3068000003fff0681"
+    ],
+    [
+     "stock",
+     "0x400025d0",
+     8
+    ],
+    [
+     "hex",
+     "7ffe52c00c8100007ffe52c1"
+    ],
+    [
+     "stock",
+     "0x40008dd8",
+     8
+    ],
+    [
+     "hex",
+     "27829800258398005089448044818081718081af0028b3ef003466aa4aaf005c6728702090af005c226f0030223c00000000d3fc0000000071c0e5882040d1fc0000000022d8b1c166fa242f00787001123900000000e5a8808113c0000000004aaf0028673e4243282f00302e2f0040222f0044242f00482a2f00542c2f00583d834808262f004c282f0050a93c00000000a101ab02a303a504a705af06a9076000fdde206f0030d1ce3028000843e800087a3f528073c03280ba816400fd9242062e2f0040222f0044242f0048262f004c282f00502a2f0054114600042c2f0058a93c00000000a101ab02a303a504a705af06a9076000fd882a2f0084246f0030d5ce2545000a2f052f4900284eb900000000588f2540000e226f00246000fcc8486f00602f2f00802f092f2f0040"
+    ],
+    [
+     "stock",
+     "0x40029982",
+     8
+    ],
+    [
+     "hex",
+     "4eb9000000004fef00186000fcbe1239000000002f024a01674e203c80006c78227c80006bf8080100006616e289747f06800000008043e90080c2820801000067ea20494298b08866fae289747fc2824a01670c43e9008006800000008060c6420013c000000000"
+    ],
+    [
+     "stock",
+     "0x40001de6",
+     10
+    ],
+    [
+     "stock",
+     "0x40002888",
+     10
+    ],
+    [
+     "hex",
+     "4ab900000000670a4a826706700bb083642645f90000000020524a8867102f032f024e90588a508f20524a88"
+    ],
+    [
+     "stock",
+     "0x4011e49c",
+     12
+    ],
+    [
+     "hex",
+     "42a72f024879000000004eb90000000045f9000000004fef000c41f9000000001180380020524a8866bc60ca"
+    ],
+    [
+     "stock",
+     "0x40035474",
+     8
+    ],
+    [
+     "hex",
+     "4ab900000000670000fa4ab900000000670000fc700123c00000000042b900000000486efffc4ebafa2a588f2d40fff84a80670000ce2040720171a80003b280640000c04aa8000c670000b82079419f28f84a88670000ac206800204a88670000a2206800184a886700009820680008243c4023502cb4906600"
+    ],
+    [
+     "stock",
+     "0x400f250e",
+     8
+    ],
+    [
+     "stock",
+     "0x4003f5e6",
+     8
+    ],
+    [
+     "hex",
+     "48780060"
+    ],
+    [
+     "stock",
+     "0x4004d998",
+     8
+    ],
+    [
+     "hex",
+     "07264fef0018202efffc206efff843f90000000075b1080073a800032068000cb282630871b1080041f00c002d50fff82f3c"
+    ],
+    [
+     "stock",
+     "0x40037b5e",
+     8
+    ],
+    [
+     "hex",
+     "1be82f2efff8487900000000487900000000"
+    ],
+    [
+     "stock",
+     "0x40009cf0",
+     8
+    ],
+    [
+     "hex",
+     "48780002487800702f00"
+    ],
+    [
+     "stock",
+     "0x4004d998",
+     8
+    ],
+    [
+     "stock",
+     "0x400fbe7c",
+     8
+    ],
+    [
+     "stock",
+     "0x40035526",
+     10
+    ],
+    [
+     "hex",
+     "4ab9000000006600ff0c"
+    ],
+    [
+     "stock",
+     "0x40035524",
+     12
+    ],
+    [
+     "stock",
+     "0x40042cdc",
+     8
+    ],
+    [
+     "hex",
+     "2479000000004a8a67784ab900000000660001324ab900000000677e486efffc4ebaf904588f20404a806724202efffc43f90000000073a8000375b10800b282634a71b1"
+    ],
+    [
+     "stock",
+     "0x40025e16",
+     8
+    ],
+    [
+     "hex",
+     "f698508f2039000000004a806d1052807208b2806c0270ff23c0000000004ab90000000067107201206e000842b90000000011410020"
+    ],
+    [
+     "stock",
+     "0x40042e1c",
+     10
+    ],
+    [
+     "hex",
+     "42802f002f084ebaf650508f60b677aa0002720123c1000000002a3c419a6d9c47f900000000283c419a6bf8243c00006d98247c401c3fa0b692664c7009b0aa000467442042d1fc419a48882d48fff84aaa0014670000c4286efff8224441e90004220c20092950000441e9000892892950000841e9001006800000005443f018002298b08866f645ea00340682000000540c82000085e0669e246b0004588b4a8a6700feec77aa0002243c00006d98247c401c3fa0608042a7263c0000000042822f0242b9000000004ebaf54247f900000000508f4a80672e42a72f00487900000000"
+    ],
+    [
+     "stock",
+     "0x4002face",
+     8
+    ],
+    [
+     "hex",
+     "178028005282700cb0826700fe9042a72f024ebaf50e508f4a8066d24200178028005282700cb08266e46000fe70286efff8224541e90004220c20092950000441e9000892892950000841e900100680000000546000ff3c700123c000000000"
+    ],
+    [
+     "stock",
+     "0x4003f294",
+     8
+    ],
+    [
+     "hex",
+     "000c2f0a2f024ab900000000670000842228001044c16b7a2028000c0c8000000080676e740fb4806c680680ffffff902d40ffe47407b48065664ab9000000006750486effea2d41ffdc4ebaf6fa588f222effdc20404a80673871a800037401b480642e4aa80008672871a80004b0aeffe4661ec4812d42ffd808010000660001504ab9000000006c3870ff23c000000000242effd04280246e"
+    ],
+    [
+     "stock",
+     "0x400d52cc",
+     8
+    ],
+    [
+     "hex",
+     "242effd0246effd423c000000000428042b90000000042b9000000004e5e4e752f2e00082d48ffe04ebaf5a2588f4a8067b67001242effea223c401cb88c486effee2d41fff22f022d42ffe41d40fff64ebaf3c6508f4a80678e42a72f004879000000002d40ffdc4eb900000000"
+    ],
+    [
+     "stock",
+     "0x4003bbb4",
+     8
+    ],
+    [
+     "hex",
+     "222effdc528075a80003b4806f042d40ffd82f2effd842a774012f014879000000002d48ffe04eb900000000226effee20112440486efff22f09226a001045eeffdb4e91222effe443f900000000139218002f2effd8206effe02f084ebaf38e4fef0020202effd8486effe9206effe0e78820680008d1c02f28"
+    ],
+    [
+     "stock",
+     "0x400335fa",
+     8
+    ],
+    [
+     "stock",
+     "0x4004bd5e",
+     10
+    ],
+    [
+     "stock",
+     "0x40086106",
+     8
+    ],
+    [
+     "hex",
+     "40035fe8"
+    ],
+    [
+     "stock",
+     "0x4009f680",
+     10
+    ],
+    [
+     "hex",
+     "4fef001823c20000000070ff23c0000000006000fec42f2e00082d48ffe04ebaf494588f42b9000000007201b380206effe0242effd0246effd473a8000423c100000000448023c00000000042804e5e4e754ab90000000067184ab9000000006d10203900000000206f0008b0a8000c670442804e75203900000000528023c0000000007202b2806c0c70ff23c000000000428060de"
+    ],
+    [
+     "stock",
+     "0x40108632",
+     8
+    ],
+    [
+     "hex",
+     "fff448d702032f022f0a4eb900000000508f4cd702034fef000c41f98000ea0c4e752f0a"
+    ],
+    [
+     "stock",
+     "0x40096448",
+     8
+    ],
+    [
+     "hex",
+     "ffc400000c80ffcfffff6e0a203cffd0000072d0601a0c80002300006f08702348407223602a2200484148c14a806c1091c806810000000c53884a816df46026740bb4816c16204141e8fff4b4886c10307c00020681ffffffe8600a91c860062208307c0001e08045f90000000022721c00718022321c049289e0814c0108002208d0894a886d04e3a860044481e2a0"
+    ],
+    [
+     "stock",
+     "0x400012a8",
+     8
+    ],
+    [
+     "hex",
+     "ffd8222f003420010680c00033e2d08048d71c3c206f"
+    ],
+    [
+     "stock",
+     "0x40093f24",
+     8
+    ],
+    [
+     "hex",
+     "002c242f0030286f00402f450024224071d143f900000000163118007201e08820813f4000224aa800046f0822280004d28160024201283c0000009293c94c02480045f900000000158148073202c2fc00922041d1fc0000000042987a205289ba8966f62f2f00242f022f4000264eb94011e4c2258b4800508f202f001e4a6f0022670a727fb2806406707f600270011580480573837bab0003ba816202420372014245e188d5c415430006154100043545000810032f4c0030394000082f42002c226b0010"
+    ],
+    [
+     "stock",
+     "0x400e31d4",
+     8
+    ],
+    [
+     "hex",
+     "4ed1ffffffffffffffffab0cc0de0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014e"
+    ],
+    [
+     "stock",
+     "0x4028864c",
+     12
+    ],
+    [
+     "stock",
+     "0x40299dbc",
+     8
+    ],
+    [
+     "hex",
+     "10f39a5111f5b185130722351428d60e155bc49716a0f3f617f979c719667bf91ae931de1c82e5271e34f2e420000000"
+    ],
+    [
+     "stock",
+     "0x402413d4",
+     8
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 1464
+  }
+ },
+ "symbols": {
+  "ratio_of": [
+   ".run",
+   3520
+  ],
+  "SEMI": [
+   ".run",
+   4072
+  ],
+  "sound_of": [
+   ".run",
+   0
+  ],
+  "set_label": [
+   ".run",
+   74
+  ],
+  "knob_text": [
+   ".run",
+   164
+  ],
+  "asked": [
+   ".bss",
+   20
+  ],
+  "plain_press": [
+   ".run",
+   436
+  ],
+  "start_hit.constprop.0": [
+   ".run",
+   3680
+  ],
+  "type_of": [
+   ".bss",
+   281
+  ],
+  "run": [
+   ".bss",
+   294
+  ],
+  "selected": [
+   ".run",
+   652
+  ],
+  "win": [
+   ".bss",
+   24
+  ],
+  "wrote": [
+   ".bss",
+   280
+  ],
+  "page_up": [
+   ".bss",
+   16
+  ],
+  "reread": [
+   ".bss",
+   8
+  ],
+  "dialled": [
+   ".bss",
+   4
+  ],
+  "tap_ticks": [
+   ".run",
+   3924
+  ],
+  "redraw": [
+   ".bss",
+   12
+  ],
+  "tap_turns": [
+   ".bss",
+   0
+  ],
+  "tap_enc": [
+   ".run",
+   3920
+  ],
+  "mw_voice_key": [
+   ".run",
+   2880
+  ],
+  "mw_voice_tick": [
+   ".run",
+   2398
+  ],
+  "mw_voice_applied": [
+   ".run",
+   1982
+  ],
+  "mw_voice_project": [
+   ".run",
+   2870
+  ],
+  "mw_voice_applied_gate": [
+   ".run",
+   3484
+  ],
+  "mw_voice_draw": [
+   ".run",
+   2098
+  ],
+  "mw_voice_meter": [
+   ".run",
+   3928
+  ],
+  "mw_voice_render_out": [
+   ".run",
+   1888
+  ],
+  "mw_voice_enc": [
+   ".run",
+   3410
+  ],
+  "mw_voice_run": [
+   ".run",
+   762
+  ],
+  "mw_voice_params": [
+   ".run",
+   4052
+  ]
+ },
+ "exports": [
+  "mw_voice_meter",
+  "mw_voice_run"
+ ],
+ "imports": [
+  "core_store_get",
+  "core_store_set",
+  "ev_sound_applied",
+  "mw_machine_sections",
+  "mw_voice_type",
+  "mw_voices"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   166,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   202,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   690,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   988,
+   "abs32",
+   "sec:.bss",
+   294
+  ],
+  [
+   ".run",
+   1256,
+   "abs32",
+   "sec:.bss",
+   152
+  ],
+  [
+   ".run",
+   1310,
+   "abs32",
+   "sec:.run",
+   3928
+  ],
+  [
+   ".run",
+   1404,
+   "abs32",
+   "sec:.bss",
+   152
+  ],
+  [
+   ".run",
+   1438,
+   "abs32",
+   "sec:.bss",
+   312
+  ],
+  [
+   ".run",
+   1446,
+   "abs32",
+   "sec:.bss",
+   152
+  ],
+  [
+   ".run",
+   1452,
+   "abs32",
+   "sec:.bss",
+   24
+  ],
+  [
+   ".run",
+   1608,
+   "abs32",
+   "sec:.bss",
+   280
+  ],
+  [
+   ".run",
+   1614,
+   "abs32",
+   "sec:.bss",
+   312
+  ],
+  [
+   ".run",
+   1626,
+   "abs32",
+   "sec:.bss",
+   152
+  ],
+  [
+   ".run",
+   1644,
+   "abs32",
+   "sec:.bss",
+   280
+  ],
+  [
+   ".run",
+   1654,
+   "abs32",
+   "sec:.bss",
+   280
+  ],
+  [
+   ".run",
+   1834,
+   "abs32",
+   "sec:.run",
+   3520
+  ],
+  [
+   ".run",
+   1876,
+   "abs32",
+   "sec:.run",
+   3680
+  ],
+  [
+   ".run",
+   1890,
+   "abs32",
+   "sec:.bss",
+   280
+  ],
+  [
+   ".run",
+   1974,
+   "abs32",
+   "sec:.bss",
+   280
+  ],
+  [
+   ".run",
+   2000,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   2018,
+   "abs32",
+   "sym:ev_sound_applied",
+   0
+  ],
+  [
+   ".run",
+   2060,
+   "abs32",
+   "sym:mw_voice_type",
+   0
+  ],
+  [
+   ".run",
+   2066,
+   "abs32",
+   "sym:core_store_get",
+   0
+  ],
+  [
+   ".run",
+   2072,
+   "abs32",
+   "sym:ev_sound_applied",
+   0
+  ],
+  [
+   ".run",
+   2082,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   2108,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   2118,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2130,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   2136,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   2272,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   2322,
+   "abs32",
+   "sec:.run",
+   4124
+  ],
+  [
+   ".run",
+   2328,
+   "abs32",
+   "sec:.run",
+   4127
+  ],
+  [
+   ".run",
+   2378,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   2408,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   2418,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   2428,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   2456,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   2488,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   2508,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   2514,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   2528,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   2568,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   2580,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   2734,
+   "abs32",
+   "sym:core_store_get",
+   0
+  ],
+  [
+   ".run",
+   2744,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   2754,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   2770,
+   "abs32",
+   "sym:mw_voice_type",
+   0
+  ],
+  [
+   ".run",
+   2874,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   2894,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   2946,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   3018,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3028,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3058,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   3066,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   3072,
+   "abs32",
+   "sec:.bss",
+   20
+  ],
+  [
+   ".run",
+   3144,
+   "abs32",
+   "sym:mw_voice_type",
+   0
+  ],
+  [
+   ".run",
+   3154,
+   "abs32",
+   "sym:core_store_get",
+   0
+  ],
+  [
+   ".run",
+   3196,
+   "abs32",
+   "sym:mw_voice_type",
+   0
+  ],
+  [
+   ".run",
+   3206,
+   "abs32",
+   "sym:core_store_set",
+   0
+  ],
+  [
+   ".run",
+   3240,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   3334,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   3342,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3366,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   3392,
+   "abs32",
+   "sec:.run",
+   3920
+  ],
+  [
+   ".run",
+   3400,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3412,
+   "abs32",
+   "sym:mw_voices",
+   0
+  ],
+  [
+   ".run",
+   3420,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3428,
+   "abs32",
+   "sec:.run",
+   3920
+  ],
+  [
+   ".run",
+   3448,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   3456,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   3470,
+   "abs32",
+   "sec:.run",
+   3924
+  ],
+  [
+   ".run",
+   3498,
+   "abs32",
+   "sec:.run",
+   1982
+  ],
+  [
+   ".run",
+   3636,
+   "abs32",
+   "sec:.run",
+   4072
+  ],
+  [
+   ".run",
+   3732,
+   "abs32",
+   "sec:.bss",
+   281
+  ],
+  [
+   ".run",
+   3780,
+   "abs32",
+   "sec:.bss",
+   294
+  ],
+  [
+   ".run",
+   3798,
+   "abs32",
+   "sec:.bss",
+   312
+  ],
+  [
+   ".run",
+   4068,
+   "abs32",
+   "sec:.run",
+   164
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x4011f654",
+   "len": 6,
+   "stock_sha256": "8d753c8b075b6816018e083a569be977258c02b63721ca61e82d721ccd63c61b",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:mw_voice_applied_gate",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {
+  "mw_voices": {
+   "entry": 4
+  },
+  "ev_sound_applied": {
+   "entry": 4
+  },
+  "mw_machine_sections": {
+   "entry": 4
+  }
+ },
+ "contribute": [
+  {
+   "to": "ev_tick",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_tick",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_draw",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_draw",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_key",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_key",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_enc",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_enc",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_project",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_project",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_render_out",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_render_out",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "core_params",
+   "order": 10,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_voice_params",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "core_machine_sections",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:mw_machine_sections",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {
+  "core": "0.40"
+ },
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "voice.c": "7b49c6c98b52a6acac21afec53e5d55d26dc3cf814815f69c9b4cea17fa07a56",
+   "voice.s": "3c8e8e6cbb0cdaf02bd6e2a3525a6844089f46003e88a0c9bd505162d3cfd83e"
+  }
+ },
+ "signature": null,
+ "storage": [
+  {
+   "sym": "mw_voice_type",
+   "scope": "sound",
+   "bits": 3
+  }
+ ]
+}

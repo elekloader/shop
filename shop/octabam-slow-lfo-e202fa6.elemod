@@ -1,0 +1,231 @@
+{
+ "elemod": 2,
+ "id": "octabam-slow-lfo",
+ "version": "e202fa6",
+ "title": "SLOW LFO",
+ "description": "LFO MULT gains 1/2X, 1/4X and 1/8X on audio and MIDI tracks: LFOs up to eight times slower. (octabam module slow-lfo, converted from e202fa6)",
+ "category": "Machines and the sequencer",
+ "author": "nathangroth",
+ "license": "MIT",
+ "target": {
+  "device": "octatrack",
+  "product": "Octatrack",
+  "os": "1.40C",
+  "syx_sha256": "0a8d2d2b35c2cc78fa338576adc1af0cbc094cef973255103165c73edd87f2b6",
+  "section3_sha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "section3_len": 1112560
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 184,
+   "parts": [
+    [
+     "hex",
+     "4c03680071b228245f806b045280e0a6203c000021d14ef94000cfba79b228240c840000000663027800bc834ef94000cfdc4c03680071b228245f806b045280e0a6203c000021d14ef940003c2079b228240c840000000663027800bc834ef940003c42222f00087007b2806d207009b2806e1a5f8141f9000000002f301c002f2f0008"
+    ],
+    [
+     "stock",
+     "0x40016c3c",
+     8
+    ],
+    [
+     "hex",
+     "4e75222f000820014ef94003bdaa0000000000000000000000000000312f325800312f345800312f38580000"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "SPRINTF": [
+   "abs",
+   1073822216
+  ],
+  ".stock": [
+   ".run",
+   142
+  ],
+  "sl_labels": [
+   ".run",
+   156
+  ],
+  "sl_half": [
+   ".run",
+   168
+  ],
+  "sl_quarter": [
+   ".run",
+   173
+  ],
+  "sl_eighth": [
+   ".run",
+   178
+  ],
+  "sl_rate_midi": [
+   ".run",
+   50
+  ],
+  "sl_mult_midi": [
+   ".run",
+   78
+  ],
+  "sl_format": [
+   ".run",
+   100
+  ],
+  "sl_rate_audio": [
+   ".run",
+   0
+  ],
+  "sl_mult_audio": [
+   ".run",
+   28
+  ]
+ },
+ "exports": [
+  "sl_format",
+  "sl_mult_audio",
+  "sl_mult_midi",
+  "sl_rate_audio",
+  "sl_rate_midi"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   120,
+   "abs32",
+   "sec:.run",
+   156
+  ],
+  [
+   ".run",
+   156,
+   "abs32",
+   "sec:.run",
+   168
+  ],
+  [
+   ".run",
+   160,
+   "abs32",
+   "sec:.run",
+   173
+  ],
+  [
+   ".run",
+   164,
+   "abs32",
+   "sec:.run",
+   178
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x4000cfb0",
+   "len": 10,
+   "stock_sha256": "c678245d7ce37e6e2015c6afd77586647e4256e7c6fe6a3a19becaf6a72a3c4e",
+   "new": "4ef9000000004e714e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:sl_rate_audio",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4000cfd6",
+   "len": 6,
+   "stock_sha256": "276d922e3f6a8ee67c6753d8daa4ad043ec1302312c00e3666359a8271bde460",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:sl_mult_audio",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40003c16",
+   "len": 10,
+   "stock_sha256": "c678245d7ce37e6e2015c6afd77586647e4256e7c6fe6a3a19becaf6a72a3c4e",
+   "new": "4ef9000000004e714e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:sl_rate_midi",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40003c3c",
+   "len": 6,
+   "stock_sha256": "276d922e3f6a8ee67c6753d8daa4ad043ec1302312c00e3666359a8271bde460",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:sl_mult_midi",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4003bda4",
+   "len": 6,
+   "stock_sha256": "dc3fa25b517cf6f05c537857b0b95f8f0d59d4b7f8a6a811f3a52d309ef83c43",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:sl_format",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400d38b0",
+   "len": 4,
+   "stock_sha256": "1561ade0621c5acf44b780521f95a1e0b19b4e5032945b860c4032fc28a3a23b",
+   "new": "0000000a",
+   "kind": "data",
+   "relocs": []
+  },
+  {
+   "addr": "0x400d421c",
+   "len": 4,
+   "stock_sha256": "1561ade0621c5acf44b780521f95a1e0b19b4e5032945b860c4032fc28a3a23b",
+   "new": "0000000a",
+   "kind": "data",
+   "relocs": []
+  }
+ ],
+ "collections": {},
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "unit.s": "8f96d46ee07ac4cba92d516ba1f7a4e7fe7f18726dea628063afe9dbcabded5f"
+  }
+ },
+ "signature": null
+}

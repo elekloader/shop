@@ -1,0 +1,403 @@
+{
+ "elemod": 2,
+ "id": "digitakt-qol",
+ "version": "1.5.0",
+ "title": "Digitakt MK1 QoL",
+ "description": "LED-only external TELOS sequencer feedback for Digitakt MK1 OS 1.54 / Core 4.5: stock red ordinary trigs, warm reddish-purple P-locks, deep-blue microtiming and golden-yellow conditions/probability. P-lock flash requests are made steady; selection, recording, mute and modifier indications pass through.",
+ "category": "Utility",
+ "author": "Digitakt MK1 QoL contributors",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "digitakt-mk1",
+  "product": "Digitakt mk1",
+  "os": "1.54",
+  "syx_sha256": "f78ba80fa7b1da5fb0e1ff61ad61e9e71aafe79f4364fc49679f3651353e3cf6",
+  "section3_sha256": "5c58bf9e3949ef09977c5fc007a61e8d026931f67f1621238379dfb8ee4d31a2",
+  "section3_len": 2479680
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 936,
+   "parts": [
+    [
+     "hex",
+     "206f00084a886720202800102228000c08000004661a0800000067107001b081673255814a81673642804e754a8066f87001b081671255814a8166ec420013c00000000042804e75420013c00000000042804e7513c00000000042804e75700113c00000000042804e751039000000001239000000008081"
+    ],
+    [
+     "stock",
+     "0x400b9ba8",
+     8
+    ],
+    [
+     "hex",
+     "4e7500002f02700fb0af0008650000ce723fb2af000c650000c4342f001208020000670000b830020280000008800c8000000800670000ae207c3fffffffb1ef00146456202f000c726c243c00001b354c010800222f00084c0218002040203c47ffff9641e838f0d1c19088b0af00146528d1ef0014220806810000006a71900c80000000ff665c71a8000154880c80000000ff664eb1c166e44aaf0018673c206f00187414202f"
+    ],
+    [
+     "stock",
+     "0x40140ff0",
+     8
+    ],
+    [
+     "hex",
+     "103008007380b4816436"
+    ],
+    [
+     "stock",
+     "0x40084028",
+     8
+    ],
+    [
+     "hex",
+     "722ab2806428206f0018202f000c0680000001004a300800660e202f001c241f4e75241f701b4e75241f700e4e75241f701f"
+    ],
+    [
+     "stock",
+     "0x4000cd04",
+     8
+    ],
+    [
+     "hex",
+     "4001d422588f7203b280650a220023c1000000004e7572ff23c100000000"
+    ],
+    [
+     "stock",
+     "0x400d27e6",
+     8
+    ],
+    [
+     "hex",
+     "4eb9400084b6588f720fb2af000865222200740f5381b481651841f9000000007201"
+    ],
+    [
+     "stock",
+     "0x400e6a1e",
+     8
+    ],
+    [
+     "hex",
+     "e1a983b900000000241f"
+    ],
+    [
+     "stock",
+     "0x400d27e6",
+     8
+    ],
+    [
+     "hex",
+     "4eb9400084d6588f720fb2af000865222200740f5381b481651841f9000000007201"
+    ],
+    [
+     "stock",
+     "0x400e6a1e",
+     8
+    ],
+    [
+     "hex",
+     "e1a983b900000000"
+    ],
+    [
+     "stock",
+     "0x4001c046",
+     8
+    ],
+    [
+     "hex",
+     "22394197c6b42f03760f2f022f4100182239000000002f41001c242f002c20022f6f002800102f6f0030000c53802f6f00340008b680650001167001e5a8c0b9000000004a806700010641f90000000077b028002f43002022394199ec382f4100144eb9000000004a80670000be4aaf0014670000b6202f00140680c00000000c8007fe13c0620000a2760fb6af0018650000987003b0af001c6500008e72ffb2af002067000084b6af00206d7c202f001c263c0000038f222f0018226f0014e9884c031800d3c1d0af002073c041f11a0012101628000130437603b6af000866483608e1897783828308030000673a206f000c76015588b688652e487800032f092f2f001c3f0142672f002f2f002c4ebafd5a2f40002070034fef0018b0af000c673476022f43000c2f6f000800342f6f000c00302f42002c2f6f00100028241f261f"
+    ],
+    [
+     "stock",
+     "0x4006ff8e",
+     8
+    ],
+    [
+     "hex",
+     "83a072ff2f4100206000ff02721bb2af000866ca72022f41000c2f6f000800342f6f000c00302f42002c2f6f00100028241f261f"
+    ],
+    [
+     "stock",
+     "0x4006ff8e",
+     8
+    ],
+    [
+     "hex",
+     "83a00000ffffffff"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 25
+  }
+ },
+ "symbols": {
+  "trk_down": [
+   ".bss",
+   0
+  ],
+  "func_down": [
+   ".bss",
+   1
+  ],
+  "grid_page": [
+   ".run",
+   932
+  ],
+  "step_for_led": [
+   ".bss",
+   8
+  ],
+  "mapped_leds": [
+   ".bss",
+   4
+  ],
+  "qol_key": [
+   ".run",
+   0
+  ],
+  "qol_grid_color": [
+   ".run",
+   132
+  ],
+  "qol_grid_trig_led": [
+   ".run",
+   412
+  ],
+  "qol_grid_led_set": [
+   ".run",
+   532
+  ],
+  "qol_grid_page": [
+   ".run",
+   374
+  ],
+  "qol_modifiers_clear": [
+   ".run",
+   106
+  ],
+  "qol_grid_alt_trig_led": [
+   ".run",
+   472
+  ]
+ },
+ "exports": [
+  "qol_grid_alt_trig_led",
+  "qol_grid_color",
+  "qol_grid_led_set",
+  "qol_grid_page",
+  "qol_grid_trig_led",
+  "qol_key",
+  "qol_modifiers_clear"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   64,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   76,
+   "abs32",
+   "sec:.bss",
+   1
+  ],
+  [
+   ".run",
+   86,
+   "abs32",
+   "sec:.bss",
+   1
+  ],
+  [
+   ".run",
+   98,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   108,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   114,
+   "abs32",
+   "sec:.bss",
+   1
+  ],
+  [
+   ".run",
+   396,
+   "abs32",
+   "sec:.run",
+   932
+  ],
+  [
+   ".run",
+   406,
+   "abs32",
+   "sec:.run",
+   932
+  ],
+  [
+   ".run",
+   446,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   464,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   506,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   524,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   554,
+   "abs32",
+   "sec:.run",
+   932
+  ],
+  [
+   ".run",
+   600,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   612,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   636,
+   "abs32",
+   "sec:.run",
+   106
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x40035894",
+   "len": 6,
+   "stock_sha256": "a83c437f2980243baa8b43cce722c7e1687135d640d0c560ad0c305ec875094f",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qol_grid_page",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400358ee",
+   "len": 6,
+   "stock_sha256": "8989ce29abb493bdb20230a5f402668bd9ec68549b1297468ea5b5749534bb8e",
+   "new": "47f900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qol_grid_trig_led",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400359a6",
+   "len": 6,
+   "stock_sha256": "65dafadd340f022d1f6b821499d40fbcddea9abb734d6c1f2ca1e0af17c084c7",
+   "new": "47f900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qol_grid_alt_trig_led",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x400358f4",
+   "len": 6,
+   "stock_sha256": "a039c182631adae19a8fd41290ca9371e83933eca0610444eeadd30d88255d2c",
+   "new": "49f900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qol_grid_led_set",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [
+  {
+   "to": "ev_key",
+   "order": 1,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:qol_key",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {
+  "names": [],
+  "core": "4.5"
+ },
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "qol.c": "b4097ef8bc0d08bb4a668c43d576e7f968594f98fe907cb845119aa47a6ecd54",
+   "led_feedback.c": "48535aed046ca0e79e102788ea081dfae3ff751d4a082540fd52880f977058e9"
+  }
+ },
+ "signature": null
+}

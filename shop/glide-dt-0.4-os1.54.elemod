@@ -1,0 +1,951 @@
+{
+ "elemod": 2,
+ "id": "glide-dt",
+ "version": "0.4",
+ "title": "GLIDE",
+ "description": "GLIDE for the Digitakt mk1: Digitone-style portamento and legato on every audio track, on the TRIG page's two blank knobs. G, PORT: the glide time, OFF or 1-127; a note slides in pitch from the note before it. H, LEG: OFF or ON; ON, only a note that starts while the one before it is still held (its LEN) glides, and the sample and envelopes carry on at the new pitch instead of starting again. Both are trig parameters, kept in the pattern and p-lockable per step like NOTE or VEL (they use the audio track's unused chord-note fields NOT3 and NOT4, so older patterns open with PORT and LEG OFF). SLICE tracks glide too, in the TRIG page slice modes that play a slice chromatically (in NOTE mode, where the note picks the slice, leave PORT OFF). For OS 1.53 and 1.54; needs core 4.1 and seq-events 0.2 (ev_fire_locks).",
+ "category": "Sequencer",
+ "author": "Robbie",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "digitakt-mk1",
+  "product": "Digitakt mk1",
+  "os": "1.54",
+  "syx_sha256": "f78ba80fa7b1da5fb0e1ff61ad61e9e71aafe79f4364fc49679f3651353e3cf6",
+  "section3_sha256": "5c58bf9e3949ef09977c5fc007a61e8d026931f67f1621238379dfb8ee4d31a2",
+  "section3_len": 2479680
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 2453,
+   "parts": [
+    [
+     "hex",
+     "2f0548574eb900000000588f2a1f22572ebc80001f184ed12f002f022f0a4eb9000000004fef000c2a0066062ebc40032c924e752f0a2f02"
+    ],
+    [
+     "stock",
+     "0x4000f20a",
+     12
+    ],
+    [
+     "hex",
+     "2f2f00184eb900000000"
+    ],
+    [
+     "stock",
+     "0x40166f36",
+     16
+    ],
+    [
+     "hex",
+     "400368ba508f"
+    ],
+    [
+     "stock",
+     "0x40012aee",
+     8
+    ],
+    [
+     "hex",
+     "4eb900000000"
+    ],
+    [
+     "stock",
+     "0x40072472",
+     8
+    ],
+    [
+     "hex",
+     "ffec707f222f0020e08148d7043c206f0018761c0681ffffffc0c280b6af001c67544a816624724f43f90000000042801181080052801231080066f4d1c04210"
+    ],
+    [
+     "stock",
+     "0x4000530c",
+     10
+    ],
+    [
+     "hex",
+     "7863b8816d367a09ba816d68760a70014c4318022248d1c006820000003012824210"
+    ],
+    [
+     "stock",
+     "0x4000530c",
+     10
+    ],
+    [
+     "hex",
+     "4a8167ac724f43f900000000428060aa780a7003240124484c44280214fc0031327c00022602d3c84c44380524050682000000301482760ad1c04c431802068200000030128260ac780a7002240124484c442802327c0001d3c826024c4438052405068200000030148260ca2f0a"
+    ],
+    [
+     "stock",
+     "0x4005fed2",
+     8
+    ],
+    [
+     "hex",
+     "206f001422394199ec38b48065727401b4af00186c6a4a816766243c0000038f4c020800224130bc0032d3c0703fb0af00106554246f0010d5c9102a03006b000082068000000040727fc08100800000500031400002703331400004122a03406b447381747f70020681ffffffc0c28200810000500031410006241f245f4e75"
+    ],
+    [
+     "stock",
+     "0x4002341c",
+     8
+    ],
+    [
+     "hex",
+     "71a90386747f72330680ffffffc0c082314100040080000050003140000273a90387747f70020681ffffffc0c2820081000050003141000660b871a90386747f0680ffffffc0c0820080000050006000ff7a207c8000198c43f9000000002010238088005888b1fc800019ac66f02039800019f423c0000000004e754fefffd091c848d77cfc2c6f0034428045f900000000760143f90000000047f900000000287c800015664bf9000000002f4e002c2a03e1ad2c6f002c24350c00121a2805c8964a84670001f64df90000000052964a01670e4df900000000b4b68800670001b62c4c381e2e0402870000ff0032160c87000050006700012022394199ec382c3c000000004a8167000142283c0000038f7c7f4c0048007e40d8812c4473ae038779ae0386c2860684ffffffc0c8862c3c000000002c46be8156c17f0144874a360800670001064df900000000223688004a816f00011e4a876700012c2c6f002c4685cb9652b9000000004a84670000dc2a11b485670000d472014c0448004df9000000002e3c0000000021827800243c0000800052b9000000002c3c00000000e6841541ffff1d810800220454814c412802283078003682240494852202e0817fd34c071800ee81660001424a826f00015e7201b4816f00013c0682000000ff0c82000001fe6300012c2801d88522842b840c002184680052805889548b49ec006a58887208b2806600fea4"
+    ],
+    [
+     "stock",
+     "0x4005e282",
+     10
+    ],
+    [
+     "hex",
+     "2e0102870000ff000c87000050006600fed27e7fc287c887425442562c3c000000002c464a4156c17f0144874a3608006600fefe42017e012c465889548b49ec006a58881541ffff1d870800528072082342fffcb2806600fe40609a4a81660c22390000000001016600fed64a8766c44a8467c02a11b4856600fee860b62c4c2e3c00000000381e243078002e0402870000ff0032160c87000050006600fe446000ff5e4a0167142c3c000000002c46b4b68800672042011541ffff2282720852805889548b49ec006a5888b2806600fdc86000ff222e3c000000002a1128307800240494857fd32202e0814c071800ee816700fec24a826e00fec466204207228452b9000000001547ffff2b840c00218468006000fecc4a8267e272ffb2826e00fea24207228452b9000000001547ffff60d820394197dfd44a80661620394197dfd84a80660c20394197dfbc7212b28067024e75701b721c23c0"
+    ],
+    [
+     "stock",
+     "0x401565fa",
+     8
+    ],
+    [
+     "hex",
+     "dfd84e754e56fff07201"
+    ],
+    [
+     "stock",
+     "0x40124094",
+     8
+    ],
+    [
+     "hex",
+     "20030680ffffffe5242e0010b280640c2002"
+    ],
+    [
+     "stock",
+     "0x40084e5e",
+     10
+    ],
+    [
+     "hex",
+     "2039000000007807223900000000b88065e24a816718283c000000a24c040800d280204171a8009e5d804a8067c64a8267c24204486effff2f032f2e00081d44ffff781b"
+    ],
+    [
+     "stock",
+     "0x40037018",
+     10
+    ],
+    [
+     "hex",
+     "22000681ffffc000028100007fffb88367404a8156c173014481e1894a826f3e243c000001002042d4814a826d20b1c26c022408068200004000028200007fff94802002"
+    ],
+    [
+     "stock",
+     "0x40084e5e",
+     10
+    ],
+    [
+     "hex",
+     "428260dc307c7f00d4814a826cd260f0243cffffff00307c0100d4814a826cc060de"
+    ],
+    [
+     "stock",
+     "0x400140d0",
+     10
+    ],
+    [
+     "hex",
+     "007c242e0018204241e8ffe57a01"
+    ],
+    [
+     "stock",
+     "0x40124044",
+     8
+    ],
+    [
+     "hex",
+     "222e0014226e001cba88641e"
+    ],
+    [
+     "stock",
+     "0x40179e82",
+     10
+    ],
+    [
+     "hex",
+     "007cffe82d4100142d4000104e5e4ef940093ab02a39000000007c07207900000000bc8565d04a8867162c3c000000a24c065800d1c57ba8009e5d854a8567b64200486effff7a1c2f022f091d40ffff4eb94003171c2f002f02ba8257c24879000000004ebaf986"
+    ],
+    [
+     "stock",
+     "0x40179e82",
+     8
+    ],
+    [
+     "hex",
+     "4fef001841f900000000223c000000002d4100147502448220302c004cee007cffe82d4000104e5e4ef940093ab0"
+    ],
+    [
+     "stock",
+     "0x40010026",
+     8
+    ],
+    [
+     "hex",
+     "242f0040246f003c4a826742206a007c4a88673a2039000000007607223900000000b68065284a816718263c000000a24c030800d280224171a9009e5d804a80670c202a00907601b6b00c00670a"
+    ],
+    [
+     "stock",
+     "0x400100aa",
+     8
+    ],
+    [
+     "hex",
+     "4e7542004bfaf8ea47f9000000001f40002f486f002f4878001b"
+    ],
+    [
+     "stock",
+     "0x40037016",
+     8
+    ],
+    [
+     "hex",
+     "2f004878001b"
+    ],
+    [
+     "stock",
+     "0x400cfad6",
+     10
+    ],
+    [
+     "hex",
+     "4e9542a748780014487800604878000a4878004a"
+    ],
+    [
+     "stock",
+     "0x4002cee8",
+     8
+    ],
+    [
+     "hex",
+     "2e85487900000000"
+    ],
+    [
+     "stock",
+     "0x4002b4d8",
+     10
+    ],
+    [
+     "hex",
+     "00552f3c"
+    ],
+    [
+     "stock",
+     "0x4002b4e6",
+     14
+    ],
+    [
+     "hex",
+     "001c4a2f002f6600013278557655428649f9000000004df90000000042a74878000520434868000d42a74868fff4"
+    ],
+    [
+     "stock",
+     "0x4001bb92",
+     8
+    ],
+    [
+     "hex",
+     "428052804a34080066f8e5882f0c4879000000004878ffff42a75386"
+    ],
+    [
+     "stock",
+     "0x400b0758",
+     8
+    ],
+    [
+     "hex",
+     "e28098802f04487900000000"
+    ],
+    [
+     "stock",
+     "0x40031bd8",
+     8
+    ],
+    [
+     "hex",
+     "4a866700ff1442002e030687000000252c0306830000000f06860000001a28061f40002f486f002f4878001c"
+    ],
+    [
+     "stock",
+     "0x40037016",
+     8
+    ],
+    [
+     "hex",
+     "2f004878001c2f054e9542a7487800142f074878000a"
+    ],
+    [
+     "stock",
+     "0x40086270",
+     8
+    ],
+    [
+     "hex",
+     "002c2e85487900000000"
+    ],
+    [
+     "stock",
+     "0x4002b4d8",
+     8
+    ],
+    [
+     "hex",
+     "2f062f3c"
+    ],
+    [
+     "stock",
+     "0x4002b4e6",
+     14
+    ],
+    [
+     "hex",
+     "001c4a2f002f662a26067c0149f90000000042a74878000520434868000d42a74868fff4"
+    ],
+    [
+     "stock",
+     "0x4001bb92",
+     8
+    ],
+    [
+     "hex",
+     "42806000ff244878ffff487800142f074878000a2f032f024e9326067c014fef001849f90000000060bc4878ffff7855487800147655487800604878000a4878004a"
+    ],
+    [
+     "stock",
+     "0x4001bb92",
+     8
+    ],
+    [
+     "hex",
+     "428649f9000000004df9000000006000feb2000000000000000000004f4e004f464600504f5254004c454700257300506f7274616d656e746f004c656761746f00"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 188
+  }
+ },
+ "symbols": {
+  "GL_TRIG_DRAW": [
+   "abs",
+   1073965242
+  ],
+  "GL_TURN_DONE": [
+   "abs",
+   1073949842
+  ],
+  "GL_VEL": [
+   "abs",
+   2147491608
+  ],
+  "fmt_value.isra.0": [
+   ".run",
+   120
+  ],
+  "count_in": [
+   ".bss",
+   156
+  ],
+  "gate_in": [
+   ".bss",
+   24
+  ],
+  "gliding": [
+   ".bss",
+   36
+  ],
+  "cur": [
+   ".bss",
+   124
+  ],
+  "coef": [
+   ".bss",
+   44
+  ],
+  "wrote": [
+   ".bss",
+   60
+  ],
+  "played": [
+   ".bss",
+   28
+  ],
+  "tgt": [
+   ".bss",
+   92
+  ],
+  "text.0": [
+   ".bss",
+   16
+  ],
+  "long_name": [
+   ".run",
+   2408
+  ],
+  "glide_in": [
+   ".run",
+   576
+  ],
+  "glide_rsite": [
+   ".run",
+   0
+  ],
+  "glide_tick": [
+   ".run",
+   1338
+  ],
+  "glide_locks": [
+   ".run",
+   348
+  ],
+  "glide_draw_s": [
+   ".run",
+   84
+  ],
+  "glide_delta": [
+   ".run",
+   1390
+  ],
+  "glide_psite": [
+   ".run",
+   52
+  ],
+  "glide_stats": [
+   ".bss",
+   0
+  ],
+  "glide_block": [
+   ".run",
+   618
+  ],
+  "glide_draw": [
+   ".run",
+   1834
+  ],
+  "glide_popup": [
+   ".run",
+   1622
+  ],
+  "glide_dsite": [
+   ".run",
+   24
+  ]
+ },
+ "exports": [
+  "glide_block",
+  "glide_delta",
+  "glide_draw",
+  "glide_draw_s",
+  "glide_dsite",
+  "glide_in",
+  "glide_locks",
+  "glide_popup",
+  "glide_psite",
+  "glide_rsite",
+  "glide_stats",
+  "glide_tick"
+ ],
+ "imports": [
+  "fw_active_track",
+  "fw_fillrect",
+  "fw_font5",
+  "fw_kit",
+  "fw_textf",
+  "fw_voice_note"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   6,
+   "abs32",
+   "sec:.run",
+   618
+  ],
+  [
+   ".run",
+   32,
+   "abs32",
+   "sec:.run",
+   1390
+  ],
+  [
+   ".run",
+   74,
+   "abs32",
+   "sec:.run",
+   1622
+  ],
+  [
+   ".run",
+   110,
+   "abs32",
+   "sec:.run",
+   1834
+  ],
+  [
+   ".run",
+   164,
+   "abs32",
+   "sec:.run",
+   2419
+  ],
+  [
+   ".run",
+   248,
+   "abs32",
+   "sec:.run",
+   2416
+  ],
+  [
+   ".run",
+   584,
+   "abs32",
+   "sec:.bss",
+   2147477264
+  ],
+  [
+   ".run",
+   612,
+   "abs32",
+   "sec:.bss",
+   24
+  ],
+  [
+   ".run",
+   636,
+   "abs32",
+   "sec:.bss",
+   36
+  ],
+  [
+   ".run",
+   644,
+   "abs32",
+   "sec:.bss",
+   124
+  ],
+  [
+   ".run",
+   650,
+   "abs32",
+   "sec:.bss",
+   44
+  ],
+  [
+   ".run",
+   662,
+   "abs32",
+   "sym:fw_voice_note",
+   0
+  ],
+  [
+   ".run",
+   696,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   708,
+   "abs32",
+   "sec:.bss",
+   60
+  ],
+  [
+   ".run",
+   752,
+   "abs32",
+   "sec:.bss",
+   28
+  ],
+  [
+   ".run",
+   800,
+   "abs32",
+   "sec:.bss",
+   28
+  ],
+  [
+   ".run",
+   824,
+   "abs32",
+   "sec:.bss",
+   156
+  ],
+  [
+   ".run",
+   854,
+   "abs32",
+   "sec:.bss",
+   8
+  ],
+  [
+   ".run",
+   880,
+   "abs32",
+   "sec:.bss",
+   28
+  ],
+  [
+   ".run",
+   886,
+   "abs32",
+   "sec:.bss",
+   92
+  ],
+  [
+   ".run",
+   902,
+   "abs32",
+   "sec:.bss",
+   4
+  ],
+  [
+   ".run",
+   908,
+   "abs32",
+   "sec:.bss",
+   60
+  ],
+  [
+   ".run",
+   1060,
+   "abs32",
+   "sec:.bss",
+   28
+  ],
+  [
+   ".run",
+   1128,
+   "abs32",
+   "sec:.bss",
+   24
+  ],
+  [
+   ".run",
+   1160,
+   "abs32",
+   "sec:.bss",
+   92
+  ],
+  [
+   ".run",
+   1200,
+   "abs32",
+   "sec:.bss",
+   60
+  ],
+  [
+   ".run",
+   1246,
+   "abs32",
+   "sec:.bss",
+   92
+  ],
+  [
+   ".run",
+   1290,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   1328,
+   "abs32",
+   "sec:.bss",
+   12
+  ],
+  [
+   ".run",
+   1434,
+   "abs32",
+   "sym:fw_active_track",
+   0
+  ],
+  [
+   ".run",
+   1442,
+   "abs32",
+   "sym:fw_kit",
+   0
+  ],
+  [
+   ".run",
+   1698,
+   "abs32",
+   "sym:fw_active_track",
+   0
+  ],
+  [
+   ".run",
+   1706,
+   "abs32",
+   "sym:fw_kit",
+   0
+  ],
+  [
+   ".run",
+   1772,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   1794,
+   "abs32",
+   "sec:.run",
+   2408
+  ],
+  [
+   ".run",
+   1800,
+   "abs32",
+   "sec:.bss",
+   16
+  ],
+  [
+   ".run",
+   1864,
+   "abs32",
+   "sym:fw_active_track",
+   0
+  ],
+  [
+   ".run",
+   1872,
+   "abs32",
+   "sym:fw_kit",
+   0
+  ],
+  [
+   ".run",
+   1938,
+   "abs32",
+   "sym:fw_fillrect",
+   0
+  ],
+  [
+   ".run",
+   2010,
+   "abs32",
+   "sec:.run",
+   2432
+  ],
+  [
+   ".run",
+   2060,
+   "abs32",
+   "sec:.run",
+   2423
+  ],
+  [
+   ".run",
+   2066,
+   "abs32",
+   "sym:fw_textf",
+   0
+  ],
+  [
+   ".run",
+   2112,
+   "abs32",
+   "sec:.run",
+   2432
+  ],
+  [
+   ".run",
+   2140,
+   "abs32",
+   "sym:fw_font5",
+   0
+  ],
+  [
+   ".run",
+   2240,
+   "abs32",
+   "sec:.run",
+   2432
+  ],
+  [
+   ".run",
+   2284,
+   "abs32",
+   "sec:.run",
+   2428
+  ],
+  [
+   ".run",
+   2350,
+   "abs32",
+   "sec:.run",
+   2428
+  ],
+  [
+   ".run",
+   2392,
+   "abs32",
+   "sec:.run",
+   2423
+  ],
+  [
+   ".run",
+   2398,
+   "abs32",
+   "sym:fw_textf",
+   0
+  ],
+  [
+   ".run",
+   2408,
+   "abs32",
+   "sec:.run",
+   2435
+  ],
+  [
+   ".run",
+   2412,
+   "abs32",
+   "sec:.run",
+   2446
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x40077f7c",
+   "len": 6,
+   "stock_sha256": "dbe09da325d91f8d9ba6f7d10b71b551ff0d7f160604db3059527dd048399f41",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:glide_rsite",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40032bc8",
+   "len": 6,
+   "stock_sha256": "b252fb5dd47b48f94d4adeb56555b385bcc5e722f82b89df67a289505ca02608",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:glide_dsite",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40032d4a",
+   "len": 6,
+   "stock_sha256": "a60dc838b63ab80504c5d249b7b5c6634356be66efe59997019780788216deb2",
+   "new": "4eb900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:glide_psite",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x40184318",
+   "len": 4,
+   "stock_sha256": "80bc2e55a1ed202acf0ffd6f266321d36e3e0558893a754e1cd35d80c1ae5b54",
+   "new": "00000000",
+   "kind": "data",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:glide_draw_s",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [
+  {
+   "to": "ev_fire_locks",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:glide_locks",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_render_in",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:glide_in",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_tick",
+   "order": 50,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:glide_tick",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {
+  "core": "4.1"
+ },
+ "requires": [
+  "core",
+  "seq-events"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "sites.s": "29aa0173a93af8ffba96db6672fa35aee98102324eb0e3405dcd2efcc247b64b",
+   "glide_dt.c": "ed9205569f638f6ed3f263f017a0bbfdfe5cbea86ae347627f2cf009215bd9a0"
+  }
+ },
+ "signature": null
+}
