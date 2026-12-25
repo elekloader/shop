@@ -212,6 +212,10 @@ const shopItem = d => shop.items.find(e => e.available && e.sha256 === d.sha256)
 // why a shop file is not on the site: its release is not out, or its commit's file could not be fetched
 const unpublished = e => (e.commit ? `Its file at ${e.commit.slice(0, 7)} could not be fetched.`
   : `Its release (${e.tag}) is not published yet.`);
+// Which build of its mod a file is (resources.variant): '' for the default one and for a file that names none.
+const buildOf = x => { const v = x.variant || (shopItem(x) || {}).variant; return !v || v.default ? '' : v.id; };
+// Of a mod's files, its default build's, or all of them when it has none
+const defaults = xs => { const d = xs.filter(x => !buildOf(x)); return d.length ? d : xs; };
 const owned = e => st.mods.find(d => !d.builtin && d.sha256 === e.sha256);
 
 // What a file holds that no other mod in one build may share: a shop file's footprint (packaging/build_web.py), or
@@ -296,7 +300,7 @@ function shownCore(d) {
 // a file is (same repository and id), for the stock OS: one, for most mods.
 function shopVersions(x) {
   const e = x && (x.repo ? x : shopItem(x)), sd = dev();
-  return e && sd ? shop.items.filter(i => i.available && i.id === e.id && i.repo === e.repo
+  return e && sd ? shop.items.filter(i => i.available && i.id === e.id && i.repo === e.repo && buildOf(i) === buildOf(e)
     && i.device === sd.key && i.os === st.stock.os) : [];
 }
 // your files of those versions, made for the stock firmware (a file of your own is its only version)
@@ -353,9 +357,9 @@ function clashes(x) {
   const have = new Set(build.map(d => d.id));
   const newest = list => list.sort((a, b) => cmpVer(a.version, b.version)).pop();
   const along = (x.requires || []).filter(r => r !== 'core' && r !== x.id && !have.has(r)).map(r => {
-    const mine = st.mods.filter(d => !d.builtin && !d.error && d.id === r && d.fits);
-    const theirs = shopVersions(newest(shop.items.filter(i => i.available && i.id === r && sd && i.device === sd.key
-      && i.os === st.stock.os))).filter(i => !owned(i));
+    const mine = defaults(st.mods.filter(d => !d.builtin && !d.error && d.id === r && d.fits));
+    const theirs = shopVersions(newest(defaults(shop.items.filter(i => i.available && i.id === r && sd && i.device === sd.key
+      && i.os === st.stock.os)))).filter(i => !owned(i));
     return mine.length + theirs.length ? versionFor([...mine, ...theirs], [x, ...linked(build)]) : null;
   }).filter(Boolean);
   // another version of a mod in the build that takes the build with the file, when the tick can swap them: you
@@ -416,7 +420,7 @@ const clashNote = cs => `Can't go in your build with ${cs.map(c => c.title).join
 // events 0.1 and 0.2 have different authors; a build holds one of an id). A section's mods stay the section's, and
 // there a mod is its repository's (a splash and a full-screen picture may share an id).
 const modKey = e => (s => [s ? s.id : '', s ? e.repo : '', e.id || e.title].join('|'))(sectionOf(e.repo));
-const verKey = e => modKey(e) + '|' + e.device;
+const verKey = e => modKey(e) + '|' + e.device + '|' + buildOf(e);
 function shopGroups(items) {
   const m = new Map();
   for (const e of items) {
@@ -452,6 +456,29 @@ function shownVersion(vs) {
     || vs.find(g => g.some(x => x.available)) || vs[0];
 }
 
+// The builds of a mod for one device (resources.variant), the default first: {build, name, vs}, vs that build's versions
+function buildsOf(vs) {
+  const m = new Map();
+  for (const g of vs) {
+    for (const x of g) {
+      const k = buildOf(x);
+      if (!m.has(k)) m.set(k, { build: k, name: '', vs: [] });
+      const b = m.get(k), at = b.vs.find(h => h[0].version === x.version);
+      b.name = b.name || (x.variant || {}).name || '';
+      if (at) at.push(x); else b.vs.push([x]);
+    }
+  }
+  return [...m.values()].sort((a, b) => (a.build ? 1 : 0) - (b.build ? 1 : 0) || a.name.localeCompare(b.name));
+}
+// The build a card shows: the one picked (buildPick, until the page is left); else the one in your build; else the
+// one in your mods; else the default.
+const buildPick = new Map();
+function shownBuild(builds) {
+  const e = builds[0].vs[0][0], want = buildPick.get(modKey(e) + '|' + e.device);
+  return builds.find(b => b.build === want) || builds.find(b => b.vs.some(verInBuild))
+    || builds.find(b => b.vs.some(g => g.some(owned))) || builds[0];
+}
+
 // TELOS's own files (and its Drive Loader build for the Analog units, titled TELOS) are not cards: TELOS is set up
 // on its own page (#telos, renderTelosGuide), which adds the file for your device and OS.
 const telosOwn = e => e.id === 'telos' || (e.id === 'drive-loader' && e.title === 'TELOS');
@@ -467,11 +494,12 @@ function shopPick(g) {
 function libEntries() {
   const out = [];
   for (const devs of shopGroups(shop.items.filter(e => !telosOwn(e)))) {
-    const { vs } = shownDevice(devs);
+    const builds = buildsOf(shownDevice(devs).vs), { vs, build } = shownBuild(builds);
     const g = shownVersion(vs), e = g[g.length - 1];
     const osOf = v => v.map(x => x.os).filter(Boolean).join(', ');
     const sameOs = vs.every(v => osOf(v) === osOf(vs[0]));     // the dropdown names a version's OS when they differ
-    out.push({ shop: g, key: verKey(e), mod: modKey(e), devices: devs.map(d => d.device), title: e.title || e.id, id: e.id || e.title, version: e.version || '',
+    out.push({ shop: g, key: verKey(e), build, builds: builds.map(b => ({ build: b.build, name: b.name || 'Standard',
+      inBuild: b.vs.some(verInBuild) })), mod: modKey(e), devices: devs.map(d => d.device), title: e.title || e.id, id: e.id || e.title, version: e.version || '',
       versions: vs.map(v => ({ version: v[0].version || '', os: sameOs ? '' : osOf(v), inBuild: verInBuild(v) })),
       device: e.device, category: kindOf(e.category), author: e.author || '', license: e.license || '',
       summary: e.summary || e.description || '', oses: g.map(x => x.os).filter(Boolean),
@@ -1660,6 +1688,10 @@ function card(en) {
             ...en.versions.map(v => el('option', { value: v.version, selected: v.version === en.version },
               ['v' + v.version, v.os && 'OS ' + v.os, v.inBuild && 'in build'].filter(Boolean).join(' · '))))
               : '',
+            (en.builds || []).length > 1 ? el('select', { class: 'ver-pick build-pick', 'data-mod': en.mod + '|' + en.device,
+              'aria-label': `${en.title}: build`, onchange: ev => pickBuild(en.mod + '|' + en.device, ev.target.value) },
+            ...en.builds.map(b => el('option', { value: b.build, selected: b.build === en.build },
+              b.name + (b.inBuild ? ' · in build' : '')))) : '',
             en.devices.length > 1
               // a mod for several devices: each named, the shown one marked; another shows on a click (the filter's
               // device stays the shown one while a device is filtered)
@@ -1729,6 +1761,14 @@ function pickVersion(key, version) {
   renderLibrary();
   const again = [...document.querySelectorAll('select.ver-pick')].find(x => x.dataset.mod === key && x.offsetParent);
   if (again) again.focus();                        // the cards were drawn again: the keyboard stays on the dropdown
+}
+
+// a card's builds: the card shows that build of its mod (its versions, button, text and details)
+function pickBuild(key, build) {
+  buildPick.set(key, build);
+  renderLibrary();
+  const again = [...document.querySelectorAll('select.build-pick')].find(x => x.dataset.mod === key && x.offsetParent);
+  if (again) again.focus();
 }
 
 // a card's device names: the card shows that device's version, OS, button and details
@@ -1869,7 +1909,7 @@ async function shopAdd(files, btn) {
   const extra = [];
   for (const id of needs) {
     for (const os of new Set(files.map(x => x.os))) {
-      const all = shop.items.filter(i => i.available && i.id === id && i.os === os && files.some(x => x.device === i.device))
+      const all = defaults(shop.items.filter(i => i.available && i.id === id && i.os === os && files.some(x => x.device === i.device)))
         .sort((a, b) => cmpVer(a.version, b.version));
       const top = all[all.length - 1];
       if (top) extra.push(...all.filter(i => i.repo === top.repo && !owned(i)));
@@ -2835,9 +2875,9 @@ function needButtons(d, on, cls) {
   const have = new Set([...st.enabled].map(desc).filter(Boolean).map(x => x.id));
   const newest = xs => xs.sort((a, b) => cmpVer(a.version, b.version)).pop();
   return (d.requires || []).filter(r => r !== 'core' && !have.has(r)).map(r => {
-    const mine = newest(st.mods.filter(x => x.fits && !x.error && x.id === r));
-    const item = !mine && newest(shop.items.filter(i => i.available && i.id === r && i.device === dev().key
-      && i.os === st.stock.os));
+    const mine = newest(defaults(st.mods.filter(x => x.fits && !x.error && x.id === r)));
+    const item = !mine && newest(defaults(shop.items.filter(i => i.available && i.id === r && i.device === dev().key
+      && i.os === st.stock.os)));
     if (!mine && !item) {
       return BUILDER ? el('a', { class: 'add-need', href: SHOP_URL, title: `Find ${r} in the Mod Shop`,
         'aria-label': `Find ${r} in the Mod Shop` }, '\u2197') : null;
