@@ -2333,6 +2333,13 @@
       "thumb": null
     },
     {
+      "repo": "tnecul/dt2-base-expander", "tag": "v0.2.0", "file": "dt2-base-expander-0.2.0.elemod",
+      "device": "digitakt-mk2", "needs_core": "1.2",
+      "sha256": "b3a460fbbec955b7517d97e86e5349ea9dfc0ade07dc8a117342fd6737245ce1",
+      "summary": "Shared per-pattern block registry, BDIR project directory, loader staging, row rebuild and note-pool mirror for Digitakt II Elekloader modules.",
+      "on_unit": "0.2.0 is the renamed continuation of advanced-sequencer-base 0.1.2 (identical compiled base code). The shared base code ran on a Digitakt II OS 1.17 on 2026-12-24 as part of advanced-sequencer 0.2.5-experimental; the new dt2-base-expander 0.2.0 package id and BASE-XPAND TELOS title have not yet been tested separately on hardware. Emulator/linker and TELOS readiness checks passed."
+    },
+    {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
       "path": "sdk/imports/packages/wavefolder/wavefolder-0.1.0-experimental-os1.74.elemod",
       "device": "analog-rytm-mk2",
