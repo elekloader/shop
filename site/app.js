@@ -3089,14 +3089,14 @@ function renderKeep(r) {
   } else if (k) {
     kids.push(el('p', { class: 'muted small' }, 'The unit\'s .store is read, for this build.'));
   } else if (fresh.length && r.drive_lock) {
-    kids.push(el('p', {}, el('strong', {}, 'Did any of these mods run from the +Drive?')),
-      el('p', { class: 'muted small' }, `${fresh.join(', ')}: new in this build, with data in your projects. If one ran from `
-        + 'the +Drive, connect the unit over USB and read its .store, so what the mod saved stays. Reading changes nothing on the unit.'),
+    kids.push(el('p', {}, el('strong', {}, 'Did you run any mods from the +Drive?')),
+      el('p', { class: 'muted small' }, `New project data in this build: ${fresh.join(', ')}. If you ran any mods from `
+        + 'the +Drive, connect the unit over USB and read its .store, so what they saved stays. Reading changes nothing on the unit.'),
       el('div', { class: 'dm-row' }, button('Read it from the unit', keepFromUnit),
         el('button', { type: 'button', class: 'linkish small', disabled: off, onclick: () => $('keep-pick').click() }, 'or choose a .store file')));
   } else if (fresh.length) {
-    kids.push(el('p', { class: 'muted small' }, `If ${fresh.length < 4 ? fresh.join(', ') : 'any of these mods'} ran from the +Drive `
-      + 'before, what was saved does not carry over to this build: this profile has built nothing yet, so it has no lockfile. '
+    kids.push(el('p', { class: 'muted small' }, 'If you ran any mods from the +Drive before, '
+      + 'what they saved does not carry over to this build: this profile has built nothing yet, so it has no lockfile. '
       + 'Build in the browser, and with the profile, that built the firmware on the unit now.'));
   }
   if (st.keepMsg) kids.push(el('p', { class: `small ${st.keepMsg.cls || 'muted'}` }, st.keepMsg.text));
