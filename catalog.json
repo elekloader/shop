@@ -2381,8 +2381,8 @@
       "repo": "Iced-Cream/rytm2-temposlice", "tag": "v1.0", "file": "temposlice-1.0.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.34",
       "sha256": "adb625bf0ded790ad25066289b69c721d33e871d975c35389946542bfca85856",
-      "summary": "TempoSlice for the Analog Rytm MKII (OS 1.74): TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. Hand-tested on the unit across several runs (not logged, so no dates or core versions to quote). Needs core-ar2 0.34 or later and smpl-machines 0.6 or later."
+      "summary": "Doesn't work with the shop's current core (0.40): wait for core 0.41 before building it. TempoSlice for the Analog Rytm MKII: TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
+      "on_unit": "Known fault, found in an emulator on 30 Dec 2026: with core-ar2 0.40 and smpl-machines 0.7 the slice editor doesn't open, varispeed doesn't switch and slices play the wrong part of the sample. Slices already saved stay in the project. The fault is in the core, not in TempoSlice; core-ar2 0.41 with smpl-machines 0.9 fixes it, not released yet. If your TempoSlice works, keep that build for now. Before that: hand-tested on an Analog Rytm MKII, OS 1.74, across several runs (not logged)."
     },
     {
       "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-a4mk2-1.56.elemod",
