@@ -1303,9 +1303,9 @@
       "sha256": "9acf146b8b242ced26ef6abe1f86d456c04925f9bcd4467c97760e20f8eb7256"
     },
     {
-      "repo": "elekloader/elekloader", "tag": "core-ar2-v0.40", "file": "core-ar2-0.40.elemod", "kind": "core",
+      "repo": "elekloader/elekloader", "tag": "core-ar2-v0.41", "file": "core-ar2-0.41.elemod", "kind": "core",
       "device": "analog-rytm-mk2",
-      "sha256": "8d42570b5c5133489cc218dfdb6d045136104e370c6c925b932b11e869b5685f"
+      "sha256": "44b6c76a8397db8c583bd0ea0c11e9c5304670bc18cd9b9f569bcc9bfe33ab52"
     },
     {
       "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.6", "file": "smpl-machines-0.6.elemod",
@@ -1316,11 +1316,11 @@
       "hold": "Other machine mods build on it: a maintainer checks each new version first."
     },
     {
-      "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.7", "file": "smpl-machines-0.7.elemod",
+      "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.9", "file": "smpl-machines-0.9.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.37",
-      "sha256": "777a3f48aa0f81659d0b7e688b354f38b14d4dd180a20f9894f8a269c1e7a549",
+      "sha256": "6afc61defa5bd7f44003b594a19f7baeecb28bf24324830885fb3eb67366e130",
       "summary": "SMPL machines: a second machine layer on the SMPL page.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74: this exact file ran with core-ar2 0.40 on 22 Dec 2026 in a build with the digital voices. No SMPL machine was played in that run."
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74: this exact file ran with core-ar2 0.41 and TempoSlice 1.0 on 30 Dec 2026."
     },
     {
       "repo": "Iced-Cream/analoghealth", "tag": "v1.3", "file": "analoghealth-1.3.elemod",
@@ -1396,8 +1396,8 @@
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "voice-dac-1.7-os1.74.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.17",
       "sha256": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
-      "summary": "Known fault with the shop's current core (0.40): opening the SHAPER page freezes the unit. Don't open it before core 0.41. DAC sum and a voice filter for the Analog Rytm MKII, by MrScruff, ported to elemod. OS 1.74.",
-      "on_unit": "Known fault, found in an emulator on 30 Dec 2026: with core-ar2 0.40, opening the SHAPER page (DAC SUM on, FX track, FLTR twice) freezes the unit. DAC SUM and the DAC FILTER page work. The fault is in the core, not in voice-dac; core-ar2 0.41 fixes it, not released yet. Before that: release 1.4 of this mod ran on an Analog Rytm MKII, OS 1.74, on 23 Oct 2026 with core-ar2 0.6 and passed its check."
+      "summary": "DAC sum and a voice filter for the Analog Rytm MKII, by MrScruff, ported to elemod. OS 1.74.",
+      "on_unit": "Release 1.4 of this mod ran on an Analog Rytm MKII, OS 1.74, on 23 Oct 2026 with core-ar2 0.6 and passed its check. 1.7 with core-ar2 0.41 has run in an emulator only: DAC SUM, the DAC FILTER page and the SHAPER page work. In a build made with core-ar2 0.40, opening the SHAPER page freezes: build again with 0.41."
     },
     {
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.7", "file": "velocity-humanise-1.3-os1.74.elemod",
@@ -2381,8 +2381,8 @@
       "repo": "Iced-Cream/rytm2-temposlice", "tag": "v1.0", "file": "temposlice-1.0.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.34",
       "sha256": "adb625bf0ded790ad25066289b69c721d33e871d975c35389946542bfca85856",
-      "summary": "Doesn't work with the shop's current core (0.40): wait for core 0.41 before building it. TempoSlice for the Analog Rytm MKII: TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
-      "on_unit": "Known fault, found in an emulator on 30 Dec 2026: with core-ar2 0.40 and smpl-machines 0.7 the slice editor doesn't open, varispeed doesn't switch and slices play the wrong part of the sample. Slices already saved stay in the project. The fault is in the core, not in TempoSlice; core-ar2 0.41 with smpl-machines 0.9 fixes it, not released yet. If your TempoSlice works, keep that build for now. Before that: hand-tested on an Analog Rytm MKII, OS 1.74, across several runs (not logged)."
+      "summary": "TempoSlice for the Analog Rytm MKII (OS 1.74): TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, with core-ar2 0.41 and smpl-machines 0.9 on 30 Dec 2026: slices saved on core 0.36 were still there, the editor and varispeed worked, and new slices were kept through a power cycle. A build made with core-ar2 0.40 and smpl-machines 0.7 doesn't work (the editor doesn't open, slices play the wrong part of the sample): build again with these versions and that build's lockfile. Slices already saved stay in the project."
     },
     {
       "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-a4mk2-1.56.elemod",
