@@ -1,0 +1,503 @@
+{
+ "elemod": 2,
+ "id": "octabam-temp-save",
+ "version": "e202fa6",
+ "title": "TEMP SAVE",
+ "description": "FUNC + YES temp-saves the active pattern and its Part; FUNC + NO reloads them. (octabam module temp-save, converted from e202fa6)",
+ "category": "Parts, Kits and scenes",
+ "author": "npp1993",
+ "license": "MIT",
+ "target": {
+  "device": "octatrack",
+  "product": "Octatrack",
+  "os": "1.40C",
+  "syx_sha256": "0a8d2d2b35c2cc78fa338576adc1af0cbc094cef973255103165c73edd87f2b6",
+  "section3_sha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "section3_len": 1112560
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 892,
+   "parts": [
+    [
+     "hex",
+     "41fa03764aaf0008671c42106100006a661c4ab9460d1aec661441fa035c10bc0001600000bc4a1067044210"
+    ],
+    [
+     "stock",
+     "0x400009f2",
+     8
+    ],
+    [
+     "hex",
+     "001c4ef94005e3e041fa033b4aaf0008671c42106100002e661c4ab9460d172a661441fa032110bc0001600001244a1067044210"
+    ],
+    [
+     "stock",
+     "0x4003b992",
+     10
+    ],
+    [
+     "hex",
+     "4ef94005e2042039460e5e4c80b9460e70e080b9800000b880b9460e5cd0664c2239460d175c6742b2b9460d1e70673a204120280020028000000020672c2039460d119c7201b08167067203b081661c2039460d11880c8040055e1867080c804006dd18660470014e757000"
+    ],
+    [
+     "stock",
+     "0x400009f2",
+     8
+    ],
+    [
+     "hex",
+     "040c45f940020898243946c8245670001039"
+    ],
+    [
+     "stock",
+     "0x4000de40",
+     8
+    ],
+    [
+     "hex",
+     "8ed84c010000d082487900008ed82f004879000000004e924fef000c70001039"
+    ],
+    [
+     "stock",
+     "0x40005050",
+     12
+    ],
+    [
+     "hex",
+     "0000d08206800008ed804879000018b22f004879000000004e924fef000c41fa0224103980000002114000011039100b14d011400002103980000003114000036100018e41fa01fe2140000410bc000141fa01ce60000116"
+    ],
+    [
+     "stock",
+     "0x40001b18",
+     8
+    ],
+    [
+     "hex",
+     "45fa01e24a126700010070001039800000027200122a0001b081660000ec70001039100b14d0122a0002b081660000da6100013eb0aa0004660000ce207946c824567000102a"
+    ],
+    [
+     "stock",
+     "0x40005052",
+     10
+    ],
+    [
+     "hex",
+     "000006800008ed80363008107000102a00022f004879000000004eb94002b9b0508f43f9000000003429001033430010610000a2161010bc00017000102a00032f00"
+    ],
+    [
+     "stock",
+     "0x4002dd56",
+     8
+    ],
+    [
+     "hex",
+     "61000088108343f9000000003342001070017200122a0003e3a8"
+    ],
+    [
+     "stock",
+     "0x4002ddb8",
+     10
+    ],
+    [
+     "hex",
+     "504843f9100b145e121082801081121182801281"
+    ],
+    [
+     "stock",
+     "0x4002e59a",
+     8
+    ],
+    [
+     "hex",
+     "4878ffff45fa00c47406205a4e9053826af8588f48780018487a00d7"
+    ],
+    [
+     "stock",
+     "0x40021ff4",
+     8
+    ],
+    [
+     "stock",
+     "0x40001d42",
+     10
+    ],
+    [
+     "hex",
+     "41fa00ca"
+    ],
+    [
+     "stock",
+     "0x40017fda",
+     8
+    ],
+    [
+     "stock",
+     "0x400309d4",
+     8
+    ],
+    [
+     "stock",
+     "0x40001d44",
+     8
+    ],
+    [
+     "hex",
+     "2f04207946c824567000102a00032800"
+    ],
+    [
+     "stock",
+     "0x40001878",
+     8
+    ],
+    [
+     "hex",
+     "000006800009504a43f900000000d0882040223c00000c58301030d132c053816af6"
+    ],
+    [
+     "stock",
+     "0x4002ddb8",
+     10
+    ],
+    [
+     "hex",
+     "b312d1c4281f4e75263c01000193203c811c9dc541f9100f8378610641f9100f8480223c000000ff74001418670ab5804c030000538166f04e7500004004d948400322084004d640400486cc4006dbe840077b004002f2f854454d502053415645440052"
+    ],
+    [
+     "stock",
+     "0x400b4d48",
+     8
+    ],
+    [
+     "hex",
+     "4e4f2054454d5020"
+    ],
+    [
+     "stock",
+     "0x400be7b6",
+     8
+    ],
+    [
+     "hex",
+     "000000000000000000000000"
+    ]
+   ]
+  },
+  ".bss": {
+   "align": 4,
+   "size": 42892
+  }
+ },
+ "symbols": {
+  "BANK_PTR": [
+   "abs",
+   1187521622
+  ],
+  "CUR_BANK": [
+   "abs",
+   2147483650
+  ],
+  "CUR_PART": [
+   "abs",
+   2147483651
+  ],
+  "CUR_PAT": [
+   "abs",
+   269161680
+  ],
+  "PAT_LEN": [
+   "abs",
+   36568
+  ],
+  "PART_LEN": [
+   "abs",
+   6322
+  ],
+  "PARTS": [
+   "abs",
+   585088
+  ],
+  "SAVED": [
+   "abs",
+   610378
+  ],
+  "UNSAVED": [
+   "abs",
+   610376
+  ],
+  "HAS_SAVED": [
+   "abs",
+   635666
+  ],
+  "CS1_UNSAVED": [
+   "abs",
+   269161566
+  ],
+  "PROJ_NAME": [
+   "abs",
+   269452152
+  ],
+  "PROJ_SET": [
+   "abs",
+   269452416
+  ],
+  "LIST_A": [
+   "abs",
+   1175346764
+  ],
+  "LIST_B": [
+   "abs",
+   1175351520
+  ],
+  "POPUP": [
+   "abs",
+   1175263068
+  ],
+  "POPUP_FLAGS": [
+   "abs",
+   32
+  ],
+  "POPUP_OPEN": [
+   "abs",
+   32
+  ],
+  "TOAST": [
+   "abs",
+   1175264880
+  ],
+  "DIALOG": [
+   "abs",
+   1175346384
+  ],
+  "WIN_CLOSE": [
+   "abs",
+   1175261576
+  ],
+  "WIN_KIND": [
+   "abs",
+   1175261596
+  ],
+  "KIND_PAGE": [
+   "abs",
+   1
+  ],
+  "KIND_MENU": [
+   "abs",
+   3
+  ],
+  "SRC_SETUP_CLOSE": [
+   "abs",
+   1074093592
+  ],
+  "AED_CLOSE": [
+   "abs",
+   1074191640
+  ],
+  "YES_DIVERT": [
+   "abs",
+   1175263980
+  ],
+  "NO_SPECIAL": [
+   "abs",
+   1175263018
+  ],
+  "KEY_MODE": [
+   "abs",
+   2147483832
+  ],
+  "MEMCPY": [
+   "abs",
+   1073875096
+  ],
+  "PAT_WRITE": [
+   "abs",
+   1073920432
+  ],
+  "PART_RELOAD": [
+   "abs",
+   1074047668
+  ],
+  "NOTIFY": [
+   "abs",
+   1074111160
+  ],
+  "REFRESH_ON": [
+   "abs",
+   1187497772
+  ],
+  "YES_REJOIN": [
+   "abs",
+   1074127840
+  ],
+  "NO_REJOIN": [
+   "abs",
+   1074127364
+  ],
+  "ts_taken_yes": [
+   ".run",
+   888
+  ],
+  "ts_screen": [
+   ".run",
+   120
+  ],
+  "ts_save": [
+   ".run",
+   224
+  ],
+  "ts_taken_no": [
+   ".run",
+   889
+  ],
+  "ts_reload": [
+   ".run",
+   388
+  ],
+  "ts_pat": [
+   ".bss",
+   6324
+  ],
+  "ts_part": [
+   ".bss",
+   0
+  ],
+  "ts_state": [
+   ".run",
+   880
+  ],
+  "ts_project": [
+   ".run",
+   764
+  ],
+  "ts_text_saved": [
+   ".run",
+   844
+  ],
+  "ts_toast_out": [
+   ".run",
+   664
+  ],
+  "ts_swap": [
+   ".run",
+   688
+  ],
+  "ts_refresh": [
+   ".run",
+   816
+  ],
+  "ts_text_reloaded": [
+   ".run",
+   855
+  ],
+  "ts_text_none": [
+   ".run",
+   864
+  ],
+  "ts_no_hook": [
+   ".run",
+   60
+  ],
+  "ts_yes_hook": [
+   ".run",
+   0
+  ]
+ },
+ "exports": [
+  "ts_no_hook",
+  "ts_yes_hook"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   274,
+   "abs32",
+   "sec:.bss",
+   6324
+  ],
+  [
+   ".run",
+   320,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   498,
+   "abs32",
+   "sec:.bss",
+   6324
+  ],
+  [
+   ".run",
+   512,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   558,
+   "abs32",
+   "sec:.bss",
+   0
+  ],
+  [
+   ".run",
+   722,
+   "abs32",
+   "sec:.bss",
+   0
+  ]
+ ],
+ "sites": [
+  {
+   "addr": "0x4005e3d8",
+   "len": 8,
+   "stock_sha256": "74c5c24f09bf544b8fad303723b3935f248a9f48eefdbd230049cf63bd8fee5e",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_yes_hook",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4005e1fc",
+   "len": 8,
+   "stock_sha256": "91fea154aed7ca7f7aed1e03380f8eba791542d2f01b3f4a9b173e2dec9df118",
+   "new": "4ef9000000004e71",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:ts_no_hook",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "unit.s": "cf428bb26fb5115cb763bf4bfa36d3441d99573f932c3d06b00d7e89ee18806d"
+  }
+ },
+ "signature": null
+}

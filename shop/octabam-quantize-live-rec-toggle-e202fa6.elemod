@@ -1,0 +1,221 @@
+{
+ "elemod": 2,
+ "id": "octabam-quantize-live-rec-toggle",
+ "version": "e202fa6",
+ "title": "QUANTIZE_LIVE_REC_TOGGLE",
+ "description": "QUANTIZE LIVE REC from the front panel: hold [REC], tap [PLAY] to see it, tap again while the toast is up to invert it. (octabam module quantize-live-rec-toggle, converted from e202fa6)",
+ "category": "",
+ "author": "Zac-Kyoti",
+ "license": "MIT",
+ "target": {
+  "device": "octatrack",
+  "product": "Octatrack",
+  "os": "1.40C",
+  "syx_sha256": "0a8d2d2b35c2cc78fa338576adc1af0cbc094cef973255103165c73edd87f2b6",
+  "section3_sha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "section3_len": 1112560
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 196,
+   "parts": [
+    [
+     "hex",
+     "4ab9460d1726670000704ab9460d1e70670000046004600000362039800000ac0a800000000102800000000123c0100fff3c23c0800000ac4eb94001f23c700c"
+    ],
+    [
+     "stock",
+     "0x400650b6",
+     8
+    ],
+    [
+     "hex",
+     "4eb940064d7c2039800000ac41fa00444a80670441fa00504878003c2f08"
+    ],
+    [
+     "stock",
+     "0x40021ff4",
+     8
+    ],
+    [
+     "hex",
+     "4ab9460d172a67024e754eb94009b5c04ef94006177e42b9460d17264ab9460d1e7067064eb940056bec4e754c495645205245433a20"
+    ],
+    [
+     "stock",
+     "0x400b62f2",
+     8
+    ],
+    [
+     "hex",
+     "44004c495645205245433a20554e"
+    ],
+    [
+     "stock",
+     "0x400b62f2",
+     8
+    ],
+    [
+     "hex",
+     "4400"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "REC_HELD": [
+   "abs",
+   1175263014
+  ],
+  "LIVE_REC": [
+   "abs",
+   1175263018
+  ],
+  "QLR": [
+   "abs",
+   2147483820
+  ],
+  "QLR_SH": [
+   "abs",
+   269483836
+  ],
+  "CKSUM": [
+   "abs",
+   1073869372
+  ],
+  "NOTIFY": [
+   "abs",
+   1074111160
+  ],
+  "NOTIFY_CLOSE": [
+   "abs",
+   1074097132
+  ],
+  "NOTIF_H": [
+   "abs",
+   1175264880
+  ],
+  "NOTIF_T": [
+   "abs",
+   1175264876
+  ],
+  "PROJ_GATE": [
+   "abs",
+   1074378176
+  ],
+  "PLAY_RESUME": [
+   "abs",
+   1074141054
+  ],
+  "MENU_SCR": [
+   "abs",
+   1074577216
+  ],
+  "SCR_PERSONAL": [
+   "abs",
+   12
+  ],
+  "MENU_REDRAW": [
+   "abs",
+   1074154876
+  ],
+  "LIVE_DUR": [
+   "abs",
+   60
+  ],
+  "qp_stock": [
+   ".run",
+   120
+  ],
+  "qp_no_handle": [
+   ".run",
+   22
+  ],
+  "qp_flip": [
+   ".run",
+   26
+  ],
+  "qp_open": [
+   ".run",
+   78
+  ],
+  "qlr_msg_on": [
+   ".run",
+   154
+  ],
+  "qp_show": [
+   ".run",
+   96
+  ],
+  "qlr_msg_off": [
+   ".run",
+   174
+  ],
+  "qr_done": [
+   ".run",
+   152
+  ],
+  "qlr_recrel": [
+   ".run",
+   132
+  ],
+  "qlr_play": [
+   ".run",
+   0
+  ]
+ },
+ "exports": [
+  "qlr_play",
+  "qlr_recrel"
+ ],
+ "imports": [],
+ "weak": [],
+ "relocs": [],
+ "sites": [
+  {
+   "addr": "0x40061778",
+   "len": 6,
+   "stock_sha256": "163f39714c1f16fb3ec79b74858c4c781336055671dc3ee9016adcf62e72bd64",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qlr_play",
+     0
+    ]
+   ]
+  },
+  {
+   "addr": "0x4004883a",
+   "len": 6,
+   "stock_sha256": "0022d5dccf16d07cd4fcd66f5ef0e424b016a1394795d993d65e24eeeace7afc",
+   "new": "4ef900000000",
+   "kind": "code",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:qlr_recrel",
+     0
+    ]
+   ]
+  }
+ ],
+ "collections": {},
+ "contribute": [],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "patch_qlrec.s": "0ef2ac3bc3c7683ff7b0970d38b89685be30e55106b7b30be61885a98d58f3f5"
+  }
+ },
+ "signature": null
+}
