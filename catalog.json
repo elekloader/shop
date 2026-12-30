@@ -1396,8 +1396,8 @@
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "voice-dac-1.7-os1.74.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.17",
       "sha256": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
-      "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "As of 1.4: Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+      "summary": "Known fault with the shop's current core (0.40): opening the SHAPER page freezes the unit. Don't open it before core 0.41. DAC sum and a voice filter for the Analog Rytm MKII, by MrScruff, ported to elemod. OS 1.74.",
+      "on_unit": "Known fault, found in an emulator on 30 Dec 2026: with core-ar2 0.40, opening the SHAPER page (DAC SUM on, FX track, FLTR twice) freezes the unit. DAC SUM and the DAC FILTER page work. The fault is in the core, not in voice-dac; core-ar2 0.41 fixes it, not released yet. Before that: release 1.4 of this mod ran on an Analog Rytm MKII, OS 1.74, on 23 Oct 2026 with core-ar2 0.6 and passed its check."
     },
     {
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.7", "file": "velocity-humanise-1.3-os1.74.elemod",
