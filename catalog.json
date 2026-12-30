@@ -1308,6 +1308,11 @@
       "sha256": "44b6c76a8397db8c583bd0ea0c11e9c5304670bc18cd9b9f569bcc9bfe33ab52"
     },
     {
+      "repo": "elekloader/elekloader", "tag": "core-a4mk2-v0.18", "file": "core-a4mk2-0.18.elemod", "kind": "core",
+      "device": "analog-four-mk2",
+      "sha256": "fbc95a84f3a0ba0b8c50b7fcba56d24f39b8834a4bb444707ba1204476a30934"
+    },
+    {
       "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.6", "file": "smpl-machines-0.6.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.34",
       "sha256": "7cc6084640ad8a5ee0c05b4231bdfd44c5e18275f95d55fe7e5e99bc503d2c57",
@@ -2370,12 +2375,12 @@
       "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-ar2-1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.24",
-      "sha256": "19f0517a65848d74d0c4e2fe513bdd67abf97ef3f8c6acb98989117a35257659",
-      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Rytm MKII (the Drive Loader 0.15 under TELOS's name) links the .elemod files in the +Drive's /mods at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
-      "on_unit": "Runs on a unit (OS 1.74), as TELOS's ar2/README.md records.",
-      "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "repo": "elekloader/telos", "tag": "v0.8", "file": "telos-0.8-ar2-1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.29",
+      "sha256": "ccb626e3094961696ccd4aad0e9888860c41ec69db1df262c4dfcec962b71c35",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Rytm MKII (the Drive Loader 0.30 under TELOS's name) links the .elemod files in its own store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Mods keep their saved data when they move between TELOS and a build. Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, on 30 Dec 2026 with core-ar2 0.41: updated from TELOS 0.4.1, a test mod stayed on and kept its saved values through a restart and a power cycle. The first start moves the mods from the +Drive's /mods into TELOS's own store and deletes that folder: keep your .elemod files. Back up your projects before you update.",
+      "thumb": {"tag": "v0.8", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
       "repo": "Iced-Cream/rytm2-temposlice", "tag": "v1.0", "file": "temposlice-1.0.elemod",
@@ -2385,12 +2390,12 @@
       "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, with core-ar2 0.41 and smpl-machines 0.9 on 30 Dec 2026: slices saved on core 0.36 were still there, the editor and varispeed worked, and new slices were kept through a power cycle. A build made with core-ar2 0.40 and smpl-machines 0.7 doesn't work (the editor doesn't open, slices play the wrong part of the sample): build again with these versions and that build's lockfile. Slices already saved stay in the project."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-a4mk2-1.56.elemod",
-      "device": "analog-four-mk2", "needs_core": "0.12",
-      "sha256": "eb140113fc717ed4011e4b278a92759194e84675da4b38acb46bdb84efbd76c8",
-      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII (the A4 Drive Loader 0.3 under TELOS's name) links the .elemod files in its +Drive store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
-      "on_unit": "Runs on a unit (OS 1.56), as TELOS's a4mk2/README.md records.",
-      "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "repo": "elekloader/telos", "tag": "v0.8", "file": "telos-0.8-a4mk2-1.56.elemod",
+      "device": "analog-four-mk2", "needs_core": "0.15",
+      "sha256": "f6194a071ee8b72770ed67e126057cd31bd47fcbb27753a642b9d23ddc09e17c",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII (the Drive Loader 0.16 under TELOS's name) links the .elemod files in its own store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Mods keep their saved data when they move between TELOS and a build. Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
+      "on_unit": "Yes, on an Analog Four MKII, OS 1.56, on 30 Dec 2026 with core-a4mk2 0.18: updated from TELOS 0.4.1, a test mod stayed on and kept its saved values through a restart and a power cycle. Back up your projects before you update.",
+      "thumb": {"tag": "v0.8", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
       "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-apply-scene-e202fa6.elemod",
