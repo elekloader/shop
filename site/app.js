@@ -169,6 +169,8 @@ const st = {
   check: null, checking: null, checkedFor: null,
   selected: null, busy: false, nameEdited: false, versionOk: false,
   urls: [],
+  kept: new Map(),        // Locks.key -> {files: {store, units} in base64, id: its header, mods}: the unit's .store, for the next build
+  keepMsg: null, reading: false,
 };
 
 const dev = () => (st.stock && st.stock.ok ? st.stock.dev : null);
@@ -577,8 +579,8 @@ function conv() {
   return c && c.oses.includes(st.stock.os) ? c : null;
 }
 const convKey = () => (conv() || {}).key || null;
-// what the check was made for: the ticked mods, and the converter
-const checkKey = () => [...st.enabled].sort().join('\n') + (convKey() ? '\n> ' + convKey() : '');
+// what the check was made for: the ticked mods, the converter, and the unit's .store (kept)
+const checkKey = () => [...st.enabled].sort().join('\n') + (convKey() ? '\n> ' + convKey() : '') + (kept() ? '\n+ ' + kept().id : '');
 
 function setConverter(key) {
   const p = cur();
@@ -2670,7 +2672,9 @@ async function runCheck() {
   const paths = [...st.enabled].sort();
   st.checking = checkKey();
   renderCheck(null);
-  const r = await engine.call('check', { enabled: paths, converter: convKey() });
+  // a device with a Drive Loader: the check says what the build does with its mods' data (renderKeep)
+  const keep = dev() && dev().drive_store && cur() ? { store: Locks.get(cur(), convKey()), drive: kept() && kept().files } : {};
+  const r = await engine.call('check', { enabled: paths, converter: convKey(), ...keep });
   if (st.checking !== checkKey()) return;   // stale: a newer one is coming
   st.check = r;
   st.checkedFor = st.checking;
@@ -2734,9 +2738,13 @@ async function build() {
   try {
     const r = await engine.call('build', {
       enabled: paths, version: $('version').value, name: $('out-name').value, converter,
-      store: Locks.get(p, converter),
+      store: Locks.get(p, converter), drive: kept() && kept().files,
     }, null, onlog);
-    if (r.ok && r.store) Locks.put(p, converter, r.store);   // (none from a core without mod storage: the last one stays)
+    if (r.ok && r.store) {                                   // (none from a core without mod storage: the last one stays)
+      Locks.put(p, converter, r.store);
+      st.kept.delete(Locks.key(p, converter));               // the unit's .store is done with: the lockfile has its places
+      if (dev().drive_store) changed();                      // and none of these mods is new to the next build
+    }
     clearInterval(timer);
     frac = 1;
     over = true;
@@ -3015,7 +3023,88 @@ function renderCheck(r) {
   renderBuildButton();
 }
 
+// ---- the data mods saved while they ran from the +Drive (elekloader's docs/DRIVE-CARRY.md) ----
+// A mod keeps its data in your projects at places the build, or the unit's Drive Loader, gave it. For a mod that ran
+// from the +Drive and is in the firmware now, the build takes the loader's places from the unit's /mods/.store, given
+// the lockfile of the build on the unit (Locks). Without both, that data reads as defaults.
+
+const kept = () => (cur() && dev() ? st.kept.get(Locks.key(cur(), convKey())) || null : null);
+const b64 = bytes => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
+
+/** Read it: from the unit over USB, or from the files chosen. */
+async function readKeep(get) {
+  const key = Locks.key(cur(), convKey());
+  st.reading = true;
+  st.keepMsg = { text: 'Reading the unit\'s .store…' };
+  renderKeep(st.check);
+  try {
+    const { store, units } = await get();
+    const files = { store: b64(store), units: units ? b64(units) : null };
+    const r = await engine.call('read_drive', { drive: files });
+    if (!r.ok) throw new Error(r.error);
+    st.kept.set(key, { files, id: files.store.slice(0, 32), mods: r.mods });
+    st.keepMsg = null;
+  } catch (e) {
+    st.keepMsg = { cls: 'bad', text: `Not read: ${e.message}.`, key };
+  }
+  st.reading = false;
+  changed();
+}
+
+const keepFromUnit = () => readKeep(async () => {
+  if (!telosView) telosView = import(site('./telos.js').href);
+  return (await telosView).readStore(dev().key);
+});
+
+const keepFromFiles = files => readKeep(async () => {
+  const units = files.find(f => /units$/i.test(f.name)), store = files.find(f => f !== units);
+  if (!store) throw new Error('choose the unit\'s .store (its .units goes with it)');
+  const read = async f => new Uint8Array(await f.arrayBuffer());
+  return { store: await read(store), units: units ? await read(units) : null };
+});
+
+function renderKeep(r) {
+  const box = $('keep'), k = kept();
+  const c = r && r.drive_carry, fresh = (r && r.drive_new) || [];
+  if (st.keepMsg && st.keepMsg.key && st.keepMsg.key !== Locks.key(cur() || {}, convKey())) st.keepMsg = null;   // another profile's
+  const show = dev() && dev().drive_store && (k || fresh.length || st.reading);
+  box.hidden = !show;
+  if (!show) return;
+  const off = st.busy || st.reading;
+  const button = (text, onclick) => el('button', { type: 'button', class: 'btn outline small', disabled: off, onclick }, text);
+  const kids = [];
+  const lost = 'What mods saved while they ran from the +Drive reads as defaults in this build, and is gone from a project '
+    + 'once you save it again.';
+  const drop = button('Build without it', () => { st.kept.delete(Locks.key(cur(), convKey())); changed(); });
+  if (k && c && c.ok) {
+    kids.push(el('p', { class: 'ok' }, '✓ Mod data carries over'),
+      el('p', { class: 'muted small' }, `This build keeps what the mods on your unit's +Drive saved${k.mods.length ? ` (${k.mods.join(', ')})` : ''}.`),
+      el('div', { class: 'dm-row' }, drop));
+  } else if (k && c) {
+    kids.push(el('p', { class: 'warn' }, '⚠ Mod data does not carry over'),
+      el('p', { class: 'small' }, `Why: ${c.why}. ${lost}`),
+      c.lockfile ? '' : el('p', { class: 'small' }, 'To keep it, build in the browser, and with the profile, that built the '
+        + 'firmware on the unit now: it has that build\'s lockfile.'),
+      el('div', { class: 'dm-row' }, button('Read it again', keepFromUnit), drop));
+  } else if (k) {
+    kids.push(el('p', { class: 'muted small' }, 'The unit\'s .store is read, for this build.'));
+  } else if (fresh.length && r.drive_lock) {
+    kids.push(el('p', {}, el('strong', {}, 'Did you run any mods from the +Drive?')),
+      el('p', { class: 'muted small' }, `New project data in this build: ${fresh.join(', ')}. If you ran any mods from `
+        + 'the +Drive, connect the unit over USB and read its .store, so what they saved stays. Reading changes nothing on the unit.'),
+      el('div', { class: 'dm-row' }, button('Read it from the unit', keepFromUnit),
+        el('button', { type: 'button', class: 'linkish small', disabled: off, onclick: () => $('keep-pick').click() }, 'or choose a .store file')));
+  } else if (fresh.length) {
+    kids.push(el('p', { class: 'muted small' }, 'If you ran any mods from the +Drive before, '
+      + 'what they saved does not carry over to this build: this profile has built nothing yet, so it has no lockfile. '
+      + 'Build in the browser, and with the profile, that built the firmware on the unit now.'));
+  }
+  if (st.keepMsg) kids.push(el('p', { class: `small ${st.keepMsg.cls || 'muted'}` }, st.keepMsg.text));
+  box.replaceChildren(...kids);
+}
+
 function renderBuildButton() {
+  renderKeep(st.checkedFor === checkKey() ? st.check : null);
   const d = dev();
   $('version-rule').textContent = d
     ? (d.exact_len ? `exactly ${d.version_len} characters` : `1 to ${d.version_len} characters`) : '';
@@ -3059,8 +3148,10 @@ function renderResult(r, ms) {
     ['Main OS', r.gap != null ? `unpacks in place with ${(r.gap / 1024).toFixed(0)} KB to spare`
       : `depacks to the patched image (${r.inplace})`],
     ['Flash', `ends ${r.flash_end}, ${(r.headroom / 1048576).toFixed(1)} MB to spare`],
+    r.drive_carry ? ['Mod data', r.drive_carry.ok ? 'carries over from the unit\'s +Drive mods'
+      : `does not carry over: ${r.drive_carry.why}`] : null,
     ['Built in', `${secs(ms)}, in this browser`],
-  ];
+  ].filter(Boolean);
   const ack = el('input', { type: 'checkbox', id: 'ack' });
   const links = el('div', { class: 'downloads' }, r.files.map(f => {
     const url = URL.createObjectURL(new Blob([f.data], {
@@ -3096,7 +3187,7 @@ function renderResult(r, ms) {
         + 'file always recovers the unit. ') + 'If the custom OS does not start: '
         + (r.recovery || (d && d.recovery) || 'see the README') + '.'),
       el('p', {}, 'Flash it like any OS update, with your own SysEx tool or, for the Octatrack, '
-        + 'the card. This page never talks to your device. ',
+        + 'the card. This page never flashes it. ',
       el('a', { href: 'https://github.com/irpina/elekloader#flash-it', rel: 'noreferrer' },
         'How to flash, and how to recover')),
       el('label', { class: 'ack' }, ack, ' I know how to get my unit back to stock')),
@@ -3261,6 +3352,7 @@ function wire() {
   $('version').addEventListener('input', () => versionChanged());
   $('out-name').addEventListener('input', () => { st.nameEdited = $('out-name').value.trim() !== ''; });
   $('build').addEventListener('click', build);
+  $('keep-pick').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) keepFromFiles(f); });
   $('remember').checked = S.remember;
   $('remember').addEventListener('change', async e => {
     S.remember = e.target.checked;

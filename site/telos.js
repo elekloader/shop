@@ -11,8 +11,7 @@
 const V = new URL(import.meta.url).search;
 const ENGINE = document.querySelector('meta[name="engine"]')?.content || 'engine';
 const site = path => new URL(path + V, import.meta.url);
-const [telos, drive] = await Promise.all([
-  import(site(`./${ENGINE}/telos.js`).href), import(site(`./${ENGINE}/drive.js`).href)]);
+const [telos, drive, driveStore] = await Promise.all(['telos', 'drive', 'drivestore'].map(n => import(site(`./${ENGINE}/${n}.js`).href)));
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs = {}, ...kids) {
@@ -129,8 +128,8 @@ async function listPorts() {
   S.access.onstatechange = () => { if (!S.port) listPorts(); };
 }
 
-function inputFor(out) {
-  const ins = [...S.access.inputs.values()];
+function inputFor(out, access = S.access) {
+  const ins = [...access.inputs.values()];
   return ins.find(i => i.name === out.name) || ins.find(i => i.manufacturer === out.manufacturer && i.name.split(' ')[0] === out.name.split(' ')[0]);
 }
 
@@ -177,6 +176,7 @@ function stateText(e) {
 function render() {
   const i = S.info, onDrive = S.unit.dev.drive;
   $('tm-store').hidden = false;
+  $('tm-save-store').hidden = !(onDrive && i.protocol >= telos.READ_PROTOCOL);
   $('tm-store-title').textContent = onDrive ? 'The mods in /mods' : 'The store';
   $('tm-info').replaceChildren(
     el('dt', {}, 'TELOS'), el('dd', {}, i.version),
@@ -240,6 +240,63 @@ async function format() {
     try { await S.unit.format(); } catch (x) { say('tm-msg', x.message, 'bad'); return; }
     await refresh();
     say('tm-msg', onDrive ? 'Removed everything under /mods: it is empty.' : 'Formatted the store: it is empty.', 'ok');
+  });
+}
+
+// ---- the mods' data (.store) ------------------------------------------------------------------------------------
+
+/** The Drive Loader's .store, and its .units where it keeps one, over READ. */
+async function readFiles(unit) {
+  if (unit.protocol < telos.READ_PROTOCOL) throw new Error('its Drive Loader is too old to send its .store over USB');
+  const get = async name => {
+    try { return await unit.readFile(name); } catch (e) {
+      if (e instanceof telos.UnitRefused && e.status === 10) return null;    // not there
+      throw e;
+    }
+  };
+  const store = await get('.store');
+  if (!store) throw new Error('it has no .store: no mod has run from its +Drive, so there is nothing to carry over');
+  return { store, units: await get('.units') };
+}
+
+/** For the Build view (app.js, readKeep): the .store and .units of the unit connected here, or of the first port that
+ * is `key`'s, asked once and let go. -> {store, units: bytes or null}. Nothing is written to the unit. */
+export async function readStore(key) {
+  if (S.busy) throw new Error('the TELOS view is busy with the unit: try again when it is done');
+  if (S.unit && S.unit.dev.key === key) {
+    return busy(async () => { await S.unit.info(); return readFiles(S.unit); });
+  }
+  const name = telos.deviceOf(key).name;
+  if (!navigator.requestMIDIAccess) throw new Error('this browser has no Web MIDI (Chrome, Edge, Opera and Firefox have it)');
+  let access;
+  try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch (e) {
+    throw new Error(`MIDI with SysEx was not allowed (${e.message || e})`);
+  }
+  const hit = ranked([...access.outputs.values()]).find(([, d]) => d.key === key);
+  const input = hit && inputFor(hit[0], access);
+  if (!input) throw new Error(`no ${name} on USB: connect it, with USB CONFIG set to a mode with MIDI, and close Transfer and Overbridge`);
+  if (S.port && S.port.input === input) throw new Error(`${input.name} is connected in the TELOS view as another device`);
+  const port = new MidiPort(input, hit[0]);
+  try {
+    const unit = new telos.Unit(port, key, 5000);
+    const slow = new telos.Unit(port, key).timeoutMs;
+    await unit.info();                         // answered at once, or it runs no TELOS
+    unit.timeoutMs = slow;
+    return await readFiles(unit);
+  } finally { port.close(); }
+}
+
+/** Save it as one file, which the desktop app takes (and this page, in another browser). */
+async function saveStore() {
+  await busy(async () => {
+    try {
+      const { store, units } = await readFiles(S.unit);
+      const url = URL.createObjectURL(new Blob([driveStore.mergeUnits(store, units) || store], { type: 'application/octet-stream' }));
+      const a = el('a', { href: url, download: `${S.unit.dev.key}.store` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      say('tm-msg', `Saved ${a.download}: give it to a build that has these mods in the firmware.`, 'ok');
+    } catch (e) { say('tm-msg', `${S.portName}: ${e.message}`, 'bad'); }
   });
 }
 
@@ -358,6 +415,7 @@ $('tm-port').addEventListener('change', () => {
 $('tm-connect-btn').addEventListener('click', connect);
 $('tm-restart-btn').addEventListener('click', restart);
 $('tm-format-btn').addEventListener('click', format);
+$('tm-save-store').addEventListener('click', saveStore);
 $('tm-build-pick').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickBuild(f); });
 $('tm-pick').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; send(f); });
 const drop = $('tm-drop');
