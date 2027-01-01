@@ -588,7 +588,7 @@
       "sha256": "85bc2dd56110411a391fe42db324bd6e5f5429e94f19b25b961655efac12bd48",
       "summary": "Turns a MIDI track into an 8-voice drum sequencer for an external drum machine: trig keys 1–8 become pads, each voice with its own note and velocity, live and grid recording per voice, mutes, and settings per pattern. OS 1.44, beta.",
       "on_unit": "As of 0.10.6: Digitone mk1, OS 1.44, by the author (2026-11-22 and 2026-11-24): pads, live and grid recording, held-step locks, running light, DRUM page, mutes, settings per pattern, pattern/bank select and chains, SCALE length, save/load. Not yet: Digitone Keys; running together with other mods on a unit. MUTE mode and step recording behave differently from the stock (see the manual).",
-      "thumb": {"tag": "v0.10.6", "file": "thumb.png", "sha256": "2275535ba5c761816f1cbc9d2e54231b4f3279eea8001304c5bdbd409577ff74"}
+      "thumb": {"tag": "v0.12.2", "file": "thumb.png", "sha256": "3f7999d2b1480c5c394a14cf17a91703e3087a3391270dcb7d0cb59498cdf232"}
     },
     {
       "repo": "Dracyr/digipivi", "tag": "v0.13", "file": "dulcarnon-0.13.elemod",
