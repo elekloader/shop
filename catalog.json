@@ -583,11 +583,11 @@
       "thumb": {"tag": "v0.4", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
-      "repo": "morriess/Digitone-Drum-Mode", "tag": "v0.10.6", "file": "drummode-0.10.6.elemod",
+      "repo": "morriess/Digitone-Drum-Mode", "tag": "v0.12.2", "file": "drummode-0.12.2.elemod",
       "device": "digitone-mk1", "needs_core": "5.3",
-      "sha256": "2f803cbac0a44f8274bba1c3403530e61b4fa7c7bed3d4bb449f75c51174b03d",
+      "sha256": "85bc2dd56110411a391fe42db324bd6e5f5429e94f19b25b961655efac12bd48",
       "summary": "Turns a MIDI track into an 8-voice drum sequencer for an external drum machine: trig keys 1–8 become pads, each voice with its own note and velocity, live and grid recording per voice, mutes, and settings per pattern. OS 1.44, beta.",
-      "on_unit": "Digitone mk1, OS 1.44, by the author (2026-11-22 and 2026-11-24): pads, live and grid recording, held-step locks, running light, DRUM page, mutes, settings per pattern, pattern/bank select and chains, SCALE length, save/load. Not yet: Digitone Keys; running together with other mods on a unit. MUTE mode and step recording behave differently from the stock (see the manual).",
+      "on_unit": "As of 0.10.6: Digitone mk1, OS 1.44, by the author (2026-11-22 and 2026-11-24): pads, live and grid recording, held-step locks, running light, DRUM page, mutes, settings per pattern, pattern/bank select and chains, SCALE length, save/load. Not yet: Digitone Keys; running together with other mods on a unit. MUTE mode and step recording behave differently from the stock (see the manual).",
       "thumb": {"tag": "v0.10.6", "file": "thumb.png", "sha256": "2275535ba5c761816f1cbc9d2e54231b4f3279eea8001304c5bdbd409577ff74"}
     },
     {
@@ -1303,12 +1303,29 @@
       "sha256": "9acf146b8b242ced26ef6abe1f86d456c04925f9bcd4467c97760e20f8eb7256"
     },
     {
+      "repo": "elekloader/elekloader", "tag": "core-ar2-v0.41", "file": "core-ar2-0.41.elemod", "kind": "core",
+      "device": "analog-rytm-mk2",
+      "sha256": "44b6c76a8397db8c583bd0ea0c11e9c5304670bc18cd9b9f569bcc9bfe33ab52"
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "core-a4mk2-v0.18", "file": "core-a4mk2-0.18.elemod", "kind": "core",
+      "device": "analog-four-mk2",
+      "sha256": "fbc95a84f3a0ba0b8c50b7fcba56d24f39b8834a4bb444707ba1204476a30934"
+    },
+    {
       "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.6", "file": "smpl-machines-0.6.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.34",
       "sha256": "7cc6084640ad8a5ee0c05b4231bdfd44c5e18275f95d55fe7e5e99bc503d2c57",
       "summary": "SMPL machines: a second machine layer on the SMPL page.",
       "on_unit": "Ran on an Analog Rytm MKII, OS 1.74, on its own and together with TempoSlice; hand-tested, not logged.",
       "hold": "Other machine mods build on it: a maintainer checks each new version first."
+    },
+    {
+      "repo": "elekloader/elekloader", "tag": "smpl-machines-v0.9", "file": "smpl-machines-0.9.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.37",
+      "sha256": "6afc61defa5bd7f44003b594a19f7baeecb28bf24324830885fb3eb67366e130",
+      "summary": "SMPL machines: a second machine layer on the SMPL page.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74: this exact file ran with core-ar2 0.41 and TempoSlice 1.0 on 30 Dec 2026."
     },
     {
       "repo": "Iced-Cream/analoghealth", "tag": "v1.3", "file": "analoghealth-1.3.elemod",
@@ -1360,11 +1377,11 @@
       "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
     },
     {
-      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "lfo-rnd-1.5-os1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.17",
-      "sha256": "735c05d18d0e94e0df17863de264bdd90173d75840f299d46c410ec5f510528e",
+      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.7", "file": "lfo-rnd-1.6-os1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.37",
+      "sha256": "550170969df8cbcf29255f1c4d65b5cbdc77f36d3fc10a6cdcbc53087ea32563",
       "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "As of 1.2: Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74: this exact file ran with core-ar2 0.40 on 23 Dec 2026, flashed and from the +Drive's /mods; offsets and velocities were checked as numbers, not by ear."
     },
     {
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "main-rms-1.0-os1.74.elemod",
@@ -1384,15 +1401,15 @@
       "repo": "Iced-Cream/rytm2_mods", "tag": "v1.5", "file": "voice-dac-1.7-os1.74.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.17",
       "sha256": "59241fd8b2a33a45853390e061f085c15c71479b187f5c68a4c3459e86d20d94",
-      "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "As of 1.4: Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+      "summary": "DAC sum and a voice filter for the Analog Rytm MKII, by MrScruff, ported to elemod. OS 1.74.",
+      "on_unit": "Release 1.4 of this mod ran on an Analog Rytm MKII, OS 1.74, on 23 Oct 2026 with core-ar2 0.6 and passed its check. 1.7 with core-ar2 0.41 has run in an emulator only: DAC SUM, the DAC FILTER page and the SHAPER page work. In a build made with core-ar2 0.40, opening the SHAPER page freezes: build again with 0.41."
     },
     {
-      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.4", "file": "velocity-humanise-1.2-os1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.4",
-      "sha256": "e711124d1b7b65ca571dab2494657774be84fcde9c3d576e60104967b0840515",
+      "repo": "Iced-Cream/rytm2_mods", "tag": "v1.7", "file": "velocity-humanise-1.3-os1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.37",
+      "sha256": "03db25dcf6b67750113a813a2c84bf6a022a1b5b6198425696a5cf4185dd6eb8",
       "summary": "Eleven Analog Rytm MKII mods by MrScruff, ported to elemod: FILTER Hz readout, CTRL ALL, ENV RESET AMP, SLICE LOOP, euclid accents, velocity humanise, LFO RND, compressor preview, main-out light, kit A/B, DAC sum and voice filter. OS 1.74.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. These exact eleven files (release v1.4) were verified byte for byte against the build that ran on the unit on 23 Oct 2026 with core-ar2 0.6, where every mod passed its own check (voice-dac 1.4's DAC FILTER page by TYP among them). The same mods ran earlier on core-ar2 0.3, 0.4 and 0.5. Not yet flashed with core-ar2 0.7 itself, the core the shop lists. Ports of MrScruff's rytm-mods-src; they match his build label by label."
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74: this exact file ran with core-ar2 0.40 on 23 Dec 2026, flashed and from the +Drive's /mods; offsets and velocities were checked as numbers, not by ear."
     },
     {
       "repo": "irpina/octabam2elemod", "tag": "v1.0", "file": "octabam-tuner-363861e.elemod",
@@ -2217,11 +2234,11 @@
       "on_unit": "v0.2 runs on my Digitakt mk1 (OS 1.54). In the digiemu emulator the shaped curves match a model within 0.23%, STK with a free hold matches stock sample for sample, and the UI works alongside digihealth and DN OVERDRIVE."
     },
     {
-      "repo": "JohanStache/verbplus-dt", "tag": "v0.26", "file": "verbplus-dt-0.26.elemod",
+      "repo": "JohanStache/verbplus-dt", "tag": "v0.30", "file": "verbplus-dt-0.30.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "3c8bc9f27b5951bfac4cbcb01212102f2ab7c328cb7d848b4881d3c0385b52d2",
+      "sha256": "f28ee82f7ef072cc4535c9995ce39299349560e74fd041933a7553f82074f8df",
       "summary": "The Digitakt's own reverb opened up: a second page (SIZE, DIFF, TAIL, WIDTH, PUMP, LOFI, presets), FREEZE, synced PRE, and track 16 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock reverb.",
-      "on_unit": "Earlier versions flashed and played on a Digitakt MK1 (OS 1.54). The new parts of this version (track 16's MIDI pages, THROW, the LFO) are tested in the digiemu emulator so far."
+      "on_unit": "emulator only for 0.27–0.30 (0.26 was tested on a unit)."
     },
     {
       "repo": "ClaidArremer/digitakt-digiseq", "commit": "d8cf85f4b50edbcbc4081ca88cf1a805b8adaeab",
@@ -2280,18 +2297,18 @@
       "on_unit": "On a Digitakt mk1, OS 1.54."
     },
     {
-      "repo": "JohanStache/delayplus-dt", "tag": "v0.23", "file": "delayplus-dt-0.23.elemod",
+      "repo": "JohanStache/delayplus-dt", "tag": "v0.31", "file": "delayplus-dt-0.31.elemod",
       "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "f666574c820404ade7fdd60c32f8565724796c25208a9ef0f08c3cb08ad54085",
+      "sha256": "e9e0ffff197179bb5e259261f2bcdf45eb1fcd57ce7bee96e5262c008346fa1f",
       "summary": "The Digitakt's own delay opened up: RESO, LOOP, PUMP, DIFF, LOFI, AGE, a LIM ceiling, presets, FREEZE, tape-motor TIME with a note grid, and track 15 as an FX track with a performance page, THROW and an LFO. At its defaults it is the stock delay.",
-      "on_unit": "Flashed and played on a Digitakt MK1 (OS 1.54)."
+      "on_unit": "emulator only for 0.24–0.31 (0.23 was tested on a unit)."
     },
     {
-      "repo": "JohanStache/muteplus-dt", "tag": "v0.4", "file": "muteplus-dt-0.4.elemod",
-      "device": "digitakt-mk1", "needs_core": "4.3",
-      "sha256": "ed1409cddd6fe5dff954aed9dac14bebff55c277a46bf102be325b99aab051df",
+      "repo": "JohanStache/muteplus-dt", "tag": "v0.7", "file": "muteplus-dt-0.7.elemod",
+      "device": "digitakt-mk1", "needs_core": "4.4",
+      "sha256": "2b25ebb8aed06a372fe81d525d4bcec854ee69aad24eda0ad1206c7303854826",
       "summary": "How each track rings out when muted, on a second TRIG page: FADE or CUT for tracks 1-8, and RING, SHORT, LAST or KILL plus THROW (input only on trigs) for DELAY+ and VERB+'s FX tracks 15 and 16. The muting itself stays the stock one.",
-      "on_unit": "Tested in the digiemu emulator: the page, its stored settings, FADE and CUT, each FX ring-out type and THROW with DELAY+ and VERB+. Not yet on a unit."
+      "on_unit": "emulator only for 0.5–0.7 (0.4 was tested on a unit)."
     },
     {
       "repo": "repeat98/modwerk", "commit": "e202fa6fe6f64680be4e7cb299cee5954b2f40df",
@@ -2344,6 +2361,13 @@
       "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
     },
     {
+      "repo": "elekloader/elekloader", "tag": "voices-ar2-v0.2", "file": "voices-0.2.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.40",
+      "sha256": "2917c546d306855d1ab975b475c33d4b8d12657e5e640ade7edeb358260b2d83",
+      "summary": "Digital voices for the Analog Rytm MKII's machines: what Modwerk's Rytm machines (Analog BD, HH Alloy, Mono Synth, Rave Stab) run on. It can go in the TELOS store beside them.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, with core-ar2 0.40 on 22 Dec 2026, flashed and from the +Drive's /mods, with Modwerk's Analog BD, HH Alloy, Mono Synth and Rave Stab, two at a time. All four at once has not run; BD ANALOG with HH ALLOY took the unit to 94% CPU."
+    },
+    {
       "repo": "elekloader/elekloader", "tag": "amp-ar2-v0.1", "file": "amp-record-0.1.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.24",
       "sha256": "1077f42fe9ee59a198c52a0e49b49fd78ff26a7d9d6a2ccab08d05cb80c8a094",
@@ -2351,27 +2375,27 @@
       "on_unit": "Not yet run on a unit. Built and linted with core-ar2 0.24 (v0.12.1)."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-ar2-1.74.elemod",
-      "device": "analog-rytm-mk2", "needs_core": "0.24",
-      "sha256": "19f0517a65848d74d0c4e2fe513bdd67abf97ef3f8c6acb98989117a35257659",
-      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Rytm MKII (the Drive Loader 0.15 under TELOS's name) links the .elemod files in the +Drive's /mods at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
-      "on_unit": "Runs on a unit (OS 1.74), as TELOS's ar2/README.md records.",
-      "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "repo": "elekloader/telos", "tag": "v0.8", "file": "telos-0.8-ar2-1.74.elemod",
+      "device": "analog-rytm-mk2", "needs_core": "0.29",
+      "sha256": "ccb626e3094961696ccd4aad0e9888860c41ec69db1df262c4dfcec962b71c35",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Rytm MKII (the Drive Loader 0.30 under TELOS's name) links the .elemod files in its own store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Mods keep their saved data when they move between TELOS and a build. Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, on 30 Dec 2026 with core-ar2 0.41: updated from TELOS 0.4.1, a test mod stayed on and kept its saved values through a restart and a power cycle. The first start moves the mods from the +Drive's /mods into TELOS's own store and deletes that folder: keep your .elemod files. Back up your projects before you update.",
+      "thumb": {"tag": "v0.8", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
       "repo": "Iced-Cream/rytm2-temposlice", "tag": "v1.0", "file": "temposlice-1.0.elemod",
       "device": "analog-rytm-mk2", "needs_core": "0.34",
       "sha256": "adb625bf0ded790ad25066289b69c721d33e871d975c35389946542bfca85856",
       "summary": "TempoSlice for the Analog Rytm MKII (OS 1.74): TEMPO SLC, a sample machine that cuts a sample into equal slices on a tempo grid, with a slice editor, tempo detection, PRINT to steps and varispeed.",
-      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74. Hand-tested on the unit across several runs (not logged, so no dates or core versions to quote). Needs core-ar2 0.34 or later and smpl-machines 0.6 or later."
+      "on_unit": "Yes, on an Analog Rytm MKII, OS 1.74, with core-ar2 0.41 and smpl-machines 0.9 on 30 Dec 2026: slices saved on core 0.36 were still there, the editor and varispeed worked, and new slices were kept through a power cycle. A build made with core-ar2 0.40 and smpl-machines 0.7 doesn't work (the editor doesn't open, slices play the wrong part of the sample): build again with these versions and that build's lockfile. Slices already saved stay in the project."
     },
     {
-      "repo": "elekloader/telos", "tag": "v0.4.1", "file": "telos-0.4-a4mk2-1.56.elemod",
-      "device": "analog-four-mk2", "needs_core": "0.12",
-      "sha256": "eb140113fc717ed4011e4b278a92759194e84675da4b38acb46bdb84efbd76c8",
-      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII (the A4 Drive Loader 0.3 under TELOS's name) links the .elemod files in its +Drive store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
-      "on_unit": "Runs on a unit (OS 1.56), as TELOS's a4mk2/README.md records.",
-      "thumb": {"tag": "v0.4.1", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
+      "repo": "elekloader/telos", "tag": "v0.8", "file": "telos-0.8-a4mk2-1.56.elemod",
+      "device": "analog-four-mk2", "needs_core": "0.15",
+      "sha256": "f6194a071ee8b72770ed67e126057cd31bd47fcbb27753a642b9d23ddc09e17c",
+      "summary": "Flash once, then keep your mods on the unit: TELOS on the Analog Four MKII (the Drive Loader 0.16 under TELOS's name) links the .elemod files in its own store at every boot, with no new firmware. Send mods over USB from the web page's TELOS view or tools/telos.py, switch them on and off in SETTINGS > GLOBAL > MODS (TELOS), and a project remembers its mods (LOAD PROJECT MODS AND RESTART?). Mods keep their saved data when they move between TELOS and a build. Hold [NO] at power-on to skip the mods once. Guide: docs/TELOS.md.",
+      "on_unit": "Yes, on an Analog Four MKII, OS 1.56, on 30 Dec 2026 with core-a4mk2 0.18: updated from TELOS 0.4.1, a test mod stayed on and kept its saved values through a restart and a power cycle. Back up your projects before you update.",
+      "thumb": {"tag": "v0.8", "file": "thumb-telos.png", "sha256": "96dd446b2ee9827c1da4f1690766ced234078d5c5fe0b54a6a43f9e5c6b0956a"}
     },
     {
       "repo": "irpina/octabam2elemod", "tag": "modwerk-e202fa6", "file": "octabam-apply-scene-e202fa6.elemod",

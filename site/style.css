@@ -538,6 +538,9 @@ button.remove:hover:not(:disabled) { color: var(--bad); }
 
 .check p { margin: 4px 0; }
 .check { overflow-wrap: anywhere; }
+.keep { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.keep p { margin: 4px 0; }
+.keep .dm-row { margin-top: 8px; }
 .head { font-weight: 700; font-size: 15.5px; }
 .problems { margin: 6px 0; padding-left: 20px; color: var(--bad); }
 .problems li { white-space: pre-wrap; }

@@ -714,6 +714,8 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
           (the boot linker's code) or <b>dropped</b> (with a mod that was refused).</p>
         <div class="dm-row">
           <button type="button" class="btn primary" id="tm-restart-btn">Restart the unit</button>
+          <button type="button" class="dm-mini" id="tm-save-store" hidden
+            title="Where the mods on the +Drive keep their data in your projects (.store): the desktop app, or this page in another browser, takes it for a build that has those mods in the firmware">Save mod data (.store)</button>
           <button type="button" class="dm-mini dm-danger" id="tm-format-btn">Format the store…</button>
         </div>
       </section>
@@ -787,6 +789,9 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
         <section class="step" id="step-check">
           <h2><span class="n">03</span>Check</h2>
           <div id="check" class="check" aria-live="polite"><p class="muted">Choose your stock OS file first.</p></div>
+          <!-- app.js renderKeep: the data mods saved while they ran from the +Drive (a device with a Drive Loader) -->
+          <div id="keep" class="keep" role="status" hidden></div>
+          <input type="file" id="keep-pick" accept=".store,.units" multiple hidden>
         </section>
 
         <section class="step" id="step-build">
@@ -800,7 +805,7 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
           </div>
           <p class="bad" id="version-error" hidden></p>
           <button type="button" class="btn primary wide" id="build" disabled>Build firmware</button>
-          <p class="muted small">Built here, in this tab. This page never talks to your device: you flash
+          <p class="muted small">Built here, in this tab. This page never flashes your device: you flash
             the result yourself, like any OS update.</p>
           <div class="progress" id="progress" hidden>
             <div class="bar-track"><div class="bar-fill" id="progress-fill"></div></div>
@@ -867,6 +872,9 @@ python -m elekloader.patch --stock Digitakt_OS1.53.syx --mod mods/core/out/core-
         <span>Another stock OS file: you drop it in next</span></label>
     </fieldset>
     <label class="remember" id="ps-copy-row"><input type="checkbox" id="ps-copy"> Start with the mods ticked now</label>
+    <label class="field" id="ps-from-row" hidden>Keep saved mod settings from <select id="ps-from"></select>
+      <span class="muted small">For another OS version of the same device: projects saved with that profile's
+        build still load their mod settings.</span></label>
     <p class="bad small" id="ps-error" hidden></p>
     <div class="sheet-acts end">
       <button type="button" class="btn outline" id="ps-cancel">Cancel</button>
